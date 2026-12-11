@@ -1,6 +1,6 @@
 import { CategoryInfo } from '../models/Models';
 import { AppTheme } from '../utils/Theme';
-import { AppIcon, appIconBox } from './AppIcon';
+import { AppIcon } from './AppIcon';
 
 @Component
 export struct Pill {
@@ -50,12 +50,12 @@ export struct SectionTitle {
       .layoutWeight(1)
 
       if (this.actionText.length > 0) {
-        Column({ space: 6 }) {
-          Text(this.actionText).fontSize(13).fontColor(AppTheme.secondary(this.dark))
+        Row({ space: 2 }) {
+          Text(this.actionText).fontSize(12).fontColor(AppTheme.secondary(this.dark))
           AppIcon({ name: 'arrowRight', iconSize: 17, color: AppTheme.secondary(this.dark) })
         }
-        .alignItems(HorizontalAlign.Center)
-        .padding({ left: 8, top: 8, bottom: 8 })
+        .height(36)
+        .padding({ left: 8 })
         .onClick(() => this.onAction())
       }
     }
@@ -87,6 +87,7 @@ export struct CategoryMark {
         .fontWeight(FontWeight.Bold)
         .fontColor(this.category.color)
         .opacity(0.88)
+        .scale({ x: 3, y: 3, centerX: '50%', centerY: '50%' })
       Text(this.category.english)
         .fontSize(7)
         .letterSpacing(1.8)
@@ -110,7 +111,7 @@ export struct EmptyState {
   build() {
     Column({ space: 13 }) {
       Stack() {
-        Circle({ width: appIconBox(42, 54), height: appIconBox(42, 54) }).fill(AppTheme.soft(this.dark))
+        Circle({ width: 96, height: 96 }).fill(AppTheme.soft(this.dark))
         AppIcon({ name: this.icon, iconSize: 42, color: AppTheme.muted(this.dark) })
       }
       Text(this.title)

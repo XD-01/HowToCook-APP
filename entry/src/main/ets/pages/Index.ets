@@ -5,7 +5,7 @@ import { KitchenPage } from './Kitchen';
 import { ArticleDetailPage, ArticleParam } from './ArticleDetail';
 import { TimerPage, TimerParam } from './Timer';
 import { HomePage } from './Home';
-import { AppIcon, appIconBox, appIconSize } from '../components/AppIcon';
+import { AppIcon } from '../components/AppIcon';
 import { AppTheme } from '../utils/Theme';
 import { AppStore } from '../utils/Store';
 
@@ -49,7 +49,7 @@ struct Index {
 
   @Builder
   tabItem(title: string, icon: string, index: number) {
-    Column({ space: 10 }) {
+    Column({ space: 4 }) {
       AppIcon({
         name: icon,
         iconSize: 24,
@@ -57,13 +57,12 @@ struct Index {
         filled: index === 1 && this.currentTab === 1
       })
       Text(title)
-        .fontSize(18)
+        .fontSize(11)
         .fontWeight(this.currentTab === index ? FontWeight.Medium : FontWeight.Normal)
         .fontColor(this.currentTab === index ? AppTheme.primary : AppTheme.muted(this.dark))
-        .maxLines(1)
     }
-    .width(appIconBox(24, 20))
-    .padding({ top: 16, bottom: 14 })
+    .layoutWeight(1)
+    .height(58)
     .justifyContent(FlexAlign.Center)
     .borderRadius(17)
     .scale({ x: this.currentTab === index ? 1.04 : 1, y: this.currentTab === index ? 1.04 : 1 })
@@ -74,21 +73,22 @@ struct Index {
 
   @Builder
   sideItem(title: string, icon: string, index: number) {
-    Column({ space: 10 }) {
+    Row({ space: 12 }) {
       AppIcon({
         name: icon,
         iconSize: 24,
         color: this.currentTab === index ? AppTheme.primary : AppTheme.secondary(this.dark),
         filled: index === 1 && this.currentTab === 1
       })
-      Text(title)
-        .fontSize(17)
-        .fontWeight(this.currentTab === index ? FontWeight.Medium : FontWeight.Normal)
-        .fontColor(this.currentTab === index ? AppTheme.primary : AppTheme.secondary(this.dark))
-        .maxLines(1)
+      if (this.layoutMode === 2) {
+        Text(title)
+          .fontSize(14)
+          .fontWeight(this.currentTab === index ? FontWeight.Medium : FontWeight.Normal)
+          .fontColor(this.currentTab === index ? AppTheme.primary : AppTheme.secondary(this.dark))
+      }
     }
-    .width('100%')
-    .padding({ left: 12, right: 12, top: 16, bottom: 14 })
+    .width(this.layoutMode === 2 ? 148 : 58)
+    .height(52)
     .justifyContent(FlexAlign.Center)
     .backgroundColor(this.currentTab === index ? AppTheme.primarySoft(this.dark) : Color.Transparent)
     .borderRadius(16)
@@ -97,22 +97,25 @@ struct Index {
   }
 
   @Builder
-  brandBlock() {
-    Column({ space: 14 }) {
+  brandBlock(expanded: boolean) {
+    Row({ space: 11 }) {
       Stack() {
-        Circle({ width: appIconBox(29, 32), height: appIconBox(29, 32) }).fill(AppTheme.primary)
+        Circle({ width: 50, height: 50 }).fill(AppTheme.primary)
         AppIcon({ name: 'pot', iconSize: 29, color: '#FFFFFF' })
       }
-      Text('今天做点好的')
-        .fontSize(20)
-        .fontFamily('Cook Serif')
-        .fontWeight(FontWeight.Bold)
-        .fontColor(AppTheme.text(this.dark))
-        .maxLines(1)
+      if (expanded) {
+        Column({ space: 3 }) {
+          Text('今天做点好的')
+            .fontSize(16)
+            .fontFamily('Cook Serif')
+            .fontWeight(FontWeight.Bold)
+            .fontColor(AppTheme.text(this.dark))
+        }.alignItems(HorizontalAlign.Start)
+      }
     }
     .width('100%')
-    .alignItems(HorizontalAlign.Center)
-    .padding({ top: 18, bottom: 24 })
+    .justifyContent(expanded ? FlexAlign.Start : FlexAlign.Center)
+    .padding({ left: expanded ? 14 : 0, top: 18, bottom: 24 })
   }
 
   @Builder
@@ -141,8 +144,8 @@ struct Index {
     Stack() {
       Column({ space: 18 }) {
         Stack() {
-          Circle({ width: appIconBox(56, 100), height: appIconBox(56, 100) }).fill(AppTheme.primarySoft(false))
-          Circle({ width: appIconBox(56, 54), height: appIconBox(56, 54) }).fill(AppTheme.primary)
+          Circle({ width: 126, height: 126 }).fill(AppTheme.primarySoft(false))
+          Circle({ width: 98, height: 98 }).fill(AppTheme.primary)
           AppIcon({ name: 'pot', iconSize: 56, color: '#FFFFFF' })
             .translate({ y: this.splashContent ? 0 : 8 })
         }
@@ -179,27 +182,19 @@ struct Index {
             Row() {
               if (this.layoutMode > 0) {
                 Column({ space: 8 }) {
-                  Scroll() {
-                    Column({ space: 12 }) {
-                      this.brandBlock()
-                      this.sideItem('首页', 'home', 0)
-                      this.sideItem('收藏', 'heart', 1)
-                      this.sideItem('厨房', 'timer', 2)
-                      Stack() {
-                        Circle({ width: appIconBox(25, 28), height: appIconBox(25, 28) }).fill(AppTheme.soft(this.dark))
-                        AppIcon({ name: this.dark ? 'moon' : 'sun', iconSize: 25, color: AppTheme.secondary(this.dark) })
-                      }
-                      .margin({ top: 12, bottom: 18 })
-                      .onClick(() => AppStore.setDark(!this.dark))
-                    }
-                    .width('100%')
-                    .alignItems(HorizontalAlign.Center)
+                  this.brandBlock(this.layoutMode === 2)
+                  this.sideItem('首页', 'home', 0)
+                  this.sideItem('收藏', 'heart', 1)
+                  this.sideItem('厨房', 'timer', 2)
+                  Blank()
+                  Stack() {
+                    Circle({ width: 48, height: 48 }).fill(AppTheme.soft(this.dark))
+                    AppIcon({ name: this.dark ? 'moon' : 'sun', iconSize: 25, color: AppTheme.secondary(this.dark) })
                   }
-                  .layoutWeight(1)
-                  .scrollBar(BarState.Off)
-                  .align(Alignment.Top)
+                  .margin({ bottom: 18 })
+                  .onClick(() => AppStore.setDark(!this.dark))
                 }
-                .width(this.layoutMode === 2 ? appIconSize(24) + 72 : appIconSize(24) + 48)
+                .width(this.layoutMode === 2 ? 180 : 82)
                 .height('100%')
                 .alignItems(HorizontalAlign.Center)
                 .backgroundColor(AppTheme.surface(this.dark))
@@ -209,17 +204,14 @@ struct Index {
               Column() {
                 this.mainTabs()
                 if (this.layoutMode === 0) {
-                  Scroll() {
-                    Row({ space: 8 }) {
-                      this.tabItem('首页', 'home', 0)
-                      this.tabItem('收藏', 'heart', 1)
-                      this.tabItem('厨房', 'timer', 2)
-                    }
-                    .padding({ left: 14, right: 14, bottom: 5 })
+                  Row() {
+                    this.tabItem('首页', 'home', 0)
+                    this.tabItem('收藏', 'heart', 1)
+                    this.tabItem('厨房', 'timer', 2)
                   }
-                  .scrollable(ScrollDirection.Horizontal)
-                  .scrollBar(BarState.Off)
                   .width('100%')
+                  .height(64)
+                  .padding({ left: 14, right: 14, bottom: 5 })
                   .backgroundColor(AppTheme.surface(this.dark))
                   .border({ width: { top: 0.6 }, color: AppTheme.line(this.dark) })
                 }

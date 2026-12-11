@@ -28,15 +28,28 @@ export struct KitchenPage {
   @Builder
   guideList() {
     Column({ space: 24 }) {
-      Text('把基本功练扎实').fontSize(22).lineHeight(30).fontFamily('Cook Serif')
-        .fontWeight(FontWeight.Bold).fontColor(AppTheme.text(this.dark)).width('100%')
+      Column({ space: 14 }) {
+        Row({ space: 12 }) {
+          Stack() {
+            Circle({ width: 58, height: 58 }).fill(this.dark ? '#26332E' : '#E7EEE8')
+            AppIcon({ name: 'book', iconSize: 31, color: AppTheme.sage })
+          }
+          Column({ space: 4 }) {
+            Text('把基本功练扎实').fontSize(19).fontFamily('Cook Serif')
+              .fontWeight(FontWeight.Bold).fontColor(AppTheme.text(this.dark))
+          }.alignItems(HorizontalAlign.Start).layoutWeight(1)
+        }.width('100%')
+      }
+      .width('100%').alignItems(HorizontalAlign.Start).padding(18)
+      .backgroundColor(AppTheme.surface(this.dark)).borderRadius(20)
+
       GridRow({ columns: 12, gutter: { x: 16, y: 22 } }) {
         ForEach(['厨房准备', '基础课堂', '进阶技巧'], (group: string) => {
           GridCol({ span: { xs: 12, md: 6, lg: 4 } }) {
             Column({ space: 12 }) {
               SectionTitle({ title: group })
               ForEach(ARTICLES.filter((article: TipArticle) => article.category === group), (article: TipArticle) => {
-                Column({ space: 12 }) {
+                Row({ space: 12 }) {
                   Stack() {
                     if (article.cover) {
                       Image($rawfile(`images/${article.cover}`))
@@ -45,20 +58,17 @@ export struct KitchenPage {
                       Text(article.mark).fontSize(24).fontFamily('Cook Serif').fontColor(AppTheme.sage)
                     }
                   }
-                  .width('100%').height(150).borderRadius(16).clip(true)
+                  .width(96).height(82).borderRadius(16).clip(true)
                   .backgroundColor(AppTheme.soft(this.dark))
-
-                  Column({ space: 10 }) {
-                    Text(article.title).fontSize(17).lineHeight(25).fontWeight(FontWeight.Medium)
-                      .fontColor(AppTheme.text(this.dark)).width('100%')
-                    AppIcon({ name: 'arrowRight', iconSize: 20, color: AppTheme.muted(this.dark) })
-                  }
-                  .width('100%').alignItems(HorizontalAlign.Start)
+                  Column({ space: 6 }) {
+                    Text(article.title).fontSize(16).fontWeight(FontWeight.Medium)
+                      .fontColor(AppTheme.text(this.dark)).maxLines(1)
+                  }.layoutWeight(1).alignItems(HorizontalAlign.Start)
+                  AppIcon({ name: 'arrowRight', iconSize: 20, color: AppTheme.muted(this.dark) })
                 }
-                .width('100%').padding(12)
+                .width('100%').padding(9)
                 .backgroundColor(AppTheme.surface(this.dark)).borderRadius(16)
                 .onClick(() => this.openArticle(article.id))
-                .accessibilityText(`阅读${article.title}`)
               }, (article: TipArticle) => `${article.id}`)
             }.width('100%').alignItems(HorizontalAlign.Start)
           }
@@ -70,8 +80,10 @@ export struct KitchenPage {
   @Builder
   converter() {
     Column({ space: 20 }) {
-      Text('毫升 ↔ 克').fontSize(24).lineHeight(32).fontFamily('Cook Serif')
-        .fontWeight(FontWeight.Bold).fontColor(AppTheme.text(this.dark)).width('100%')
+      Column({ space: 8 }) {
+        Text('毫升 ↔ 克').fontSize(24).fontFamily('Cook Serif')
+          .fontWeight(FontWeight.Bold).fontColor(AppTheme.text(this.dark))
+      }.alignItems(HorizontalAlign.Start).width('100%')
 
       Column({ space: 18 }) {
         Text('选择食材').fontSize(12).fontColor(AppTheme.secondary(this.dark)).width('100%')
@@ -87,19 +99,18 @@ export struct KitchenPage {
           }, (name: string) => name)
         }.width('100%')
 
-        Column({ space: 12 }) {
-          Column({ space: 8 }) {
-            Text(`${this.milliliters}`).fontSize(38).lineHeight(48).fontFamily('Cook Serif')
+        Row({ space: 12 }) {
+          Column({ space: 5 }) {
+            Text(`${this.milliliters}`).fontSize(38).fontFamily('Cook Serif')
               .fontWeight(FontWeight.Bold).fontColor(AppTheme.text(this.dark))
-            Text('毫升 ml').fontSize(13).lineHeight(20).fontColor(AppTheme.secondary(this.dark))
-          }.width('100%').alignItems(HorizontalAlign.Center)
+            Text('毫升 ml').fontSize(12).fontColor(AppTheme.secondary(this.dark))
+          }.layoutWeight(1).alignItems(HorizontalAlign.Center)
           AppIcon({ name: 'arrowRight', iconSize: 22, color: AppTheme.muted(this.dark) })
-            .rotate({ angle: 90 })
-          Column({ space: 8 }) {
-            Text(`${this.grams()}`).fontSize(38).lineHeight(48).fontFamily('Cook Serif')
+          Column({ space: 5 }) {
+            Text(`${this.grams()}`).fontSize(38).fontFamily('Cook Serif')
               .fontWeight(FontWeight.Bold).fontColor(AppTheme.primary)
-            Text('克 g（约）').fontSize(13).lineHeight(20).fontColor(AppTheme.secondary(this.dark))
-          }.width('100%').alignItems(HorizontalAlign.Center)
+            Text('克 g（约）').fontSize(12).fontColor(AppTheme.secondary(this.dark))
+          }.layoutWeight(1).alignItems(HorizontalAlign.Center)
         }.width('100%').padding({ top: 12, bottom: 12 })
 
         Slider({ value: this.milliliters, min: 10, max: 1000, step: 10 })
@@ -122,6 +133,7 @@ export struct KitchenPage {
         this.measureRow('1 茶匙', '约 5 ml')
         this.measureRow('1 汤匙', '约 15 ml')
         this.measureRow('1 杯（家用量杯）', '约 240 ml')
+        this.measureRow('食盐 / 糖', '—')
       }
       .width('100%').padding(18)
       .backgroundColor(AppTheme.surface(this.dark)).borderRadius(20)
@@ -131,17 +143,16 @@ export struct KitchenPage {
 
   @Builder
   measureRow(label: string, value: string) {
-    Row({ space: 12 }) {
-      Text(label).fontSize(14).lineHeight(22).fontColor(AppTheme.secondary(this.dark)).layoutWeight(1)
-      Text(value).fontSize(14).lineHeight(22).fontColor(AppTheme.text(this.dark))
-        .textAlign(TextAlign.End).constraintSize({ maxWidth: '48%' })
-    }.width('100%').alignItems(VerticalAlign.Center).padding({ top: 10, bottom: 10 })
+    Row() {
+      Text(label).fontSize(13).fontColor(AppTheme.secondary(this.dark)).layoutWeight(1)
+      Text(value).fontSize(13).fontColor(AppTheme.text(this.dark))
+    }.width('100%').padding({ top: 8, bottom: 8 })
     .border({ width: { bottom: 0.5 }, color: AppTheme.line(this.dark) })
   }
 
   build() {
     Column({ space: 18 }) {
-      PageHeader({ title: '厨房工具箱', compact: true })
+      PageHeader({ eyebrow: 'KITCHEN NOTES', title: '厨房工具箱', subtitle: '掌握方法，也掌握火候与分量。', compact: true })
       Row({ space: 22 }) {
         this.tabItem('厨房指南', 0)
         this.tabItem('单位换算', 1)
