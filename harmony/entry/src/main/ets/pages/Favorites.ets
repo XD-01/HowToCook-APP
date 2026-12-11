@@ -10,7 +10,7 @@ import { AppIcon } from '../components/AppIcon';
 @Component
 export struct FavoritesPage {
   @Consume('navStack') navStack: NavPathStack;
-  @Consume('goSearch') goSearch: () => void;
+  goSearch: () => void = () => {};
   @StorageProp('darkMode') dark: boolean = false;
   @StorageProp('favorites') @Watch('refresh') favorites: number[] = [];
   @StorageProp('cookedRecipes') @Watch('refresh') cooked: number[] = [];

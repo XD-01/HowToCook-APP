@@ -13,8 +13,6 @@ import { AppTheme } from '../utils/Theme';
 @Component
 struct Index {
   @Provide('navStack') navStack: NavPathStack = new NavPathStack();
-  @Provide('goSearch') goSearch: () => void = () => this.switchTab(1);
-  @Provide('goKitchen') goKitchen: () => void = () => this.switchTab(3);
   @State currentTab: number = 0;
   @State layoutMode: number = 0;
   @StorageProp('darkMode') dark: boolean = false;
@@ -93,13 +91,16 @@ struct Index {
   mainTabs() {
     Tabs({ barPosition: BarPosition.End, controller: this.tabsController }) {
       TabContent() {
-        HomePage()
+        HomePage({
+          goSearch: () => this.switchTab(1),
+          goKitchen: () => this.switchTab(3)
+        })
       }.tabBar('')
       TabContent() {
         SearchPage()
       }.tabBar('')
       TabContent() {
-        FavoritesPage()
+        FavoritesPage({ goSearch: () => this.switchTab(1) })
       }.tabBar('')
       TabContent() {
         KitchenPage()

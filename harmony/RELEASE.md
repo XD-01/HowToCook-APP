@@ -11,7 +11,7 @@
 
 ## 本次验证边界
 
-已使用 HarmonyOS API 12 Release SDK（OpenHarmony 公开组件 5.0.0.71）和 Hvigor 5.17.6 完成 ArkTS 严格模式编译，并成功生成：
+已使用 HarmonyOS API 12 Release SDK（OpenHarmony 公开组件 5.0.0.71）和 Hvigor 5.17.6 完成 ArkTS 严格模式编译，并使用 Hvigor 6.26.22 及配套插件完成新版工具链编译回归，成功生成：
 
 - debug / release 未签名 HAP。
 - release 未签名 APP。

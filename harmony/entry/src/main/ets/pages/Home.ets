@@ -11,8 +11,8 @@ import { HeroRecipeCard, RecipeCard } from '../components/RecipeCards';
 @Component
 export struct HomePage {
   @Consume('navStack') navStack: NavPathStack;
-  @Consume('goSearch') goSearch: () => void;
-  @Consume('goKitchen') goKitchen: () => void;
+  goSearch: () => void = () => {};
+  goKitchen: () => void = () => {};
   @StorageProp('darkMode') dark: boolean = false;
   @State rolling: boolean = false;
   @State reveal: boolean = false;
