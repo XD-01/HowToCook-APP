@@ -7,6 +7,7 @@ import { AppIcon } from '../components/AppIcon';
 import { Pill } from '../components/Common';
 import { FavoriteButton } from '../components/RecipeCards';
 import { BlockImageView, ContentBlockView } from '../components/ContentBlocks';
+import { LengthMetrics } from '@kit.ArkUI';
 
 export interface RecipeParam extends RouteParam {
   id: number;
@@ -72,7 +73,7 @@ export struct RecipeDetailPage {
 
   @Builder
   recipeHeader() {
-    Stack({ alignContent: Alignment.BottomStart }) {
+    Stack({ alignContent: Alignment.Bottom }) {
       if (this.recipe().coverFull && !this.imageFailed) {
         Image($rawfile(`images/${this.recipe().coverFull}`))
           .width('100%').height('100%').objectFit(ImageFit.Cover)
@@ -89,34 +90,35 @@ export struct RecipeDetailPage {
         .linearGradient({ angle: 180, colors: [['#4D171812', 0], ['#00000000', 0.3], ['#D9171812', 1]] })
       Column({ space: 10 }) {
         Text(this.recipe().name)
-          .fontSize(36).lineHeight(44).fontFamily('Cook Serif').fontWeight(FontWeight.Bold)
+          .fontSize(32).lineHeight(40).fontFamily('Cook Serif').fontWeight(FontWeight.Bold)
           .fontColor(Color.White).maxLines(2)
-        Row({ space: 15 }) {
+        Flex({ wrap: FlexWrap.Wrap, space: { main: LengthMetrics.vp(13), cross: LengthMetrics.vp(8) } }) {
           if (this.recipe().minutes > 0) {
-            Row({ space: 5 }) {
-              AppIcon({ name: 'clock', iconSize: 14, color: '#D9FFFFFF' })
-              Text(this.recipe().duration).fontSize(12).fontColor('#D9FFFFFF')
+            Row({ space: 4 }) {
+              AppIcon({ name: 'clock', iconSize: 13, color: '#D9FFFFFF' })
+              Text(this.recipe().duration).fontSize(11).fontColor('#D9FFFFFF').maxLines(1)
             }
           }
-          Row({ space: 5 }) {
-            AppIcon({ name: 'flame', iconSize: 14, color: '#D9FFFFFF' })
-            Text(`难度 ${this.recipe().difficulty}/5`).fontSize(12).fontColor('#D9FFFFFF')
+          Row({ space: 4 }) {
+            AppIcon({ name: 'flame', iconSize: 13, color: '#D9FFFFFF' })
+            Text(`难度 ${this.recipe().difficulty}/5`).fontSize(11).fontColor('#D9FFFFFF')
           }
-          Row({ space: 5 }) {
-            AppIcon({ name: 'users', iconSize: 14, color: '#D9FFFFFF' })
-            Text(this.recipe().servings).fontSize(12).fontColor('#D9FFFFFF').maxLines(1)
+          Row({ space: 4 }) {
+            AppIcon({ name: 'users', iconSize: 13, color: '#D9FFFFFF' })
+            Text(this.recipe().servings).fontSize(11).fontColor('#D9FFFFFF').maxLines(1)
           }
           if (this.recipe().calories > 0) {
-            Row({ space: 5 }) {
-              AppIcon({ name: 'flame', iconSize: 14, color: '#D9FFFFFF' })
-              Text(`${this.recipe().calories} 千卡`).fontSize(12).fontColor('#D9FFFFFF').maxLines(1)
+            Row({ space: 4 }) {
+              AppIcon({ name: 'flame', iconSize: 13, color: '#D9FFFFFF' })
+              Text(`${this.recipe().calories} 千卡`).fontSize(11).fontColor('#D9FFFFFF').maxLines(1)
             }
           }
         }.width('100%')
       }
-      .width('100%').alignItems(HorizontalAlign.Start).padding(22)
+      .width('100%').constraintSize({ maxWidth: 880 })
+      .alignItems(HorizontalAlign.Start).padding(20)
     }
-    .width('100%').height(390)
+    .width('100%').height(340)
   }
 
   @Builder

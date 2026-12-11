@@ -96,8 +96,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸭肉",
@@ -781,8 +781,8 @@ export const RECIPES: Recipe[] = [
     "duration": "35 分钟",
     "minutes": 35,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡肉",
@@ -1332,8 +1332,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1.5 小时",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "兔肉",
@@ -1978,8 +1978,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_ddb42f8ac0b088aad3_thumb.jpg",
-    "coverFull": "img_ddb42f8ac0b088aad3.jpg",
+    "cover": "img_6c57a93243a7506051_thumb.jpg",
+    "coverFull": "img_6c57a93243a7506051.jpg",
     "gallery": [
       {
         "src": "img_ddb42f8ac0b088aad3.jpg",
@@ -2868,8 +2868,8 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡翅中",
@@ -3108,7 +3108,7 @@ export const RECIPES: Recipe[] = [
       }
     ],
     "sourcePath": "dishes/meat_dish/可乐鸡翅.md",
-    "featured": true,
+    "featured": false,
     "search": "可乐鸡翅 meat_dish 可乐鸡翅色泽红亮、口感嫩滑，味道咸甜适口，是一道流行于家庭餐桌的创意菜肴。鸡翅富含优质蛋白质与脂肪，搭配可乐烹煮后肉质更为软烂。制作过程需要掌握煎制与收汁的火候，对新手有一定挑战，但跟随步骤仍可成功。从备料到完成大约耗时 40 分钟。 鸡翅中\n可乐\n白糖\n生抽\n盐\n生姜\n料酒或啤酒\n小葱 按照 1 盘的份量：\n鸡翅 10 ～ 12 只\n可乐 500ml\n白糖 10 克\n生抽 15 克\n老抽 3 克\n盐 2 克\n生姜 2 片\n料酒 20 毫升\n小葱挽成结 鸡翅入锅，倒入冷水淹没。放生姜 1 片和料酒 10 ～ 20 毫升。大火煮开（ 大约 2 分钟 ）后，撇去浮沫，沥出水分\n这一步针对冰鲜鸡翅，刚买来的鸡翅直接改刀用生抽进行腌制即可。\n捞出鸡翅，可用刀将两边各划上两口改刀。生抽约 10 克腌制鸡翅 10 分钟（生抽能完全包裹鸡翅表面入味就行）\n锅重新小火起油，先将剩余姜片爆香，然后下入腌好的鸡翅。将鸡翅煎至金黄翻面（直到两面金黄），用炒菜勺子翻动一下鸡翅，与姜片一起翻炒 4～5 下（目的是防止鸡翅和姜片粘黏）。\n鸡翅金黄，倒入可乐没过鸡翅，开大火将锅中可乐煮沸，然后撇去漂浮的黑色浮沫（包含血水）。此时加入葱结。\n调味：加入食用盐 2 克，白糖 10 克，生抽 3 克调味（可以适当用老抽调底色，3 克）。\n等到葱结变黄，和姜片一起捞出，转中火继续慢煮可乐鸡翅。\n等到可乐呈现挂丝状态，关小火让汁牢牢挂在鸡翅上。出锅，装盘。 加入生姜爆香的同时能防止鸡翅粘锅。\n最后收汁时勿开过大火，防止味道偏苦。\n本菜品偏甜。\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 issue 或 pull request 。"
   },
   {
@@ -3124,13 +3124,7 @@ export const RECIPES: Recipe[] = [
     "servings": "2~3 人份",
     "cover": "img_193ff5d46c1ee23de4_thumb.jpg",
     "coverFull": "img_193ff5d46c1ee23de4.jpg",
-    "gallery": [
-      {
-        "src": "img_193ff5d46c1ee23de4.jpg",
-        "thumb": "img_193ff5d46c1ee23de4_thumb.jpg",
-        "caption": "肉条示例"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "红葱头（火葱）",
       "带皮五花肉 （可用猪绞肉代替）",
@@ -3533,8 +3527,8 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "梅头猪肉",
@@ -4088,8 +4082,8 @@ export const RECIPES: Recipe[] = [
     "duration": "2.5 小时",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "带皮猪五花肉（去骨）",
@@ -4646,20 +4640,9 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "按配方准备",
-    "cover": "img_a0e8b29c7750f33592_thumb.jpg",
-    "coverFull": "img_a0e8b29c7750f33592.jpg",
-    "gallery": [
-      {
-        "src": "img_a0e8b29c7750f33592.jpg",
-        "thumb": "img_a0e8b29c7750f33592_thumb.jpg",
-        "caption": "回锅肉-预览图-1"
-      },
-      {
-        "src": "img_7311d86ee593b55073.jpg",
-        "thumb": "img_7311d86ee593b55073_thumb.jpg",
-        "caption": "回锅肉-预览图-2"
-      }
-    ],
+    "cover": "img_7311d86ee593b55073_thumb.jpg",
+    "coverFull": "img_7311d86ee593b55073.jpg",
+    "gallery": [],
     "ingredients": [
       "五花肉",
       "小葱",
@@ -5917,8 +5900,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "2 人份",
-    "cover": "img_f1d5f66d9ac9348c0f_thumb.jpg",
-    "coverFull": "img_f1d5f66d9ac9348c0f.jpg",
+    "cover": "img_03b1bcba3918297f0f_thumb.jpg",
+    "coverFull": "img_03b1bcba3918297f0f.jpg",
     "gallery": [
       {
         "src": "img_f1d5f66d9ac9348c0f.jpg",
@@ -6750,8 +6733,8 @@ export const RECIPES: Recipe[] = [
     "duration": "45 分钟",
     "minutes": 45,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "牛柳或牛肩肉",
@@ -6985,13 +6968,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_b0756b7b91e8077bde_thumb.jpg",
     "coverFull": "img_b0756b7b91e8077bde.jpg",
-    "gallery": [
-      {
-        "src": "img_b0756b7b91e8077bde.jpg",
-        "thumb": "img_b0756b7b91e8077bde_thumb.jpg",
-        "caption": "宫保鸡丁"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "手枪腿（或者鸡胸脯肉）",
       "大葱",
@@ -7548,8 +7525,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "五花肉",
@@ -8490,8 +8467,8 @@ export const RECIPES: Recipe[] = [
     "duration": "25 分钟",
     "minutes": 25,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "小米辣",
@@ -8697,8 +8674,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "去皮猪肉（根据喜好选择肥瘦）",
@@ -9546,8 +9523,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "牛肉",
@@ -9838,8 +9815,8 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "猪里脊",
@@ -10394,8 +10371,8 @@ export const RECIPES: Recipe[] = [
     "duration": "3.5 小时",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "带脚、爪猪前肘",
@@ -11314,20 +11291,9 @@ export const RECIPES: Recipe[] = [
     "duration": "45 分钟",
     "minutes": 45,
     "servings": "按配方准备",
-    "cover": "img_545d6e59da87821b69_thumb.jpg",
-    "coverFull": "img_545d6e59da87821b69.jpg",
-    "gallery": [
-      {
-        "src": "img_545d6e59da87821b69.jpg",
-        "thumb": "img_545d6e59da87821b69_thumb.jpg",
-        "caption": "徽派红烧肉-预览图-1"
-      },
-      {
-        "src": "img_00eee6763af7d28d67.jpg",
-        "thumb": "img_00eee6763af7d28d67_thumb.jpg",
-        "caption": "徽派红烧肉-预览图-2"
-      }
-    ],
+    "cover": "img_00eee6763af7d28d67_thumb.jpg",
+    "coverFull": "img_00eee6763af7d28d67.jpg",
+    "gallery": [],
     "ingredients": [
       "五花肉",
       "白砂糖",
@@ -11614,8 +11580,8 @@ export const RECIPES: Recipe[] = [
     "duration": "五十 分钟",
     "minutes": 50,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡腿肉",
@@ -11857,8 +11823,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_ed0644b64ce262faad_thumb.jpg",
-    "coverFull": "img_ed0644b64ce262faad.jpg",
+    "cover": "img_d830e52508548aa5e3_thumb.jpg",
+    "coverFull": "img_d830e52508548aa5e3.jpg",
     "gallery": [
       {
         "src": "img_ed0644b64ce262faad.jpg",
@@ -12632,8 +12598,8 @@ export const RECIPES: Recipe[] = [
     "duration": "一 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "血肠",
@@ -14091,8 +14057,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1.5 小时",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_93c120b2bbce8ee081_thumb.jpg",
-    "coverFull": "img_93c120b2bbce8ee081.jpg",
+    "cover": "img_fe900df0cd56a1c244_thumb.jpg",
+    "coverFull": "img_fe900df0cd56a1c244.jpg",
     "gallery": [
       {
         "src": "img_93c120b2bbce8ee081.jpg",
@@ -14456,30 +14422,9 @@ export const RECIPES: Recipe[] = [
     "duration": "2.5 小时",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_b60e3008371ed2f441_thumb.jpg",
-    "coverFull": "img_b60e3008371ed2f441.jpg",
-    "gallery": [
-      {
-        "src": "img_b60e3008371ed2f441.jpg",
-        "thumb": "img_b60e3008371ed2f441_thumb.jpg",
-        "caption": "梅菜扣肉-预览图-1"
-      },
-      {
-        "src": "img_7c2687eaa9d5938709.jpg",
-        "thumb": "img_7c2687eaa9d5938709_thumb.jpg",
-        "caption": "梅菜扣肉-预览图-2"
-      },
-      {
-        "src": "img_3230fe8224adbd4fb1.jpg",
-        "thumb": "img_3230fe8224adbd4fb1_thumb.jpg",
-        "caption": "梅菜扣肉-预览图-3"
-      },
-      {
-        "src": "img_cc67459b7fc4159d2d.jpg",
-        "thumb": "img_cc67459b7fc4159d2d_thumb.jpg",
-        "caption": "梅菜扣肉-预览图-4"
-      }
-    ],
+    "cover": "img_cc67459b7fc4159d2d_thumb.jpg",
+    "coverFull": "img_cc67459b7fc4159d2d.jpg",
+    "gallery": [],
     "ingredients": [
       "五花肉",
       "梅菜",
@@ -14795,8 +14740,8 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "大排",
@@ -15455,8 +15400,8 @@ export const RECIPES: Recipe[] = [
     "duration": "2 小时",
     "minutes": 120,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "猪里脊肉",
@@ -15940,8 +15885,8 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "洋葱",
@@ -16970,8 +16915,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_2e6635a30b07bab447_thumb.jpg",
-    "coverFull": "img_2e6635a30b07bab447.jpg",
+    "cover": "img_84127a55434ee4488e_thumb.jpg",
+    "coverFull": "img_84127a55434ee4488e.jpg",
     "gallery": [
       {
         "src": "img_2e6635a30b07bab447.jpg",
@@ -17612,8 +17557,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡翅中",
@@ -18933,8 +18878,8 @@ export const RECIPES: Recipe[] = [
     "duration": "3 小时",
     "minutes": 180,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "猪五花肉或猪肉排骨",
@@ -19249,8 +19194,8 @@ export const RECIPES: Recipe[] = [
     "duration": "3 小时",
     "minutes": 180,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "空气炸锅",
@@ -19589,8 +19534,8 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "按配方准备",
-    "cover": "img_8b27736ff53eec5337_thumb.jpg",
-    "coverFull": "img_8b27736ff53eec5337.jpg",
+    "cover": "img_07839d31ea1833a40c_thumb.jpg",
+    "coverFull": "img_07839d31ea1833a40c.jpg",
     "gallery": [
       {
         "src": "img_8b27736ff53eec5337.jpg",
@@ -20206,8 +20151,8 @@ export const RECIPES: Recipe[] = [
     "duration": "一 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "碎牛肉",
@@ -20683,8 +20628,8 @@ export const RECIPES: Recipe[] = [
     "duration": "45 分钟",
     "minutes": 45,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "五花肉",
@@ -21386,8 +21331,8 @@ export const RECIPES: Recipe[] = [
     "duration": "90 分钟",
     "minutes": 90,
     "servings": "3 人份",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "五花肉 500g（肥瘦相间）",
@@ -21723,8 +21668,8 @@ export const RECIPES: Recipe[] = [
     "duration": "45 分钟",
     "minutes": 45,
     "servings": "按配方准备",
-    "cover": "img_d471fa68f4173a8958_thumb.jpg",
-    "coverFull": "img_d471fa68f4173a8958.jpg",
+    "cover": "img_d7709f6728d745722c_thumb.jpg",
+    "coverFull": "img_d7709f6728d745722c.jpg",
     "gallery": [
       {
         "src": "img_d471fa68f4173a8958.jpg",
@@ -22022,8 +21967,8 @@ export const RECIPES: Recipe[] = [
     "duration": "45 分钟",
     "minutes": 45,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "里脊肉",
@@ -22971,8 +22916,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1.5 小时",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_cedf09435eef02a1b6_thumb.jpg",
-    "coverFull": "img_cedf09435eef02a1b6.jpg",
+    "cover": "img_0fc74d2ae67b30a592_thumb.jpg",
+    "coverFull": "img_0fc74d2ae67b30a592.jpg",
     "gallery": [
       {
         "src": "img_cedf09435eef02a1b6.jpg",
@@ -23401,8 +23346,8 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "新鲜鸡翅（推荐选择鸡翅中，肉质更嫩）",
@@ -24125,8 +24070,8 @@ export const RECIPES: Recipe[] = [
     "duration": "2 小时",
     "minutes": 120,
     "servings": "按配方准备",
-    "cover": "img_cca029cbbc7f1674e7_thumb.jpg",
-    "coverFull": "img_cca029cbbc7f1674e7.jpg",
+    "cover": "img_64b86b5fdad8eba2aa_thumb.jpg",
+    "coverFull": "img_64b86b5fdad8eba2aa.jpg",
     "gallery": [
       {
         "src": "img_cca029cbbc7f1674e7.jpg",
@@ -25095,8 +25040,8 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "猪肉末",
@@ -25237,8 +25182,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "2 人份",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "带皮五花肉",
@@ -25863,20 +25808,9 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_0cf2a82f5ef1dd89f5_thumb.jpg",
-    "coverFull": "img_0cf2a82f5ef1dd89f5.jpg",
-    "gallery": [
-      {
-        "src": "img_0cf2a82f5ef1dd89f5.jpg",
-        "thumb": "img_0cf2a82f5ef1dd89f5_thumb.jpg",
-        "caption": "茭白炒肉-预览图-1"
-      },
-      {
-        "src": "img_74ef46108350ae3e88.jpg",
-        "thumb": "img_74ef46108350ae3e88_thumb.jpg",
-        "caption": "茭白炒肉-预览图-2"
-      }
-    ],
+    "cover": "img_74ef46108350ae3e88_thumb.jpg",
+    "coverFull": "img_74ef46108350ae3e88.jpg",
+    "gallery": [],
     "ingredients": [
       "茭白",
       "瘦肉",
@@ -26130,45 +26064,9 @@ export const RECIPES: Recipe[] = [
     "duration": "45 分钟",
     "minutes": 45,
     "servings": "按配方准备",
-    "cover": "img_448de518911ed64282_thumb.jpg",
-    "coverFull": "img_448de518911ed64282.jpg",
-    "gallery": [
-      {
-        "src": "img_448de518911ed64282.jpg",
-        "thumb": "img_448de518911ed64282_thumb.jpg",
-        "caption": "荔枝肉-预览图-1"
-      },
-      {
-        "src": "img_20986dd945aa9ff7e2.jpg",
-        "thumb": "img_20986dd945aa9ff7e2_thumb.jpg",
-        "caption": "荔枝肉-预览图-2"
-      },
-      {
-        "src": "img_33a85dd44634f875f5.jpg",
-        "thumb": "img_33a85dd44634f875f5_thumb.jpg",
-        "caption": "荔枝肉-预览图-3"
-      },
-      {
-        "src": "img_4aa9b0904e9929f733.jpg",
-        "thumb": "img_4aa9b0904e9929f733_thumb.jpg",
-        "caption": "荔枝肉-预览图-4"
-      },
-      {
-        "src": "img_2f3e1b46e718c5c9b5.jpg",
-        "thumb": "img_2f3e1b46e718c5c9b5_thumb.jpg",
-        "caption": "荔枝肉-预览图-5"
-      },
-      {
-        "src": "img_222705f3063c6dc308.jpg",
-        "thumb": "img_222705f3063c6dc308_thumb.jpg",
-        "caption": "荔枝肉-预览图-6"
-      },
-      {
-        "src": "img_ab066c822cc61bf157.jpg",
-        "thumb": "img_ab066c822cc61bf157_thumb.jpg",
-        "caption": "荔枝肉-预览图-7"
-      }
-    ],
+    "cover": "img_ab066c822cc61bf157_thumb.jpg",
+    "coverFull": "img_ab066c822cc61bf157.jpg",
+    "gallery": [],
     "ingredients": [
       "瘦肉",
       "凤梨",
@@ -26530,8 +26428,8 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "按配方准备",
-    "cover": "img_4ff29307c877d51b45_thumb.jpg",
-    "coverFull": "img_4ff29307c877d51b45.jpg",
+    "cover": "img_43f4f4b0678dc74e42_thumb.jpg",
+    "coverFull": "img_43f4f4b0678dc74e42.jpg",
     "gallery": [
       {
         "src": "img_4ff29307c877d51b45.jpg",
@@ -26722,8 +26620,8 @@ export const RECIPES: Recipe[] = [
     "duration": "两 小时",
     "minutes": 120,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "羊排",
@@ -26978,8 +26876,8 @@ export const RECIPES: Recipe[] = [
     "duration": "",
     "minutes": 0,
     "servings": "2 人份",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡腿 2 个（约 500g）",
@@ -27467,8 +27365,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "五花肉薄片",
@@ -27689,8 +27587,8 @@ export const RECIPES: Recipe[] = [
     "duration": "2.5 小时",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "猪前肘",
@@ -28265,8 +28163,8 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "2 人份",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "红薯粉丝",
@@ -29752,8 +29650,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "肋排",
@@ -30743,8 +30641,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "1 人份",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "青椒（吃辣的话推荐用杭椒，螺丝椒，不吃辣的用尖椒，甜椒）",
@@ -31008,20 +30906,9 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_8aee6a93820729c00a_thumb.jpg",
-    "coverFull": "img_8aee6a93820729c00a.jpg",
-    "gallery": [
-      {
-        "src": "img_8aee6a93820729c00a.jpg",
-        "thumb": "img_8aee6a93820729c00a_thumb.jpg",
-        "caption": "酱排骨-预览图-1"
-      },
-      {
-        "src": "img_cea0aec504bea54782.jpg",
-        "thumb": "img_cea0aec504bea54782_thumb.jpg",
-        "caption": "酱排骨-预览图-2"
-      }
-    ],
+    "cover": "img_cea0aec504bea54782_thumb.jpg",
+    "coverFull": "img_cea0aec504bea54782.jpg",
+    "gallery": [],
     "ingredients": [
       "排骨",
       "五香粉",
@@ -31631,13 +31518,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_bd4d8fc437ed2dd96e_thumb.jpg",
     "coverFull": "img_bd4d8fc437ed2dd96e.jpg",
-    "gallery": [
-      {
-        "src": "img_bd4d8fc437ed2dd96e.jpg",
-        "thumb": "img_bd4d8fc437ed2dd96e_thumb.jpg",
-        "caption": "醉排骨-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "排骨",
       "白砂糖",
@@ -32721,8 +32602,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "1 人份",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "猪里脊（可以买超市切好且称重好的肉丝）",
@@ -33847,8 +33728,8 @@ export const RECIPES: Recipe[] = [
     "duration": "45 分钟",
     "minutes": 45,
     "servings": "按配方准备",
-    "cover": "img_209b8145b7134e047d_thumb.jpg",
-    "coverFull": "img_209b8145b7134e047d.jpg",
+    "cover": "img_ca908ff50e2b62ad1d_thumb.jpg",
+    "coverFull": "img_ca908ff50e2b62ad1d.jpg",
     "gallery": [
       {
         "src": "img_209b8145b7134e047d.jpg",
@@ -34070,8 +33951,8 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "里脊肉 200g",
@@ -34424,7 +34305,7 @@ export const RECIPES: Recipe[] = [
       }
     ],
     "sourcePath": "dishes/meat_dish/鱼香肉丝.md",
-    "featured": true,
+    "featured": false,
     "search": "鱼香肉丝 meat_dish 鱼香肉丝是一道经典川菜，口味酸甜微辣，肉丝滑嫩，配以胡萝卜、青椒和木耳，口感丰富。富含蛋白质和多种维生素，荤素搭配，营养均衡。制作有一定难度，需要调好鱼香汁并掌握翻炒火候，新手建议严格按步骤操作。预计制作时长约 40 分钟（不含木耳泡发时间）。 里脊肉 200g\n胡萝卜 100g\n青椒 100g\n木耳（干） 5g\n生抽 10ml\n料酒 5ml\n蛋清 1 个\n淀粉 10g\n醋 15ml\n白糖 10g\n盐 5g\n姜 20g\n葱 20g\n蒜 2 瓣\n豆瓣酱 15g 注意，这道菜仅有足够 1-2 人食用的版本。 制作腌料和香碗汁\n制作腌料：将下列原料混合：\n生抽 5ml\n料酒 5ml\n淀粉 5g\n水 20ml\n蛋清 1 个\n制作香汁：将下列原料混合：\n生抽 5ml\n醋 15ml\n白糖 10 克\n盐 1 克\n淀粉 5g\n水 20ml\n处理原料\n用腌料腌制里脊肉 15-30 分钟。注意将肉抓匀。\n干木耳泡 4 个小时，洗净，切成小块。\n青椒洗净，去蒂，切成丝。\n胡萝卜洗净，切成丝，将胡萝卜丝焯水。\n焯水\n姜、蒜切沫。\n葱切成 5mm 的小段。\n炒熟各种材料\n将锅烧热，加入 15ml 油。\n向锅内倒入准备好的腌肉，快速滑散至变白，盛出备用。\n将锅烧热，加入 5ml 油。\n倒入全部葱、姜、蒜、豆瓣酱。\n倒入全部胡萝卜，翻炒 20s 后，放入青椒和木耳，翻炒 2 分钟。\n倒入炒过的肉。快速翻炒均匀。注意不要炒超过 20 秒。\n倒入香汁。快速翻炒均匀。注意不要炒超过 15 秒。\n关火，盛盘。 如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 issue 或 pull request 。"
   },
   {
@@ -35036,8 +34917,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "青菜（油菜、油麦菜、菠菜）",
@@ -35297,8 +35178,8 @@ export const RECIPES: Recipe[] = [
     "duration": "45 分钟",
     "minutes": 45,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡腿肉（去骨）",
@@ -35964,8 +35845,8 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "按配方准备",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡腿",
@@ -36282,8 +36163,8 @@ export const RECIPES: Recipe[] = [
     "duration": "25 分钟",
     "minutes": 25,
     "servings": "1 人份",
-    "cover": "img_34cd0572d14a0a17c0_thumb.jpg",
-    "coverFull": "img_34cd0572d14a0a17c0.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "黄瓜",
@@ -36913,13 +36794,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_6a17902940d26a56fb_thumb.jpg",
     "coverFull": "img_6a17902940d26a56fb.jpg",
-    "gallery": [
-      {
-        "src": "img_6a17902940d26a56fb.jpg",
-        "thumb": "img_6a17902940d26a56fb_thumb.jpg",
-        "caption": "上汤娃娃菜"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "娃娃菜",
       "皮蛋",
@@ -37376,60 +37251,9 @@ export const RECIPES: Recipe[] = [
     "duration": "",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_5211c1d7164a11623f_thumb.jpg",
-    "coverFull": "img_5211c1d7164a11623f.jpg",
-    "gallery": [
-      {
-        "src": "img_5211c1d7164a11623f.jpg",
-        "thumb": "img_5211c1d7164a11623f_thumb.jpg",
-        "caption": "干木耳"
-      },
-      {
-        "src": "img_200cca6431df8efe3d.jpg",
-        "thumb": "img_200cca6431df8efe3d_thumb.jpg",
-        "caption": "木耳"
-      },
-      {
-        "src": "img_0a2244db6cf02f8198.jpg",
-        "thumb": "img_0a2244db6cf02f8198_thumb.jpg",
-        "caption": "泡发后"
-      },
-      {
-        "src": "img_499f47d7ecc97c6990.jpg",
-        "thumb": "img_499f47d7ecc97c6990_thumb.jpg",
-        "caption": "木耳根"
-      },
-      {
-        "src": "img_f95dd69c33070cf876.jpg",
-        "thumb": "img_f95dd69c33070cf876_thumb.jpg",
-        "caption": "木耳根"
-      },
-      {
-        "src": "img_15d4bd7e6ce37198d5.jpg",
-        "thumb": "img_15d4bd7e6ce37198d5_thumb.jpg",
-        "caption": "剪去部分"
-      },
-      {
-        "src": "img_418689f135bb5dd1e4.jpg",
-        "thumb": "img_418689f135bb5dd1e4_thumb.jpg",
-        "caption": "水煮1.5-2分钟"
-      },
-      {
-        "src": "img_6f764d2c1522b12de8.jpg",
-        "thumb": "img_6f764d2c1522b12de8_thumb.jpg",
-        "caption": "蒜瓣和干辣椒"
-      },
-      {
-        "src": "img_1c173494849d536d40.jpg",
-        "thumb": "img_1c173494849d536d40_thumb.jpg",
-        "caption": "调料拌匀"
-      },
-      {
-        "src": "img_1858a11496cb4246c7.jpg",
-        "thumb": "img_1858a11496cb4246c7_thumb.jpg",
-        "caption": "凉拌木耳-预览图-10"
-      }
-    ],
+    "cover": "img_1858a11496cb4246c7_thumb.jpg",
+    "coverFull": "img_1858a11496cb4246c7.jpg",
+    "gallery": [],
     "ingredients": [
       "干木耳 （湿木耳也可，但不能太久之前泡发的，必须是新鲜的湿木耳）",
       "蒜瓣",
@@ -37703,8 +37527,8 @@ export const RECIPES: Recipe[] = [
     "duration": "",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "油麦菜",
@@ -37910,13 +37734,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_76315c5be4be1c2b95_thumb.jpg",
     "coverFull": "img_76315c5be4be1c2b95.jpg",
-    "gallery": [
-      {
-        "src": "img_76315c5be4be1c2b95.jpg",
-        "thumb": "img_76315c5be4be1c2b95_thumb.jpg",
-        "caption": "凉拌莴笋-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "莴笋",
       "萝卜",
@@ -38133,8 +37951,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "1 人份",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "豆腐 （推荐选用北豆腐或老豆腐）",
@@ -38437,8 +38255,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "1 人份",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "金针菇",
@@ -38741,8 +38559,8 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "1 人份",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "黄瓜",
@@ -38973,13 +38791,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_95d16aa2780bce59fd_thumb.jpg",
     "coverFull": "img_95d16aa2780bce59fd.jpg",
-    "gallery": [
-      {
-        "src": "img_95d16aa2780bce59fd.jpg",
-        "thumb": "img_95d16aa2780bce59fd_thumb.jpg",
-        "caption": "包菜炒鸡蛋粉丝-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "包菜",
       "鸡蛋",
@@ -39216,8 +39028,8 @@ export const RECIPES: Recipe[] = [
     "duration": "25 分钟",
     "minutes": 25,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "土豆",
@@ -39638,8 +39450,8 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "瓠瓜（葫芦）",
@@ -40552,8 +40364,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "2 人份",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "日本豆腐（玉子豆腐）",
@@ -41369,30 +41181,9 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_af8b9b6733c2df4159_thumb.jpg",
-    "coverFull": "img_af8b9b6733c2df4159.jpg",
-    "gallery": [
-      {
-        "src": "img_af8b9b6733c2df4159.jpg",
-        "thumb": "img_af8b9b6733c2df4159_thumb.jpg",
-        "caption": "手撕包菜-预览图-1"
-      },
-      {
-        "src": "img_ca1660a4a3220f56b5.jpg",
-        "thumb": "img_ca1660a4a3220f56b5_thumb.jpg",
-        "caption": "手撕包菜-预览图-2"
-      },
-      {
-        "src": "img_a9ba26ae1f8d60df40.jpg",
-        "thumb": "img_a9ba26ae1f8d60df40_thumb.jpg",
-        "caption": "手撕包菜-预览图-3"
-      },
-      {
-        "src": "img_aec044e8e5ff8503a3.jpg",
-        "thumb": "img_aec044e8e5ff8503a3_thumb.jpg",
-        "caption": "手撕包菜-预览图-4"
-      }
-    ],
+    "cover": "img_aec044e8e5ff8503a3_thumb.jpg",
+    "coverFull": "img_aec044e8e5ff8503a3.jpg",
+    "gallery": [],
     "ingredients": [
       "包菜",
       "五花肉",
@@ -41699,30 +41490,9 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_6acf279e88ffac48f5_thumb.jpg",
-    "coverFull": "img_6acf279e88ffac48f5.jpg",
-    "gallery": [
-      {
-        "src": "img_6acf279e88ffac48f5.jpg",
-        "thumb": "img_6acf279e88ffac48f5_thumb.jpg",
-        "caption": "拔丝土豆-预览图-1"
-      },
-      {
-        "src": "img_cbf70fc243e96db79b.jpg",
-        "thumb": "img_cbf70fc243e96db79b_thumb.jpg",
-        "caption": "拔丝土豆-预览图-2"
-      },
-      {
-        "src": "img_604e898fe26dbc141f.jpg",
-        "thumb": "img_604e898fe26dbc141f_thumb.jpg",
-        "caption": "拔丝土豆-预览图-3"
-      },
-      {
-        "src": "img_9812ba900a3c356114.jpg",
-        "thumb": "img_9812ba900a3c356114_thumb.jpg",
-        "caption": "拔丝土豆-预览图-4"
-      }
-    ],
+    "cover": "img_9812ba900a3c356114_thumb.jpg",
+    "coverFull": "img_9812ba900a3c356114.jpg",
+    "gallery": [],
     "ingredients": [
       "土豆",
       "食用油",
@@ -41933,8 +41703,8 @@ export const RECIPES: Recipe[] = [
     "duration": "十五 分钟",
     "minutes": 15,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "玉米粒（建议使用甜玉米）",
@@ -42159,13 +41929,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_618e55a8a0b519ee73_thumb.jpg",
     "coverFull": "img_618e55a8a0b519ee73.jpg",
-    "gallery": [
-      {
-        "src": "img_618e55a8a0b519ee73.jpg",
-        "thumb": "img_618e55a8a0b519ee73_thumb.jpg",
-        "caption": "椒盐玉米"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "玉米粒",
       "椒盐",
@@ -42639,8 +42403,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "食用油",
@@ -42799,8 +42563,8 @@ export const RECIPES: Recipe[] = [
     "duration": "十 分钟",
     "minutes": 10,
     "servings": "2 人份",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡蛋",
@@ -43026,13 +42790,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_6c2fe18ca0eee616d6_thumb.jpg",
     "coverFull": "img_6c2fe18ca0eee616d6.jpg",
-    "gallery": [
-      {
-        "src": "img_6c2fe18ca0eee616d6.jpg",
-        "thumb": "img_6c2fe18ca0eee616d6_thumb.jpg",
-        "caption": "洋葱炒鸡蛋-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "鸡蛋",
       "洋葱",
@@ -43178,8 +42936,8 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "2 人份",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "花菜",
@@ -43417,8 +43175,8 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "南瓜",
@@ -43595,8 +43353,8 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "土豆",
@@ -43971,8 +43729,8 @@ export const RECIPES: Recipe[] = [
     "duration": "二十 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "茄子",
@@ -44326,8 +44084,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "1 人份",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "青菜"
@@ -45039,13 +44797,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_94d260a75554f5cf80_thumb.jpg",
     "coverFull": "img_94d260a75554f5cf80.jpg",
-    "gallery": [
-      {
-        "src": "img_94d260a75554f5cf80.jpg",
-        "thumb": "img_94d260a75554f5cf80_thumb.jpg",
-        "caption": "烤茄子-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "茄子",
       "食用油",
@@ -45568,8 +45320,8 @@ export const RECIPES: Recipe[] = [
     "duration": "5 分钟",
     "minutes": 5,
     "servings": "1 人份",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "皮蛋",
@@ -45986,8 +45738,8 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "豆角",
@@ -46230,20 +45982,9 @@ export const RECIPES: Recipe[] = [
     "duration": "25 分钟",
     "minutes": 25,
     "servings": "按配方准备",
-    "cover": "img_24f9fcb076e183b7d9_thumb.jpg",
-    "coverFull": "img_24f9fcb076e183b7d9.jpg",
-    "gallery": [
-      {
-        "src": "img_24f9fcb076e183b7d9.jpg",
-        "thumb": "img_24f9fcb076e183b7d9_thumb.jpg",
-        "caption": "红烧冬瓜-预览图-1"
-      },
-      {
-        "src": "img_6f92a9dad52ac9124f.jpg",
-        "thumb": "img_6f92a9dad52ac9124f_thumb.jpg",
-        "caption": "红烧冬瓜-预览图-2"
-      }
-    ],
+    "cover": "img_6f92a9dad52ac9124f_thumb.jpg",
+    "coverFull": "img_6f92a9dad52ac9124f.jpg",
+    "gallery": [],
     "ingredients": [
       "冬瓜",
       "食用油",
@@ -46488,8 +46229,8 @@ export const RECIPES: Recipe[] = [
     "duration": "45 分钟",
     "minutes": 45,
     "servings": "2 人份",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "大蒜",
@@ -46795,8 +46536,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "老豆腐",
@@ -47252,8 +46993,8 @@ export const RECIPES: Recipe[] = [
     "duration": "45 分钟",
     "minutes": 45,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "茄子",
@@ -47505,25 +47246,9 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_34ec9136d98c5e5199_thumb.jpg",
-    "coverFull": "img_34ec9136d98c5e5199.jpg",
-    "gallery": [
-      {
-        "src": "img_34ec9136d98c5e5199.jpg",
-        "thumb": "img_34ec9136d98c5e5199_thumb.jpg",
-        "caption": "莴笋叶煎饼-预览图-1"
-      },
-      {
-        "src": "img_d9cdc2cb892486a7d6.jpg",
-        "thumb": "img_d9cdc2cb892486a7d6_thumb.jpg",
-        "caption": "莴笋叶煎饼-预览图-2"
-      },
-      {
-        "src": "img_bd02c20476981317b5.jpg",
-        "thumb": "img_bd02c20476981317b5_thumb.jpg",
-        "caption": "莴笋叶煎饼-预览图-3"
-      }
-    ],
+    "cover": "img_bd02c20476981317b5_thumb.jpg",
+    "coverFull": "img_bd02c20476981317b5.jpg",
+    "gallery": [],
     "ingredients": [
       "莴笋叶",
       "鸡蛋",
@@ -47875,8 +47600,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "1 人份",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "白豆腐",
@@ -48295,13 +48020,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_ec3243758f987999da_thumb.jpg",
     "coverFull": "img_ec3243758f987999da.jpg",
-    "gallery": [
-      {
-        "src": "img_ec3243758f987999da.jpg",
-        "thumb": "img_ec3243758f987999da_thumb.jpg",
-        "caption": "蒜蓉空心菜-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "空心菜",
       "蒜末",
@@ -48514,8 +48233,8 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "2 人份",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "西兰花 1 个",
@@ -48735,8 +48454,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "茄子",
@@ -49021,13 +48740,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_d3f2abfa9ee4a6b89d_thumb.jpg",
     "coverFull": "img_d3f2abfa9ee4a6b89d.jpg",
-    "gallery": [
-      {
-        "src": "img_d3f2abfa9ee4a6b89d.jpg",
-        "thumb": "img_d3f2abfa9ee4a6b89d_thumb.jpg",
-        "caption": "虎皮青椒"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "青椒",
       "大蒜",
@@ -49254,20 +48967,9 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "按配方准备",
-    "cover": "img_f5c26a93556ec68b06_thumb.jpg",
-    "coverFull": "img_f5c26a93556ec68b06.jpg",
-    "gallery": [
-      {
-        "src": "img_f5c26a93556ec68b06.jpg",
-        "thumb": "img_f5c26a93556ec68b06_thumb.jpg",
-        "caption": "蚝油三鲜菇-预览图-1"
-      },
-      {
-        "src": "img_4b15f3d95ed4425f2d.jpg",
-        "thumb": "img_4b15f3d95ed4425f2d_thumb.jpg",
-        "caption": "蚝油三鲜菇-预览图-2"
-      }
-    ],
+    "cover": "img_4b15f3d95ed4425f2d_thumb.jpg",
+    "coverFull": "img_4b15f3d95ed4425f2d.jpg",
+    "gallery": [],
     "ingredients": [
       "香菇",
       "蟹味菇",
@@ -49597,8 +49299,8 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "生菜",
@@ -49810,8 +49512,8 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "1 人份",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "西红柿",
@@ -50128,7 +49830,7 @@ export const RECIPES: Recipe[] = [
       }
     ],
     "sourcePath": "dishes/vegetable_dish/西红柿炒鸡蛋.md",
-    "featured": true,
+    "featured": false,
     "search": "西红柿炒鸡蛋 vegetable_dish 一道酸甜开胃的家常菜肴，嫩滑的鸡蛋裹着软烂多汁的西红柿，是中国家庭餐桌上的经典味道。鸡蛋提供优质蛋白质，西红柿富含维生素 c 和番茄红素，营养均衡好吸收。步骤简单，原材料易得，特别适合厨房新手入门，从头备菜到盛盘出锅大约只需 15 分钟。 西红柿\n鸡蛋\n食用油\n盐\n糖（可选）\n葱花（可选） 每次制作前需要确定计划做几份。一份正好够 1 个人食用\n总量：\n西红柿 = 1 个（约 180g） * 份数\n鸡蛋 = 1.5 个 * 份数，向上取整\n食用油 = 4ml * 鸡蛋/个\n盐 = 1.5-2g * 份数\n糖 = 0-2g * 份数\n葱花 = 0-10g * 份数 西红柿洗净\n可选：去掉西红柿的外表皮\n开水烫表皮，然后将西红柿放入冷水，剥去外皮\n西红柿去蒂，切成边长不超过 4cm 的小块，即为 西红柿块\n将鸡蛋打入碗中，加入 1g * 份数 的盐，搅匀，即为 鸡蛋液\n可以考虑向鸡蛋中加入 1ml 醋，这可以去除腥味，令鸡蛋更蓬松\n热锅，加入食用油\n油热后，倒入 鸡蛋液。翻炒至鸡蛋结为固体且颜色微微发黄，即为 半熟鸡蛋\n关火。将 半熟鸡蛋 盛盘，重新开火\n注意：不要洗锅\n加入 西红柿块，锅铲拍打并翻炒 20 秒，或至西红柿软烂\n向锅中加入 半熟鸡蛋，翻炒均匀\n可以考虑加入 10ml 番茄酱和 50ml 清水，增加汤汁\n可以额外加入一些其它熟肉和材料\n加入剩余的盐、糖（可选，如果倾向于甜味版本）、葱花（可选），翻炒均匀\n关火，盛盘 这道菜根据不同的口味偏好，存在诸多版本，包括且不限于：\n快速做法：\n直接在有半熟鸡蛋的锅中加入 西红柿块，与鸡蛋一起翻炒直至西红柿软烂\n继续 第 10 步\n加入盐 改为 “加入两滴生抽”\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 issue 或 pull request 。"
   },
   {
@@ -50144,13 +49846,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_0031b2df160744b7cb_thumb.jpg",
     "coverFull": "img_0031b2df160744b7cb.jpg",
-    "gallery": [
-      {
-        "src": "img_0031b2df160744b7cb.jpg",
-        "thumb": "img_0031b2df160744b7cb_thumb.jpg",
-        "caption": "西红柿豆腐汤羹-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "西红柿",
       "鸡蛋",
@@ -50559,13 +50255,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_26200422c3f02b99ef_thumb.jpg",
     "coverFull": "img_26200422c3f02b99ef.jpg",
-    "gallery": [
-      {
-        "src": "img_26200422c3f02b99ef.jpg",
-        "thumb": "img_26200422c3f02b99ef_thumb.jpg",
-        "caption": "话梅煮毛豆-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "毛豆",
       "话梅",
@@ -50678,8 +50368,8 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "土豆",
@@ -50909,7 +50599,7 @@ export const RECIPES: Recipe[] = [
       }
     ],
     "sourcePath": "dishes/vegetable_dish/酸辣土豆丝.md",
-    "featured": true,
+    "featured": false,
     "search": "酸辣土豆丝 vegetable_dish 酸辣开胃的经典家常菜，口感脆爽，色泽鲜亮，属于大众喜爱的快手小炒。土豆提供碳水化合物和钾元素，辣椒富含维生素 c，有助于增进食欲。操作步骤简单明了，对新手十分友好，从备料到出锅大约只需 20 分钟。 土豆\n大蒜\n青椒\n红椒\n干辣椒\n葱\n生抽\n陈醋\n盐 每份：\n土豆 240g（越细越长更好）\n大蒜 4 瓣\n青椒 0.5 个\n红椒 0.5 个\n干辣椒 3 个\n葱 1 根\n生抽 5ml\n陈醋 10ml\n盐 2g\n食用油 10-15ml 土豆去皮、切丝（或用刨丝器）。\n切好的土豆丝用清水清洗，去除多余的淀粉，然后对土豆丝焯水 10 秒。沥干，备用。\n葱切成葱花；大蒜拍碎切成蒜末（分为两等份备用）；干辣椒切小段；青红椒切丝。\n热锅，小火热油，下入一半的葱花（葱白部分）、一半的蒜末和干辣椒爆香。\n加入青红椒翻炒几下，加入土豆丝翻炒至变色。\n加 5ml 生抽，10ml 陈醋，倒入剩下的一半蒜末和 2g 盐快速翻炒均匀。\n出锅前撒上剩余的葱花，翻匀即可装盘。 清洗土豆丝淀粉一定要去干净，不然会全黏在一起\n加入蒜末、盐后应尽快出锅，保留蒜香以及避免破坏口感。\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 issue 或 pull request 。"
   },
   {
@@ -50923,8 +50613,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "金针菇",
@@ -51117,8 +50807,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "2 人份",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡蛋",
@@ -51451,8 +51141,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "豆角",
@@ -51748,8 +51438,8 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "按配方准备",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "皮蛋",
@@ -52245,8 +51935,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "1 人份",
-    "cover": "img_6a17902940d26a56fb_thumb.jpg",
-    "coverFull": "img_6a17902940d26a56fb.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "黄瓜",
@@ -53461,8 +53151,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "1 人份",
-    "cover": "img_54cee2762343bd0a6d_thumb.jpg",
-    "coverFull": "img_54cee2762343bd0a6d.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "青蟹（别称：肉蟹）",
@@ -53721,8 +53411,8 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "2 人份",
-    "cover": "img_54cee2762343bd0a6d_thumb.jpg",
-    "coverFull": "img_54cee2762343bd0a6d.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鳝丝",
@@ -54726,8 +54416,8 @@ export const RECIPES: Recipe[] = [
     "duration": "二十 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_54cee2762343bd0a6d_thumb.jpg",
-    "coverFull": "img_54cee2762343bd0a6d.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "原料：",
@@ -55024,8 +54714,8 @@ export const RECIPES: Recipe[] = [
     "duration": "2 小时",
     "minutes": 120,
     "servings": "按配方准备",
-    "cover": "img_54cee2762343bd0a6d_thumb.jpg",
-    "coverFull": "img_54cee2762343bd0a6d.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "巴沙鱼",
@@ -55382,13 +55072,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_2c71a391f1a899d040_thumb.jpg",
     "coverFull": "img_2c71a391f1a899d040.jpg",
-    "gallery": [
-      {
-        "src": "img_2c71a391f1a899d040.jpg",
-        "thumb": "img_2c71a391f1a899d040_thumb.jpg",
-        "caption": "油焖大虾-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "黑虎虾 or 明虾、",
       "葱、姜",
@@ -55700,13 +55384,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_20934ec90f742597a3_thumb.jpg",
     "coverFull": "img_20934ec90f742597a3.jpg",
-    "gallery": [
-      {
-        "src": "img_20934ec90f742597a3.jpg",
-        "thumb": "img_20934ec90f742597a3_thumb.jpg",
-        "caption": "烤鱼-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "草鱼（农贸市场或者超市让店家杀掉，去除不要的器官）",
       "大葱",
@@ -56157,8 +55835,8 @@ export const RECIPES: Recipe[] = [
     "duration": "二十 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_54cee2762343bd0a6d_thumb.jpg",
-    "coverFull": "img_54cee2762343bd0a6d.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "生蚝",
@@ -56319,25 +55997,9 @@ export const RECIPES: Recipe[] = [
     "duration": "三十 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_e81df88cc9b31d9049_thumb.jpg",
-    "coverFull": "img_e81df88cc9b31d9049.jpg",
-    "gallery": [
-      {
-        "src": "img_e81df88cc9b31d9049.jpg",
-        "thumb": "img_e81df88cc9b31d9049_thumb.jpg",
-        "caption": "改刀"
-      },
-      {
-        "src": "img_5729923d4aa0ea39f5.jpg",
-        "thumb": "img_5729923d4aa0ea39f5_thumb.jpg",
-        "caption": "清蒸鲈鱼-预览图-2"
-      },
-      {
-        "src": "img_8819a02a0ef416f63a.jpg",
-        "thumb": "img_8819a02a0ef416f63a_thumb.jpg",
-        "caption": "清蒸鲈鱼-预览图-3"
-      }
-    ],
+    "cover": "img_8819a02a0ef416f63a_thumb.jpg",
+    "coverFull": "img_8819a02a0ef416f63a.jpg",
+    "gallery": [],
     "ingredients": [
       "鲈鱼（害怕杀鱼的同学可以让店家帮忙杀）",
       "香葱",
@@ -56648,13 +56310,7 @@ export const RECIPES: Recipe[] = [
     "servings": "1 人份",
     "cover": "img_d978bb3d330ee6036a_thumb.jpg",
     "coverFull": "img_d978bb3d330ee6036a.jpg",
-    "gallery": [
-      {
-        "src": "img_d978bb3d330ee6036a.jpg",
-        "thumb": "img_d978bb3d330ee6036a_thumb.jpg",
-        "caption": "白灼虾"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "活虾",
       "洋葱",
@@ -56945,20 +56601,9 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_cc9ecb0aea1aedcc4e_thumb.jpg",
-    "coverFull": "img_cc9ecb0aea1aedcc4e.jpg",
-    "gallery": [
-      {
-        "src": "img_cc9ecb0aea1aedcc4e.jpg",
-        "thumb": "img_cc9ecb0aea1aedcc4e_thumb.jpg",
-        "caption": "腌制"
-      },
-      {
-        "src": "img_5546c4f08b2053e5b1.jpg",
-        "thumb": "img_5546c4f08b2053e5b1_thumb.jpg",
-        "caption": "糖醋鲤鱼-预览图-2"
-      }
-    ],
+    "cover": "img_5546c4f08b2053e5b1_thumb.jpg",
+    "coverFull": "img_5546c4f08b2053e5b1.jpg",
+    "gallery": [],
     "ingredients": [
       "鲤鱼",
       "番茄酱",
@@ -57367,8 +57012,8 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "按配方准备",
-    "cover": "img_54cee2762343bd0a6d_thumb.jpg",
-    "coverFull": "img_54cee2762343bd0a6d.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "姜、蒜瓣、干辣椒",
@@ -57692,8 +57337,8 @@ export const RECIPES: Recipe[] = [
     "duration": "2.5 小时",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_54cee2762343bd0a6d_thumb.jpg",
-    "coverFull": "img_54cee2762343bd0a6d.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "注：如果有可能，尽量另准备一把菜刀，超市或市场上均有廉价且刀片更厚的菜刀，刀片厚度在 5-7mm 为最佳。",
@@ -58161,8 +57806,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_54cee2762343bd0a6d_thumb.jpg",
-    "coverFull": "img_54cee2762343bd0a6d.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "大葱、姜、大蒜、干辣椒",
@@ -58590,8 +58235,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_54cee2762343bd0a6d_thumb.jpg",
-    "coverFull": "img_54cee2762343bd0a6d.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "肉蟹（推荐优先级从高到低：缅甸黑蟹、青蟹、梭子蟹、大闸蟹）",
@@ -59959,20 +59604,9 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "按配方准备",
-    "cover": "img_bb953be4a6d3e44aa6_thumb.jpg",
-    "coverFull": "img_bb953be4a6d3e44aa6.jpg",
-    "gallery": [
-      {
-        "src": "img_bb953be4a6d3e44aa6.jpg",
-        "thumb": "img_bb953be4a6d3e44aa6_thumb.jpg",
-        "caption": "蒜蓉虾-预览图-1"
-      },
-      {
-        "src": "img_f38c038217a77a7bfc.jpg",
-        "thumb": "img_f38c038217a77a7bfc_thumb.jpg",
-        "caption": "蒜蓉虾-预览图-2"
-      }
-    ],
+    "cover": "img_f38c038217a77a7bfc_thumb.jpg",
+    "coverFull": "img_f38c038217a77a7bfc.jpg",
+    "gallery": [],
     "ingredients": [
       "海虾",
       "蒜蓉酱",
@@ -60340,25 +59974,9 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_7042d851aa20061897_thumb.jpg",
-    "coverFull": "img_7042d851aa20061897.jpg",
-    "gallery": [
-      {
-        "src": "img_7042d851aa20061897.jpg",
-        "thumb": "img_7042d851aa20061897_thumb.jpg",
-        "caption": "蛏抱蛋-预览图-1"
-      },
-      {
-        "src": "img_fa82648437343f64db.jpg",
-        "thumb": "img_fa82648437343f64db_thumb.jpg",
-        "caption": "蛏抱蛋-预览图-2"
-      },
-      {
-        "src": "img_88f176e1444b0a298b.jpg",
-        "thumb": "img_88f176e1444b0a298b_thumb.jpg",
-        "caption": "蛏抱蛋-预览图-3"
-      }
-    ],
+    "cover": "img_88f176e1444b0a298b_thumb.jpg",
+    "coverFull": "img_88f176e1444b0a298b.jpg",
+    "gallery": [],
     "ingredients": [
       "蛏子",
       "鸡蛋",
@@ -60576,8 +60194,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "2 人份",
-    "cover": "img_54cee2762343bd0a6d_thumb.jpg",
-    "coverFull": "img_54cee2762343bd0a6d.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "螃蟹（首选河蟹，次选梭子蟹）",
@@ -63160,8 +62778,8 @@ export const RECIPES: Recipe[] = [
     "duration": "60 分钟",
     "minutes": 60,
     "servings": "2 人份",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "全麦面粉(Atta)",
@@ -63805,8 +63423,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1.5 小时",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "中筋面粉（或高筋面粉）",
@@ -64373,8 +63991,8 @@ export const RECIPES: Recipe[] = [
     "duration": "90 分钟",
     "minutes": 90,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "巴斯马蒂长粒香米(Basmati Rice)",
@@ -65070,8 +64688,8 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "1 人份",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "米饭",
@@ -65347,8 +64965,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "3 人份",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "大米",
@@ -67085,8 +66703,8 @@ export const RECIPES: Recipe[] = [
     "duration": "3 小时",
     "minutes": 180,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "擀面杖",
@@ -67668,13 +67286,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_dfeed5f134da54a807_thumb.jpg",
     "coverFull": "img_dfeed5f134da54a807.jpg",
-    "gallery": [
-      {
-        "src": "img_dfeed5f134da54a807.jpg",
-        "thumb": "img_dfeed5f134da54a807_thumb.jpg",
-        "caption": "Pams Mixed Veges"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "冷饭（干一点的为佳）",
       "鸡蛋",
@@ -68407,13 +68019,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_db42cec86175f73e3b_thumb.jpg",
     "coverFull": "img_db42cec86175f73e3b.jpg",
-    "gallery": [
-      {
-        "src": "img_db42cec86175f73e3b.jpg",
-        "thumb": "img_db42cec86175f73e3b_thumb.jpg",
-        "caption": "日式咖喱饭成品"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "咖喱块（推荐品牌好侍）",
       "土豆",
@@ -68829,13 +68435,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_ec5ee985d82532afe1_thumb.jpg",
     "coverFull": "img_ec5ee985d82532afe1.jpg",
-    "gallery": [
-      {
-        "src": "img_ec5ee985d82532afe1.jpg",
-        "thumb": "img_ec5ee985d82532afe1_thumb.jpg",
-        "caption": "日式肥牛丼饭"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "洋葱（务必选用外皮为白黄色的洋葱，不要用紫色的洋葱）",
       "肥牛（火锅肥牛即可，也可选用原切肥牛片）",
@@ -69251,8 +68851,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "面食材料：可以是手工面条、龙须面、面鱼，也可以是泡面面饼、各类规格粉丝，或者是其他任何自己所喜欢的面食形式。",
@@ -69916,8 +69516,8 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "1 人份",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "白面煎饼（市售山东煎饼，或自制）",
@@ -70782,8 +70382,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "1 人份",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "年糕/白粿 （形状不限）",
@@ -71590,8 +71190,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "炒河粉、猪肉/牛肉",
@@ -71911,8 +71511,8 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "馒头（隔天略硬更好）",
@@ -72184,8 +71784,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "1 人份",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "肉丁/肉末",
@@ -72448,13 +72048,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_f71e6b28b6adbee54f_thumb.jpg",
     "coverFull": "img_f71e6b28b6adbee54f.jpg",
-    "gallery": [
-      {
-        "src": "img_f71e6b28b6adbee54f.jpg",
-        "thumb": "img_f71e6b28b6adbee54f_thumb.jpg",
-        "caption": "烙饼-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "油",
       "面粉",
@@ -72752,8 +72346,8 @@ export const RECIPES: Recipe[] = [
     "duration": "",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "热干面特有的碱水面",
@@ -73011,8 +72605,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡腿",
@@ -73399,8 +72993,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "泡面",
@@ -73588,8 +73182,8 @@ export const RECIPES: Recipe[] = [
     "duration": "",
     "minutes": 0,
     "servings": "1 人份",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "米饭（推荐用粳米）",
@@ -74194,13 +73788,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_9b9c01c39196e33fdd_thumb.jpg",
     "coverFull": "img_9b9c01c39196e33fdd.jpg",
-    "gallery": [
-      {
-        "src": "img_9b9c01c39196e33fdd.jpg",
-        "thumb": "img_9b9c01c39196e33fdd_thumb.jpg",
-        "caption": "煮锅蒸米饭-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "北方大米",
       "水",
@@ -74559,8 +74147,8 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "红芸豆(Kidney Beans / Rajma)",
@@ -75438,8 +75026,8 @@ export const RECIPES: Recipe[] = [
     "duration": "十 分钟",
     "minutes": 10,
     "servings": "1 人份",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "面",
@@ -75617,8 +75205,8 @@ export const RECIPES: Recipe[] = [
     "duration": "十五 分钟",
     "minutes": 15,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "米饭",
@@ -76133,8 +75721,8 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "干面条",
@@ -76440,7 +76028,7 @@ export const RECIPES: Recipe[] = [
       }
     ],
     "sourcePath": "dishes/staple/葱油拌面.md",
-    "featured": true,
+    "featured": false,
     "search": "葱油拌面 staple 葱油拌面是一道经典的上海家常面点，以独特的葱油香味著称，做法简单快捷。富含碳水化合物和脂肪，能快速补充能量。一般初学者只需 20 分钟即可完成，非常适合作为日常快手晚餐。 干面条\n小葱\n生抽\n老抽\n白糖 葱油酱汁可以一次制作多份的量，分次使用。以下提供制作葱油酱汁的基础量，以及每份面条所需的葱油酱汁量。\n葱油酱汁基础量 （约够 3-4 份使用）：\n小葱 100 g\n食用油 100 ml\n生抽 60 ml\n老抽 20 ml\n白糖 15 g\n每份面条：\n干面条 80 g （约相当于 150 g 湿面条）\n葱油酱汁 15 ml 制作葱油酱汁\n将 小葱 洗净，切成长段（约 5-7 cm）。葱白和葱绿可以分开。\n锅中加入 100 ml 食用油，中火烧热。先放入葱白段，煸炒至微黄。\n加入葱绿段，转小火，继续煸炒。\n保持小火，耐心煸炒约 15-20 分钟，直至葱段变得焦黄酥脆。\n将焦黄的葱段捞出（葱油保留在锅中）。\n在锅中的葱油中，加入 60 ml 生抽，20 ml 老抽，15 g 白糖。小火加热并搅拌，约 1 分钟，至糖溶解，酱汁混合均匀。立即关火。将制作好的葱油酱汁倒入容器中，放凉后密封保存。\n煮面条 （按份操作）\n取 80 g 干面条。\n锅中加入 1000 ml 饮用水，大火烧开。\n放入 面条，根据面条包装说明，煮至熟透（通常 3-8 分钟，以包装说明为准）。\n将 煮好的 面条 捞出，沥干水分，放入碗中。\n混合拌面 （按份操作）\n在装有 面条 的碗中，加入 15 ml 之前做好的 葱油酱汁。\n可以加入之前炸好的葱段（可选）。\n用 筷子 快速搅拌均匀，即可食用。 炸葱油时，火一定要小，要有耐心，才能将葱的香味充分炸出。\n制作好的葱油酱汁可以冷藏保存一段时间，下次吃面时直接取用。\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 issue 或 pull request 。"
   },
   {
@@ -76454,8 +76042,8 @@ export const RECIPES: Recipe[] = [
     "duration": "一 小时",
     "minutes": 60,
     "servings": "2 人份",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "猪五花肉",
@@ -76852,8 +76440,8 @@ export const RECIPES: Recipe[] = [
     "duration": "25 分钟",
     "minutes": 25,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡蛋（建议使用土鸡蛋，口感更香）",
@@ -77148,8 +76736,8 @@ export const RECIPES: Recipe[] = [
     "duration": "25 分钟",
     "minutes": 25,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "冷饭",
@@ -77486,8 +77074,8 @@ export const RECIPES: Recipe[] = [
     "duration": "十 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "袋装螺蛳粉一包，其中应该包含：",
@@ -77661,35 +77249,9 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_8a534630d901fe96f5_thumb.jpg",
-    "coverFull": "img_8a534630d901fe96f5.jpg",
-    "gallery": [
-      {
-        "src": "img_8a534630d901fe96f5.jpg",
-        "thumb": "img_8a534630d901fe96f5_thumb.jpg",
-        "caption": "食材"
-      },
-      {
-        "src": "img_89665947c2be38370a.jpg",
-        "thumb": "img_89665947c2be38370a_thumb.jpg",
-        "caption": "食材预处理"
-      },
-      {
-        "src": "img_92ae40ed5bedd6feec.jpg",
-        "thumb": "img_92ae40ed5bedd6feec_thumb.jpg",
-        "caption": "炒熟的鸡蛋"
-      },
-      {
-        "src": "img_3b030bfee2dabb37ad.jpg",
-        "thumb": "img_3b030bfee2dabb37ad_thumb.jpg",
-        "caption": "西红柿鸡蛋臊子"
-      },
-      {
-        "src": "img_a6f1d0a0391d308dcb.jpg",
-        "thumb": "img_a6f1d0a0391d308dcb_thumb.jpg",
-        "caption": "西红柿鸡蛋面"
-      }
-    ],
+    "cover": "img_a6f1d0a0391d308dcb_thumb.jpg",
+    "coverFull": "img_a6f1d0a0391d308dcb.jpg",
+    "gallery": [],
     "ingredients": [
       "挂面或者鲜面条也行",
       "西红柿一个",
@@ -78657,20 +78219,9 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_aecdccbd7fbc8890a0_thumb.jpg",
-    "coverFull": "img_aecdccbd7fbc8890a0.jpg",
-    "gallery": [
-      {
-        "src": "img_aecdccbd7fbc8890a0.jpg",
-        "thumb": "img_aecdccbd7fbc8890a0_thumb.jpg",
-        "caption": "酱拌荞麦面-预览图-1"
-      },
-      {
-        "src": "img_81929a6751ac4eb46a.jpg",
-        "thumb": "img_81929a6751ac4eb46a_thumb.jpg",
-        "caption": "酱拌荞麦面-预览图-2"
-      }
-    ],
+    "cover": "img_81929a6751ac4eb46a_thumb.jpg",
+    "coverFull": "img_81929a6751ac4eb46a.jpg",
+    "gallery": [],
     "ingredients": [
       "荞麦面",
       "黄瓜",
@@ -78839,8 +78390,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "蕨根粉",
@@ -79135,8 +78686,8 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "小汤圆",
@@ -79325,20 +78876,9 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_583ff9ed37326cd671_thumb.jpg",
-    "coverFull": "img_583ff9ed37326cd671.jpg",
-    "gallery": [
-      {
-        "src": "img_583ff9ed37326cd671.jpg",
-        "thumb": "img_583ff9ed37326cd671_thumb.jpg",
-        "caption": "扯面"
-      },
-      {
-        "src": "img_1fc1cde988f0fca10d.jpg",
-        "thumb": "img_1fc1cde988f0fca10d_thumb.jpg",
-        "caption": "陕西油泼面"
-      }
-    ],
+    "cover": "img_1fc1cde988f0fca10d_thumb.jpg",
+    "coverFull": "img_1fc1cde988f0fca10d.jpg",
+    "gallery": [],
     "ingredients": [
       "鲜面条（扯面尤佳）",
       "盐",
@@ -80005,8 +79545,8 @@ export const RECIPES: Recipe[] = [
     "duration": "2.5 小时",
     "minutes": 0,
     "servings": "2 人份",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "韭菜",
@@ -80197,8 +79737,8 @@ export const RECIPES: Recipe[] = [
     "duration": "一 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "烧卖皮",
@@ -80793,8 +80333,8 @@ export const RECIPES: Recipe[] = [
     "duration": "8 小时",
     "minutes": 480,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鹰嘴豆（干）",
@@ -81509,8 +81049,8 @@ export const RECIPES: Recipe[] = [
     "duration": "十 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "风干快熟面/任何牌子的快熟面（不需要调味料）",
@@ -81700,8 +81240,8 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_01b1ef38301c23f777_thumb.jpg",
-    "coverFull": "img_01b1ef38301c23f777.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "调味料：火锅底料、花生酱、全脂牛奶、生抽、辣椒油、醋、花椒油",
@@ -81949,8 +81489,8 @@ export const RECIPES: Recipe[] = [
     "duration": "2 分钟",
     "minutes": 2,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "新鲜吐司",
@@ -82078,8 +81618,8 @@ export const RECIPES: Recipe[] = [
     "duration": "3 分钟",
     "minutes": 3,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡蛋",
@@ -82339,8 +81879,8 @@ export const RECIPES: Recipe[] = [
     "duration": "35 分钟",
     "minutes": 35,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "新鲜鸡蛋（推荐 AA 级）",
@@ -82560,8 +82100,8 @@ export const RECIPES: Recipe[] = [
     "duration": "2 分钟",
     "minutes": 2,
     "servings": "1 人份",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡蛋",
@@ -82729,8 +82269,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡蛋",
@@ -82982,8 +82522,8 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "微波炉",
@@ -83344,8 +82884,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "2 人份",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "意式猪肉香肠（去肠衣）、辣香肠 (Chorizo) 或切块的午餐肉",
@@ -83611,8 +83151,8 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "普通面粉",
@@ -83866,8 +83406,8 @@ export const RECIPES: Recipe[] = [
     "duration": "70 分钟",
     "minutes": 70,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "糯米（或大米）",
@@ -84005,8 +83545,8 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "新鲜玉米",
@@ -84318,8 +83858,8 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡蛋",
@@ -84468,8 +84008,8 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "饺子（速冻水饺）",
@@ -84636,8 +84176,8 @@ export const RECIPES: Recipe[] = [
     "duration": "",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡蛋",
@@ -84886,8 +84426,8 @@ export const RECIPES: Recipe[] = [
     "duration": "三 分钟",
     "minutes": 3,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "牛奶（巴氏奶口感更好）",
@@ -85145,8 +84685,8 @@ export const RECIPES: Recipe[] = [
     "duration": "五 分钟",
     "minutes": 5,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "面包片",
@@ -85303,8 +84843,8 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡蛋",
@@ -85463,8 +85003,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "img_b7469a94999d8b5904_thumb.jpg",
+    "coverFull": "img_b7469a94999d8b5904.jpg",
     "gallery": [
       {
         "src": "img_07075472cd96c789f5.jpg",
@@ -85682,8 +85222,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡蛋",
@@ -85948,8 +85488,8 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "新鲜鸡蛋",
@@ -86087,8 +85627,8 @@ export const RECIPES: Recipe[] = [
     "duration": "",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "冷冻花卷",
@@ -86247,8 +85787,8 @@ export const RECIPES: Recipe[] = [
     "duration": "十 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡蛋",
@@ -86453,8 +85993,8 @@ export const RECIPES: Recipe[] = [
     "duration": "5 分钟",
     "minutes": 5,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "水浸金枪鱼罐头（不建议用油浸，会很腻）",
@@ -86616,8 +86156,8 @@ export const RECIPES: Recipe[] = [
     "duration": "",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡蛋",
@@ -86849,8 +86389,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_07075472cd96c789f5_thumb.jpg",
-    "coverFull": "img_07075472cd96c789f5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡蛋",
@@ -87032,25 +86572,9 @@ export const RECIPES: Recipe[] = [
     "duration": "25 分钟",
     "minutes": 25,
     "servings": "按配方准备",
-    "cover": "img_4d46644def2f1d5d15_thumb.jpg",
-    "coverFull": "img_4d46644def2f1d5d15.jpg",
-    "gallery": [
-      {
-        "src": "img_4d46644def2f1d5d15.jpg",
-        "thumb": "img_4d46644def2f1d5d15_thumb.jpg",
-        "caption": "勾芡香菇汤-预览图-1"
-      },
-      {
-        "src": "img_e529206e36ed5f0b53.jpg",
-        "thumb": "img_e529206e36ed5f0b53_thumb.jpg",
-        "caption": "勾芡香菇汤-预览图-2"
-      },
-      {
-        "src": "img_d804227ffa4cf0b0a3.jpg",
-        "thumb": "img_d804227ffa4cf0b0a3_thumb.jpg",
-        "caption": "勾芡香菇汤-预览图-3"
-      }
-    ],
+    "cover": "img_d804227ffa4cf0b0a3_thumb.jpg",
+    "coverFull": "img_d804227ffa4cf0b0a3.jpg",
+    "gallery": [],
     "ingredients": [
       "香菇",
       "香葱",
@@ -87246,8 +86770,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_4d46644def2f1d5d15_thumb.jpg",
-    "coverFull": "img_4d46644def2f1d5d15.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "白蘑菇",
@@ -87511,8 +87035,8 @@ export const RECIPES: Recipe[] = [
     "duration": "35 分钟",
     "minutes": 35,
     "servings": "按配方准备",
-    "cover": "img_4d46644def2f1d5d15_thumb.jpg",
-    "coverFull": "img_4d46644def2f1d5d15.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "小米",
@@ -87669,8 +87193,8 @@ export const RECIPES: Recipe[] = [
     "duration": "50 分钟",
     "minutes": 50,
     "servings": "按配方准备",
-    "cover": "img_4d46644def2f1d5d15_thumb.jpg",
-    "coverFull": "img_4d46644def2f1d5d15.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡肉",
@@ -88511,25 +88035,9 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "按配方准备",
-    "cover": "img_2c5257cecc3be7597c_thumb.jpg",
-    "coverFull": "img_2c5257cecc3be7597c.jpg",
-    "gallery": [
-      {
-        "src": "img_2c5257cecc3be7597c.jpg",
-        "thumb": "img_2c5257cecc3be7597c_thumb.jpg",
-        "caption": "昂刺鱼豆腐汤-预览图-1"
-      },
-      {
-        "src": "img_e3ebaacf4d1d09ffba.jpg",
-        "thumb": "img_e3ebaacf4d1d09ffba_thumb.jpg",
-        "caption": "昂刺鱼豆腐汤-预览图-2"
-      },
-      {
-        "src": "img_eb80a4423d562ffec1.jpg",
-        "thumb": "img_eb80a4423d562ffec1_thumb.jpg",
-        "caption": "昂刺鱼豆腐汤-预览图-3"
-      }
-    ],
+    "cover": "img_eb80a4423d562ffec1_thumb.jpg",
+    "coverFull": "img_eb80a4423d562ffec1.jpg",
+    "gallery": [],
     "ingredients": [
       "昂刺鱼或者沙光鱼",
       "豆腐",
@@ -88729,13 +88237,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_592bae51a562aca3f6_thumb.jpg",
     "coverFull": "img_592bae51a562aca3f6.jpg",
-    "gallery": [
-      {
-        "src": "img_592bae51a562aca3f6.jpg",
-        "thumb": "img_592bae51a562aca3f6_thumb.jpg",
-        "caption": "朱雀汤-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "鸡蛋",
       "香油（芝麻油）",
@@ -88891,13 +88393,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_dbf11b3aa431e045c2_thumb.jpg",
     "coverFull": "img_dbf11b3aa431e045c2.jpg",
-    "gallery": [
-      {
-        "src": "img_dbf11b3aa431e045c2.jpg",
-        "thumb": "img_dbf11b3aa431e045c2_thumb.jpg",
-        "caption": "玉米排骨汤-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "排骨",
       "玉米",
@@ -89198,8 +88694,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_4d46644def2f1d5d15_thumb.jpg",
-    "coverFull": "img_4d46644def2f1d5d15.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "前腿肉",
@@ -89527,8 +89023,8 @@ export const RECIPES: Recipe[] = [
     "duration": "",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_4d46644def2f1d5d15_thumb.jpg",
-    "coverFull": "img_4d46644def2f1d5d15.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "牛肉",
@@ -89809,8 +89305,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "2 人份",
-    "cover": "img_4d46644def2f1d5d15_thumb.jpg",
-    "coverFull": "img_4d46644def2f1d5d15.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "白萝卜",
@@ -90021,8 +89517,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1.5 小时",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_4d46644def2f1d5d15_thumb.jpg",
-    "coverFull": "img_4d46644def2f1d5d15.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "饮用水",
@@ -90372,8 +89868,8 @@ export const RECIPES: Recipe[] = [
     "duration": "25 分钟",
     "minutes": 25,
     "servings": "按配方准备",
-    "cover": "img_4d46644def2f1d5d15_thumb.jpg",
-    "coverFull": "img_4d46644def2f1d5d15.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "米",
@@ -90551,8 +90047,8 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_4d46644def2f1d5d15_thumb.jpg",
-    "coverFull": "img_4d46644def2f1d5d15.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "鸡蛋",
@@ -90704,8 +90200,8 @@ export const RECIPES: Recipe[] = [
     "duration": "3 小时",
     "minutes": 180,
     "servings": "按配方准备",
-    "cover": "img_4d46644def2f1d5d15_thumb.jpg",
-    "coverFull": "img_4d46644def2f1d5d15.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "蔬菜高汤（欧芹、胡萝卜、洋葱三件套）",
@@ -91324,8 +90820,8 @@ export const RECIPES: Recipe[] = [
     "duration": "3 小时",
     "minutes": 180,
     "servings": "按配方准备",
-    "cover": "img_4d46644def2f1d5d15_thumb.jpg",
-    "coverFull": "img_4d46644def2f1d5d15.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "饮用水",
@@ -91698,13 +91194,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_2dc3b0a1db0157e63b_thumb.jpg",
     "coverFull": "img_2dc3b0a1db0157e63b.jpg",
-    "gallery": [
-      {
-        "src": "img_2dc3b0a1db0157e63b.jpg",
-        "thumb": "img_2dc3b0a1db0157e63b_thumb.jpg",
-        "caption": "菌菇炖乳鸽-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "乳鸽",
       "菌菇",
@@ -91871,8 +91361,8 @@ export const RECIPES: Recipe[] = [
     "duration": "15 分钟",
     "minutes": 15,
     "servings": "按配方准备",
-    "cover": "img_4d46644def2f1d5d15_thumb.jpg",
-    "coverFull": "img_4d46644def2f1d5d15.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "西红柿",
@@ -92063,8 +91553,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_4d46644def2f1d5d15_thumb.jpg",
-    "coverFull": "img_4d46644def2f1d5d15.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "金针菇",
@@ -92648,8 +92138,8 @@ export const RECIPES: Recipe[] = [
     "duration": "十 分钟",
     "minutes": 10,
     "servings": "2 人份",
-    "cover": "img_4d46644def2f1d5d15_thumb.jpg",
-    "coverFull": "img_4d46644def2f1d5d15.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "黄瓜",
@@ -93472,55 +92962,9 @@ export const RECIPES: Recipe[] = [
     "duration": "2 小时",
     "minutes": 120,
     "servings": "按配方准备",
-    "cover": "img_8638b86d481efce260_thumb.jpg",
-    "coverFull": "img_8638b86d481efce260.jpg",
-    "gallery": [
-      {
-        "src": "img_8638b86d481efce260.jpg",
-        "thumb": "img_8638b86d481efce260_thumb.jpg",
-        "caption": "配方"
-      },
-      {
-        "src": "img_79c440046f8278f385.jpg",
-        "thumb": "img_79c440046f8278f385_thumb.jpg",
-        "caption": "筛子分离蛋黄"
-      },
-      {
-        "src": "img_9eaf11318cc346af57.jpg",
-        "thumb": "img_9eaf11318cc346af57_thumb.jpg",
-        "caption": "手动分蛋黄"
-      },
-      {
-        "src": "img_1df4b1b1e99be0d802.jpg",
-        "thumb": "img_1df4b1b1e99be0d802_thumb.jpg",
-        "caption": "蛋黄"
-      },
-      {
-        "src": "img_3a4b12d162f98f1fa1.jpg",
-        "thumb": "img_3a4b12d162f98f1fa1_thumb.jpg",
-        "caption": "打发蛋白"
-      },
-      {
-        "src": "img_b5b06638e55dd7b136.jpg",
-        "thumb": "img_b5b06638e55dd7b136_thumb.jpg",
-        "caption": "倒入模具"
-      },
-      {
-        "src": "img_a3641c056f5c657f98.jpg",
-        "thumb": "img_a3641c056f5c657f98_thumb.jpg",
-        "caption": "预热烤箱"
-      },
-      {
-        "src": "img_36b84b7c23a2182b6c.jpg",
-        "thumb": "img_36b84b7c23a2182b6c_thumb.jpg",
-        "caption": "烤制"
-      },
-      {
-        "src": "img_b5b28faa92d3f6079a.jpg",
-        "thumb": "img_b5b28faa92d3f6079a_thumb.jpg",
-        "caption": "戚风蛋糕-预览图-9"
-      }
-    ],
+    "cover": "img_b5b28faa92d3f6079a_thumb.jpg",
+    "coverFull": "img_b5b28faa92d3f6079a.jpg",
+    "gallery": [],
     "ingredients": [
       "烤箱（电饭锅可替代，但大多情况下由于锅胆材质问题易失败）",
       "打蛋器（电动最好，手动费力且有一定失败概率）或筷子（非常不推荐）",
@@ -96184,8 +95628,8 @@ export const RECIPES: Recipe[] = [
     "duration": "45 分钟",
     "minutes": 45,
     "servings": "按配方准备",
-    "cover": "img_c54292bf5c128a2891_thumb.jpg",
-    "coverFull": "img_c54292bf5c128a2891.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "胡萝卜（建议选用红色胡萝卜）",
@@ -98282,8 +97726,8 @@ export const RECIPES: Recipe[] = [
     "duration": "5 分钟",
     "minutes": 5,
     "servings": "按配方准备",
-    "cover": "img_1836b96a42e0fc9099_thumb.jpg",
-    "coverFull": "img_1836b96a42e0fc9099.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "甘露咖啡酒",
@@ -98434,8 +97878,8 @@ export const RECIPES: Recipe[] = [
     "duration": "十 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_1836b96a42e0fc9099_thumb.jpg",
-    "coverFull": "img_1836b96a42e0fc9099.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "打碎的冰块",
@@ -98662,8 +98106,8 @@ export const RECIPES: Recipe[] = [
     "duration": "5 小时",
     "minutes": 300,
     "servings": "按配方准备",
-    "cover": "img_1836b96a42e0fc9099_thumb.jpg",
-    "coverFull": "img_1836b96a42e0fc9099.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "冬瓜",
@@ -98823,8 +98267,8 @@ export const RECIPES: Recipe[] = [
     "duration": "3 小时",
     "minutes": 180,
     "servings": "5 人份",
-    "cover": "img_1836b96a42e0fc9099_thumb.jpg",
-    "coverFull": "img_1836b96a42e0fc9099.jpg",
+    "cover": "img_a97362753665fc8db0_thumb.jpg",
+    "coverFull": "img_a97362753665fc8db0.jpg",
     "gallery": [
       {
         "src": "img_1836b96a42e0fc9099.jpg",
@@ -98986,8 +98430,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_1836b96a42e0fc9099_thumb.jpg",
-    "coverFull": "img_1836b96a42e0fc9099.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "红茶（CTC 红茶最佳，或阿萨姆红茶）",
@@ -99341,8 +98785,8 @@ export const RECIPES: Recipe[] = [
     "duration": "5 分钟",
     "minutes": 5,
     "servings": "按配方准备",
-    "cover": "img_1836b96a42e0fc9099_thumb.jpg",
-    "coverFull": "img_1836b96a42e0fc9099.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "原料",
@@ -99546,13 +98990,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_d46d74aa978b2e17ab_thumb.jpg",
     "coverFull": "img_d46d74aa978b2e17ab.jpg",
-    "gallery": [
-      {
-        "src": "img_d46d74aa978b2e17ab.jpg",
-        "thumb": "img_d46d74aa978b2e17ab_thumb.jpg",
-        "caption": "奇异果菠菜特调"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "原料:",
       "— 奇异果",
@@ -99780,8 +99218,8 @@ export const RECIPES: Recipe[] = [
     "duration": "",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_1836b96a42e0fc9099_thumb.jpg",
-    "coverFull": "img_1836b96a42e0fc9099.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "袋泡红茶（推荐立顿黄牌精选红茶）",
@@ -99919,8 +99357,8 @@ export const RECIPES: Recipe[] = [
     "duration": "20 分钟",
     "minutes": 20,
     "servings": "按配方准备",
-    "cover": "img_1836b96a42e0fc9099_thumb.jpg",
-    "coverFull": "img_1836b96a42e0fc9099.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "杯子",
@@ -100457,13 +99895,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_e3411154b88018e893_thumb.jpg",
     "coverFull": "img_e3411154b88018e893.jpg",
-    "gallery": [
-      {
-        "src": "img_e3411154b88018e893.jpg",
-        "thumb": "img_e3411154b88018e893_thumb.jpg",
-        "caption": "海边落日"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "原料",
       "红石榴糖浆",
@@ -100749,8 +100181,8 @@ export const RECIPES: Recipe[] = [
     "duration": "5 分钟",
     "minutes": 5,
     "servings": "1 人份",
-    "cover": "img_1836b96a42e0fc9099_thumb.jpg",
-    "coverFull": "img_1836b96a42e0fc9099.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "原味酸奶 (Plain yogurt)",
@@ -100942,8 +100374,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_afa1be79bc8d5d1b51_thumb.jpg",
-    "coverFull": "img_afa1be79bc8d5d1b51.jpg",
+    "cover": "img_5d69b99a0f6c8f37be_thumb.jpg",
+    "coverFull": "img_5d69b99a0f6c8f37be.jpg",
     "gallery": [
       {
         "src": "img_afa1be79bc8d5d1b51.jpg",
@@ -102448,8 +101880,8 @@ export const RECIPES: Recipe[] = [
     "duration": "五 分钟",
     "minutes": 5,
     "servings": "按配方准备",
-    "cover": "img_1836b96a42e0fc9099_thumb.jpg",
-    "coverFull": "img_1836b96a42e0fc9099.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "酸梅晶固体饮料",
@@ -102619,13 +102051,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_3a3f24afc3581bab97_thumb.jpg",
     "coverFull": "img_3a3f24afc3581bab97.jpg",
-    "gallery": [
-      {
-        "src": "img_3a3f24afc3581bab97.jpg",
-        "thumb": "img_3a3f24afc3581bab97_thumb.jpg",
-        "caption": "金汤力-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "原料",
       "金酒",
@@ -102875,13 +102301,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_ade10c5ea70c988eec_thumb.jpg",
     "coverFull": "img_ade10c5ea70c988eec.jpg",
-    "gallery": [
-      {
-        "src": "img_ade10c5ea70c988eec.jpg",
-        "thumb": "img_ade10c5ea70c988eec_thumb.jpg",
-        "caption": "金菲士-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "原料",
       "金酒",
@@ -103181,8 +102601,8 @@ export const RECIPES: Recipe[] = [
     "duration": "5 分钟",
     "minutes": 5,
     "servings": "按配方准备",
-    "cover": "img_1836b96a42e0fc9099_thumb.jpg",
-    "coverFull": "img_1836b96a42e0fc9099.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "金酒",
@@ -103484,8 +102904,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_953756c490e71beee5_thumb.jpg",
-    "coverFull": "img_953756c490e71beee5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "西红柿",
@@ -103970,8 +103390,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_953756c490e71beee5_thumb.jpg",
-    "coverFull": "img_953756c490e71beee5.jpg",
+    "cover": "img_52239ee5196d95d404_thumb.jpg",
+    "coverFull": "img_52239ee5196d95d404.jpg",
     "gallery": [
       {
         "src": "img_953756c490e71beee5.jpg",
@@ -104275,8 +103695,8 @@ export const RECIPES: Recipe[] = [
     "duration": "3 分钟",
     "minutes": 3,
     "servings": "按配方准备",
-    "cover": "img_953756c490e71beee5_thumb.jpg",
-    "coverFull": "img_953756c490e71beee5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "面粉",
@@ -104374,8 +103794,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_953756c490e71beee5_thumb.jpg",
-    "coverFull": "img_953756c490e71beee5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "干辣椒面（粗细都准备）",
@@ -104588,8 +104008,8 @@ export const RECIPES: Recipe[] = [
     "duration": "十 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_953756c490e71beee5_thumb.jpg",
-    "coverFull": "img_953756c490e71beee5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "糖（任选其一）：",
@@ -104799,8 +104219,8 @@ export const RECIPES: Recipe[] = [
     "duration": "10 分钟",
     "minutes": 10,
     "servings": "按配方准备",
-    "cover": "img_953756c490e71beee5_thumb.jpg",
-    "coverFull": "img_953756c490e71beee5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "清水",
@@ -104930,30 +104350,9 @@ export const RECIPES: Recipe[] = [
     "duration": "两 小时",
     "minutes": 120,
     "servings": "按配方准备",
-    "cover": "img_701d837670306fa01a_thumb.jpg",
-    "coverFull": "img_701d837670306fa01a.jpg",
-    "gallery": [
-      {
-        "src": "img_701d837670306fa01a.jpg",
-        "thumb": "img_701d837670306fa01a_thumb.jpg",
-        "caption": "洗好的草莓"
-      },
-      {
-        "src": "img_82681d867e11d77575.jpg",
-        "thumb": "img_82681d867e11d77575_thumb.jpg",
-        "caption": "混合好的草莓"
-      },
-      {
-        "src": "img_89770c28b0ab8a73f1.jpg",
-        "thumb": "img_89770c28b0ab8a73f1_thumb.jpg",
-        "caption": "熬煮的草莓"
-      },
-      {
-        "src": "img_303c3368b2384cb1c2.jpg",
-        "thumb": "img_303c3368b2384cb1c2_thumb.jpg",
-        "caption": "做好的草莓"
-      }
-    ],
+    "cover": "img_303c3368b2384cb1c2_thumb.jpg",
+    "coverFull": "img_303c3368b2384cb1c2.jpg",
+    "gallery": [],
     "ingredients": [
       "草莓",
       "白砂糖",
@@ -105111,8 +104510,8 @@ export const RECIPES: Recipe[] = [
     "duration": "30 分钟",
     "minutes": 30,
     "servings": "按配方准备",
-    "cover": "img_953756c490e71beee5_thumb.jpg",
-    "coverFull": "img_953756c490e71beee5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "油",
@@ -105284,8 +104683,8 @@ export const RECIPES: Recipe[] = [
     "duration": "5 分钟",
     "minutes": 5,
     "servings": "按配方准备",
-    "cover": "img_953756c490e71beee5_thumb.jpg",
-    "coverFull": "img_953756c490e71beee5.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "蒜头",
@@ -105417,13 +104816,7 @@ export const RECIPES: Recipe[] = [
     "servings": "按配方准备",
     "cover": "img_2db34e11598716938b_thumb.jpg",
     "coverFull": "img_2db34e11598716938b.jpg",
-    "gallery": [
-      {
-        "src": "img_2db34e11598716938b.jpg",
-        "thumb": "img_2db34e11598716938b_thumb.jpg",
-        "caption": "蔗糖糖浆-预览图-1"
-      }
-    ],
+    "gallery": [],
     "ingredients": [
       "原料",
       "白砂糖",
@@ -105532,8 +104925,8 @@ export const RECIPES: Recipe[] = [
     "duration": "40 分钟",
     "minutes": 40,
     "servings": "按配方准备",
-    "cover": "img_c04d3a22b783af748f_thumb.jpg",
-    "coverFull": "img_c04d3a22b783af748f.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "凉皮、面筋",
@@ -105862,8 +105255,8 @@ export const RECIPES: Recipe[] = [
     "duration": "2 分钟",
     "minutes": 2,
     "servings": "按配方准备",
-    "cover": "img_c04d3a22b783af748f_thumb.jpg",
-    "coverFull": "img_c04d3a22b783af748f.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "1 袋 半成品意大利面（推荐品牌圃美多）",
@@ -106427,8 +105820,8 @@ export const RECIPES: Recipe[] = [
     "duration": "1 小时",
     "minutes": 60,
     "servings": "按配方准备",
-    "cover": "img_c04d3a22b783af748f_thumb.jpg",
-    "coverFull": "img_c04d3a22b783af748f.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "牛油 4500 g",
@@ -106918,8 +106311,8 @@ export const RECIPES: Recipe[] = [
     "duration": "",
     "minutes": 0,
     "servings": "按配方准备",
-    "cover": "img_c04d3a22b783af748f_thumb.jpg",
-    "coverFull": "img_c04d3a22b783af748f.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "未过期的一袋速冻水饺"
@@ -107299,8 +106692,8 @@ export const RECIPES: Recipe[] = [
     "duration": "55 分钟",
     "minutes": 55,
     "servings": "按配方准备",
-    "cover": "img_c04d3a22b783af748f_thumb.jpg",
-    "coverFull": "img_c04d3a22b783af748f.jpg",
+    "cover": "",
+    "coverFull": "",
     "gallery": [],
     "ingredients": [
       "未过期的一袋速冻馄饨（自带调味料包更佳）",

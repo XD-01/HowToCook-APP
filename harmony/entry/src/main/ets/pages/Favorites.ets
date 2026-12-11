@@ -15,6 +15,7 @@ export struct FavoritesPage {
   @StorageProp('favorites') @Watch('refresh') favorites: number[] = [];
   @StorageProp('cookedRecipes') @Watch('refresh') cooked: number[] = [];
   @State tab: number = 0;
+  @State columns: number = 1;
   private source: RecipeDataSource = new RecipeDataSource([]);
 
   aboutToAppear(): void {
@@ -26,9 +27,17 @@ export struct FavoritesPage {
     this.source.reset(ids);
   }
 
+  resultColumns(): string {
+    let template = '1fr';
+    for (let i = 1; i < this.columns; i++) {
+      template += ' 1fr';
+    }
+    return template;
+  }
+
   build() {
-    Column({ space: 18 }) {
-      PageHeader({ eyebrow: 'YOUR RECIPE BOX', title: '我的小食集', subtitle: '收藏想做的味道，也记录每一次认真做饭。' })
+    Column({ space: 14 }) {
+      PageHeader({ eyebrow: 'YOUR RECIPE BOX', title: '我的小食集', subtitle: '收藏想做的味道，也记录每一次认真做饭。', compact: true })
 
       Row({ space: 10 }) {
         Column({ space: 5 }) {
@@ -67,20 +76,39 @@ export struct FavoritesPage {
           onAction: () => this.goSearch()
         })
       } else {
-        List({ space: 12 }) {
-          LazyForEach(this.source, (id: number) => {
-            ListItem() {
-              RecipeRow({
-                recipeId: id,
-                onOpen: (recipeId: number) => AppNavigator.recipe(this.navStack, recipeId)
-              })
+        GridRow({
+          columns: 12,
+          breakpoints: { value: ['600vp', '840vp', '1200vp'], reference: BreakpointsReference.ComponentSize }
+        }) {
+          GridCol({ span: 12 }) {
+            Grid() {
+              LazyForEach(this.source, (id: number) => {
+                GridItem() {
+                  RecipeRow({
+                    recipeId: id,
+                    onOpen: (recipeId: number) => AppNavigator.recipe(this.navStack, recipeId)
+                  })
+                }
+              }, (id: number) => `${id}-${this.tab}`)
             }
-          }, (id: number) => `${id}-${this.tab}`)
-        }.layoutWeight(1).width('100%').scrollBar(BarState.Off)
+            .columnsTemplate(this.resultColumns())
+            .columnsGap(12)
+            .rowsGap(12)
+            .width('100%')
+            .height('100%')
+            .scrollBar(BarState.Off)
+          }
+          .height('100%')
+        }
+        .layoutWeight(1)
+        .onBreakpointChange((breakpoint: string) => {
+          this.columns = breakpoint === 'lg' || breakpoint === 'xl' ? 3 : breakpoint === 'sm' || breakpoint === 'md' ? 2 : 1;
+        })
       }
     }
     .width('100%').height('100%')
-    .padding({ left: 20, right: 20, top: 14, bottom: 12 })
+    .padding({ left: 18, right: 18, top: 12, bottom: 10 })
+    .constraintSize({ maxWidth: 1180 })
     .backgroundColor(AppTheme.bg(this.dark))
   }
 

@@ -64,7 +64,7 @@ export struct CategoryPage {
   }
 
   build() {
-    Column({ space: 16 }) {
+    Column({ space: 13 }) {
       Row({ space: 12 }) {
         Stack() {
           Circle({ width: 40, height: 40 }).fill(AppTheme.surface(this.dark))
@@ -72,7 +72,7 @@ export struct CategoryPage {
         }.onClick(() => this.navStack.pop())
         Column({ space: 2 }) {
           Text(this.activeCategory === 'all' ? '全部菜谱' : Format.category(this.activeCategory).name)
-            .fontSize(24).fontFamily('Cook Serif').fontWeight(FontWeight.Bold)
+            .fontSize(22).fontFamily('Cook Serif').fontWeight(FontWeight.Bold)
             .fontColor(AppTheme.text(this.dark))
           Text(`${this.source.totalCount()} 道菜 · 慢慢挑选`)
             .fontSize(11).fontColor(AppTheme.secondary(this.dark))
@@ -151,6 +151,7 @@ export struct CategoryPage {
             .height('100%')
             .scrollBar(BarState.Off)
           }
+          .height('100%')
         }
         .layoutWeight(1)
         .width('100%')
@@ -168,7 +169,8 @@ export struct CategoryPage {
       }
     }
     .width('100%').height('100%')
-    .padding({ left: 20, right: 20, top: 14, bottom: 12 })
+    .padding({ left: 18, right: 18, top: 12, bottom: 10 })
+    .constraintSize({ maxWidth: 1180 })
     .backgroundColor(AppTheme.bg(this.dark))
   }
 }
