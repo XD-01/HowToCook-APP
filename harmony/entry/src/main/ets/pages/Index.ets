@@ -59,7 +59,7 @@ struct Index {
         .fontWeight(this.currentTab === index ? FontWeight.Medium : FontWeight.Normal)
         .fontColor(this.currentTab === index ? AppTheme.primary : AppTheme.muted(this.dark))
     }
-    .width('100%')
+    .layoutWeight(1)
     .height(58)
     .justifyContent(FlexAlign.Center)
     .onClick(() => this.switchTab(index))
@@ -118,8 +118,11 @@ struct Index {
 
   build() {
     Navigation(this.navStack) {
-      GridRow({ columns: 12 }) {
-        GridCol({ span: { xs: 12, sm: 12, md: 12, lg: 12 } }) {
+      GridRow({
+        columns: 12,
+        breakpoints: { value: ['600vp', '840vp', '1000vp', '1440vp'], reference: BreakpointsReference.ComponentSize }
+      }) {
+        GridCol({ span: 12 }) {
           Row() {
             if (this.layoutMode === 2) {
               Column({ space: 10 }) {
@@ -145,7 +148,7 @@ struct Index {
               }
               .width(174).height('100%').alignItems(HorizontalAlign.Center)
               .backgroundColor(AppTheme.surface(this.dark))
-            } else {
+            } else if (this.layoutMode === 1) {
               Column({ space: 12 }) {
                 Stack() {
                   Circle({ width: 42, height: 42 }).fill(AppTheme.primary)
@@ -185,9 +188,14 @@ struct Index {
         }
       }
       .width('100%').height('100%')
-      .onAreaChange((oldValue: Area, newValue: Area) => {
-        const width = Number(newValue.width);
-        this.layoutMode = width >= 1000 ? 2 : width >= 600 ? 1 : 0;
+      .onBreakpointChange((breakpoint: string) => {
+        if (breakpoint === 'lg' || breakpoint === 'xl' || breakpoint === 'xxl') {
+          this.layoutMode = 2;
+        } else if (breakpoint === 'sm' || breakpoint === 'md') {
+          this.layoutMode = 1;
+        } else {
+          this.layoutMode = 0;
+        }
       })
     }
     .navDestination(this.pageMap)
