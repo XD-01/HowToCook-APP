@@ -57,15 +57,15 @@ export struct RecipeCard {
   @StorageProp('darkMode') dark: boolean = false;
   onOpen: (id: number) => void = () => {};
 
-  get recipe(): Recipe {
+  recipe(): Recipe {
     return Format.recipe(this.recipeId);
   }
 
   build() {
     Column({ space: 11 }) {
       Stack({ alignContent: Alignment.TopStart }) {
-        if (this.recipe.cover.length > 0 && !this.imageFailed) {
-          Image($rawfile(`images/${this.recipe.cover}`))
+        if (this.recipe().cover.length > 0 && !this.imageFailed) {
+          Image($rawfile(`images/${this.recipe().cover}`))
             .width('100%')
             .height('100%')
             .objectFit(ImageFit.Cover)
@@ -74,14 +74,14 @@ export struct RecipeCard {
               this.imageFailed = true;
             })
         } else {
-          CategoryMark({ category: Format.category(this.recipe.category), markSize: 52, radius: 0 })
+          CategoryMark({ category: Format.category(this.recipe().category), markSize: 52, radius: 0 })
         }
 
         Row() {
-          Pill({ text: Format.category(this.recipe.category).name, color: '#FFFFFF', filled: true, small: true })
+          Pill({ text: Format.category(this.recipe().category).name, color: '#FFFFFF', filled: true, small: true })
             .backgroundColor('#6626261F')
           Blank()
-          FavoriteButton({ recipeId: this.recipeId, light: this.recipe.cover.length > 0, iconSize: 18 })
+          FavoriteButton({ recipeId: this.recipeId, light: this.recipe().cover.length > 0, iconSize: 18 })
         }
         .width('100%')
         .padding({ left: 10, right: 8, top: 8 })
@@ -93,7 +93,7 @@ export struct RecipeCard {
       .backgroundColor(AppTheme.soft(this.dark))
 
       Column({ space: 7 }) {
-        Text(this.recipe.name)
+        Text(this.recipe().name)
           .fontSize(17)
           .fontWeight(FontWeight.Medium)
           .fontColor(AppTheme.text(this.dark))
@@ -101,15 +101,15 @@ export struct RecipeCard {
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
         Row({ space: 11 }) {
-          if (this.recipe.minutes > 0) {
+          if (this.recipe().minutes > 0) {
             Row({ space: 4 }) {
               AppIcon({ name: 'clock', iconSize: 12, color: AppTheme.muted(this.dark) })
-              Text(this.recipe.duration).fontSize(11).fontColor(AppTheme.secondary(this.dark)).maxLines(1)
+              Text(this.recipe().duration).fontSize(11).fontColor(AppTheme.secondary(this.dark)).maxLines(1)
             }
           }
           Row({ space: 3 }) {
             AppIcon({ name: 'flame', iconSize: 12, color: AppTheme.muted(this.dark) })
-            Text(this.recipe.difficulty + ''.replace('★', '') || '家常').fontSize(10).fontColor(AppTheme.secondary(this.dark)).maxLines(1)
+            Text(this.recipe().difficulty + ''.replace('★', '') || '家常').fontSize(10).fontColor(AppTheme.secondary(this.dark)).maxLines(1)
           }
           Blank()
         }
@@ -138,7 +138,7 @@ export struct RecipeCard {
       }
     })
     .onClick(() => this.onOpen(this.recipeId))
-    .accessibilityText(`${this.recipe.name}，${Format.category(this.recipe.category).name}`)
+    .accessibilityText(`${this.recipe().name}，${Format.category(this.recipe().category).name}`)
   }
 }
 
@@ -151,19 +151,19 @@ export struct RecipeRow {
   @StorageProp('darkMode') dark: boolean = false;
   onOpen: (id: number) => void = () => {};
 
-  get recipe(): Recipe {
+  recipe(): Recipe {
     return Format.recipe(this.recipeId);
   }
 
   build() {
     Row({ space: 14 }) {
       Stack() {
-        if (this.recipe.cover && !this.imageFailed) {
-          Image($rawfile(`images/${this.recipe.cover}`))
+        if (this.recipe().cover && !this.imageFailed) {
+          Image($rawfile(`images/${this.recipe().cover}`))
             .width('100%').height('100%').objectFit(ImageFit.Cover)
             .onError(() => { this.imageFailed = true; })
         } else {
-          CategoryMark({ category: Format.category(this.recipe.category), markSize: 36, radius: 15 })
+          CategoryMark({ category: Format.category(this.recipe().category), markSize: 36, radius: 15 })
         }
       }
       .width(104)
@@ -174,7 +174,7 @@ export struct RecipeRow {
 
       Column({ space: 7 }) {
         Row() {
-          Text(this.recipe.name)
+          Text(this.recipe().name)
             .fontSize(17)
             .fontWeight(FontWeight.Medium)
             .fontColor(AppTheme.text(this.dark))
@@ -185,7 +185,7 @@ export struct RecipeRow {
         }
         .width('100%')
 
-        Text(this.recipe.summary || this.recipe.title)
+        Text(this.recipe().summary || this.recipe().title)
           .fontSize(12)
           .lineHeight(18)
           .fontColor(AppTheme.secondary(this.dark))
@@ -195,14 +195,14 @@ export struct RecipeRow {
 
         Row({ space: 9 }) {
           if (this.showCategory) {
-            Text(Format.category(this.recipe.category).name)
+            Text(Format.category(this.recipe().category).name)
               .fontSize(10)
-              .fontColor(Format.category(this.recipe.category).color)
+              .fontColor(Format.category(this.recipe().category).color)
           }
-          if (this.recipe.minutes > 0) {
-            Text(this.recipe.duration).fontSize(10).fontColor(AppTheme.muted(this.dark)).maxLines(1)
+          if (this.recipe().minutes > 0) {
+            Text(this.recipe().duration).fontSize(10).fontColor(AppTheme.muted(this.dark)).maxLines(1)
           }
-          Text(`${this.recipe.difficulty} 难度`).fontSize(10).fontColor(AppTheme.muted(this.dark)).maxLines(1)
+          Text(`${this.recipe().difficulty} 难度`).fontSize(10).fontColor(AppTheme.muted(this.dark)).maxLines(1)
         }
         .width('100%')
       }
@@ -235,18 +235,18 @@ export struct HeroRecipeCard {
   @StorageProp('darkMode') dark: boolean = false;
   onOpen: (id: number) => void = () => {};
 
-  get recipe(): Recipe {
+  recipe(): Recipe {
     return Format.recipe(this.recipeId);
   }
 
   build() {
     Stack({ alignContent: Alignment.BottomStart }) {
-      if (this.recipe.cover && !this.imageFailed) {
-        Image($rawfile(`images/${this.recipe.coverFull || this.recipe.cover}`))
+      if (this.recipe().cover && !this.imageFailed) {
+        Image($rawfile(`images/${this.recipe().coverFull || this.recipe().cover}`))
           .width('100%').height('100%').objectFit(ImageFit.Cover)
           .onError(() => { this.imageFailed = true; })
       } else {
-        CategoryMark({ category: Format.category(this.recipe.category), markSize: 92, radius: 26 })
+        CategoryMark({ category: Format.category(this.recipe().category), markSize: 92, radius: 26 })
       }
       Column()
         .width('100%').height('100%')
@@ -261,10 +261,10 @@ export struct HeroRecipeCard {
             .fontSize(10).letterSpacing(1.5).fontColor('#F6E8D6')
             .padding({ left: 10, right: 10, top: 5, bottom: 5 })
             .backgroundColor('#1FFFFFFF').borderRadius(20)
-          Text(Format.category(this.recipe.category).name)
+          Text(Format.category(this.recipe().category).name)
             .fontSize(10).fontColor('#B3FFFFFF')
         }
-        Text(this.recipe.name)
+        Text(this.recipe().name)
           .fontSize(32)
           .fontFamily('Cook Serif')
           .fontWeight(FontWeight.Bold)
@@ -272,15 +272,15 @@ export struct HeroRecipeCard {
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
         Row({ space: 14 }) {
-          if (this.recipe.minutes > 0) {
+          if (this.recipe().minutes > 0) {
             Row({ space: 5 }) {
               AppIcon({ name: 'clock', iconSize: 14, color: '#CCFFFFFF' })
-              Text(this.recipe.duration).fontSize(12).fontColor('#CCFFFFFF')
+              Text(this.recipe().duration).fontSize(12).fontColor('#CCFFFFFF')
             }
           }
           Row({ space: 5 }) {
             AppIcon({ name: 'flame', iconSize: 14, color: '#CCFFFFFF' })
-            Text(`难度 ${this.recipe.difficulty}/5`).fontSize(12).fontColor('#CCFFFFFF')
+            Text(`难度 ${this.recipe().difficulty}/5`).fontSize(12).fontColor('#CCFFFFFF')
           }
           Blank()
           Row({ space: 5 }) {

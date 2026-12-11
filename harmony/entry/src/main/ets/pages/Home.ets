@@ -11,14 +11,14 @@ import { HeroRecipeCard, RecipeCard } from '../components/RecipeCards';
 @Component
 export struct HomePage {
   @Consume('navStack') navStack: NavPathStack;
-  @Consume('goSearch') goSearch: () => void;
-  @Consume('goKitchen') goKitchen: () => void;
+  goSearch: () => void = () => {};
+  goKitchen: () => void = () => {};
   @StorageProp('darkMode') dark: boolean = false;
   @State rolling: boolean = false;
   @State reveal: boolean = false;
   @State pickSeed: number = 0;
 
-  get featuredIds(): number[] {
+  featuredIds(): number[] {
     const ids = RECIPES.filter((item: Recipe) => item.featured).map((item: Recipe) => item.id);
     if (ids.length > 0) {
       return ids;
@@ -26,14 +26,14 @@ export struct HomePage {
     return RECIPES.filter((item: Recipe) => item.cover.length > 0).slice(0, 12).map((item: Recipe) => item.id);
   }
 
-  get dailyId(): number {
+  dailyId(): number {
     const now = new Date();
     const day = Math.floor(now.getTime() / 86400000);
-    const ids = this.featuredIds;
+    const ids = this.featuredIds();
     return ids[day % ids.length];
   }
 
-  get quickPicks(): number[] {
+  quickPicks(): number[] {
     const now = new Date();
     const seed = now.getDate() + this.pickSeed * 13;
     const withImages = RECIPES.filter((item: Recipe) => item.cover.length > 0);
@@ -50,7 +50,7 @@ export struct HomePage {
     return result;
   }
 
-  get greeting(): string {
+  greeting(): string {
     const hour = new Date().getHours();
     if (hour < 6) {
       return '夜深了，也别亏待自己';
@@ -82,7 +82,7 @@ export struct HomePage {
           Column({ space: 3 }) {
             Text('HOW TO COOK · 家常厨房')
               .fontSize(9).letterSpacing(2).fontColor(AppTheme.primary)
-            Text(this.greeting)
+            Text(this.greeting())
               .fontSize(14).fontColor(AppTheme.secondary(this.dark))
           }
           .alignItems(HorizontalAlign.Start)
@@ -117,7 +117,7 @@ export struct HomePage {
         .alignItems(HorizontalAlign.Start)
         .width('100%')
 
-        HeroRecipeCard({ recipeId: this.dailyId, onOpen: (id: number) => this.openRecipe(id) })
+        HeroRecipeCard({ recipeId: this.dailyId(), onOpen: (id: number) => this.openRecipe(id) })
 
         Row({ space: 12 }) {
           Column({ space: 7 }) {
@@ -185,7 +185,7 @@ export struct HomePage {
           } })
           if (this.reveal) {
             GridRow({ columns: 12, gutter: { x: 14, y: 16 } }) {
-              ForEach(this.quickPicks, (id: number, index: number) => {
+              ForEach(this.quickPicks(), (id: number, index: number) => {
                 GridCol({ span: { xs: 12, sm: 6, md: 4, lg: 3 } }) {
                   RecipeCard({ recipeId: id, index: index, onOpen: (recipeId: number) => this.openRecipe(recipeId) })
                 }

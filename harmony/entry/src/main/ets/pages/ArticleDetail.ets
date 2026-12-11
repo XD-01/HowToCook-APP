@@ -17,7 +17,7 @@ export struct ArticleDetailPage {
   @StorageProp('darkMode') dark: boolean = false;
   @State failed: boolean = false;
 
-  get article(): TipArticle {
+  article(): TipArticle {
     return Format.article(this.param.id);
   }
 
@@ -36,28 +36,28 @@ export struct ArticleDetailPage {
           Circle({ width: 40, height: 40 }).fill(AppTheme.surface(this.dark))
           AppIcon({ name: 'arrowLeft', iconSize: 20, color: AppTheme.text(this.dark) })
         }.onClick(() => this.navStack.pop())
-        Text(this.article.category).fontSize(12).fontColor(AppTheme.primary).layoutWeight(1)
+        Text(this.article().category).fontSize(12).fontColor(AppTheme.primary).layoutWeight(1)
         Row({ space: 4 }) {
           Text('原文').fontSize(11).fontColor(AppTheme.secondary(this.dark))
           AppIcon({ name: 'external', iconSize: 13, color: AppTheme.secondary(this.dark) })
-        }.onClick(() => AppStore.openExternal(Format.sourceUrl(this.article.sourcePath)))
+        }.onClick(() => AppStore.openExternal(Format.sourceUrl(this.article().sourcePath)))
       }.width('100%').padding({ left: 18, right: 18, top: 12, bottom: 8 })
 
       Scroll() {
         Column({ space: 12 }) {
           Column({ space: 10 }) {
-            Text(this.article.category).fontSize(10).letterSpacing(2).fontColor(AppTheme.sage)
-            Text(this.article.title)
+            Text(this.article().category).fontSize(10).letterSpacing(2).fontColor(AppTheme.sage)
+            Text(this.article().title)
               .fontSize(34).lineHeight(43).fontFamily('Cook Serif').fontWeight(FontWeight.Bold)
               .fontColor(AppTheme.text(this.dark)).width('100%')
-            if (this.article.summary.length > 0) {
-              Text(this.article.summary).fontSize(14).lineHeight(25)
+            if (this.article().summary.length > 0) {
+              Text(this.article().summary).fontSize(14).lineHeight(25)
                 .fontColor(AppTheme.secondary(this.dark)).width('100%')
             }
           }.width('100%').alignItems(HorizontalAlign.Start).padding({ left: 22, right: 22, top: 16, bottom: 10 })
 
-          if (this.article.cover && !this.failed) {
-            Image($rawfile(`images/${this.article.cover}`))
+          if (this.article().cover && !this.failed) {
+            Image($rawfile(`images/${this.article().cover}`))
               .width('100%').height(230).objectFit(ImageFit.Cover)
               .onError(() => { this.failed = true; })
               .borderRadius(20)
@@ -65,7 +65,7 @@ export struct ArticleDetailPage {
           }
 
           Column({ space: 4 }) {
-            ForEach(this.article.blocks, (block: ContentBlock) => {
+            ForEach(this.article().blocks, (block: ContentBlock) => {
               ContentBlockView({
                 block: block,
                 recipeId: 0,

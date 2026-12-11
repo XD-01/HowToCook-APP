@@ -17,7 +17,7 @@ export struct KitchenPage {
   private readonly names: string[] = ['清水 / 牛奶', '食用油', '普通面粉', '大米'];
   private readonly densities: number[] = [1.0, 0.92, 0.53, 0.85];
 
-  get grams(): number {
+  grams(): number {
     return Math.round(this.milliliters * this.densities[this.ingredientIndex]);
   }
 
@@ -112,7 +112,7 @@ export struct KitchenPage {
           }.layoutWeight(1).alignItems(HorizontalAlign.Center)
           AppIcon({ name: 'arrowRight', iconSize: 22, color: AppTheme.muted(this.dark) })
           Column({ space: 5 }) {
-            Text(`${this.grams}`).fontSize(38).fontFamily('Cook Serif')
+            Text(`${this.grams()}`).fontSize(38).fontFamily('Cook Serif')
               .fontWeight(FontWeight.Bold).fontColor(AppTheme.primary)
             Text('克 g（约）').fontSize(12).fontColor(AppTheme.secondary(this.dark))
           }.layoutWeight(1).alignItems(HorizontalAlign.Center)

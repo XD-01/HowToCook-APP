@@ -71,7 +71,7 @@ export struct ContentBlockView {
   onArticle: (id: number) => void = () => {};
   onTimer: (minutes: number, label: string) => void = () => {};
 
-  get done(): boolean {
+  done(): boolean {
     return AppStore.isStepDone(this.completed, this.recipeId, this.block.id);
   }
 
@@ -175,7 +175,7 @@ export struct ContentBlockView {
     } else if (this.block.kind === 'step') {
       Row({ space: 13 }) {
         Column() {
-          if (this.done) {
+          if (this.done()) {
             Stack() {
               Circle({ width: 32, height: 32 }).fill(AppTheme.sage)
               AppIcon({ name: 'check', iconSize: 18, color: '#FFFFFF' })
@@ -198,8 +198,8 @@ export struct ContentBlockView {
           Text(this.block.text)
             .fontSize(15)
             .lineHeight(25)
-            .fontColor(this.done ? AppTheme.muted(this.dark) : AppTheme.text(this.dark))
-            .decoration({ type: this.done ? TextDecorationType.LineThrough : TextDecorationType.None, color: AppTheme.muted(this.dark) })
+            .fontColor(this.done() ? AppTheme.muted(this.dark) : AppTheme.text(this.dark))
+            .decoration({ type: this.done() ? TextDecorationType.LineThrough : TextDecorationType.None, color: AppTheme.muted(this.dark) })
             .width('100%')
           this.timerChips()
           this.linkChips()
@@ -211,7 +211,7 @@ export struct ContentBlockView {
       .width('100%')
       .alignItems(VerticalAlign.Top)
       .padding({ top: 12, bottom: 12 })
-      .opacity(this.done ? 0.72 : 1)
+      .opacity(this.done() ? 0.72 : 1)
     } else if (this.block.kind === 'bullet' || this.block.kind === 'ordered') {
       Row({ space: 10 }) {
         if (this.block.kind === 'bullet') {
