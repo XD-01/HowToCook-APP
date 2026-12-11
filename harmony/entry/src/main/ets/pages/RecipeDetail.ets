@@ -121,7 +121,7 @@ export struct RecipeDetailPage {
 
   @Builder
   stickyTabs() {
-    Row({ space: 26 }) {
+    Row({ space: 12 }) {
       this.tabItem('准备食材', 0)
       this.tabItem(`制作步骤 ${this.doneCount()}/${this.steps().length}`, 1)
       this.tabItem('小贴士', 2)
@@ -143,7 +143,10 @@ export struct RecipeDetailPage {
       Stack() {
         Divider().strokeWidth(3).color(this.tab === index ? AppTheme.primary : Color.Transparent)
       }.width(28).height(3)
-    }.onClick(() => {
+    }
+    .layoutWeight(1)
+    .alignItems(HorizontalAlign.Center)
+    .onClick(() => {
       animateTo({ duration: 220, curve: Curve.EaseInOut }, () => { this.tab = index; });
     })
   }

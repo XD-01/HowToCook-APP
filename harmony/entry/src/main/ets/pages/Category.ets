@@ -113,37 +113,54 @@ export struct CategoryPage {
       }
       .listDirection(Axis.Horizontal).scrollBar(BarState.Off).width('100%').height(38)
 
-      Row({ space: 8 }) {
-        this.sortChip('推荐', 0)
-        this.sortChip('最快上桌', 1)
-        this.sortChip('简单优先', 2)
-        Blank()
-        Text(this.sortMode === 0 ? '按内容顺序' : '已排序').fontSize(10).fontColor(AppTheme.muted(this.dark))
-      }.width('100%')
+      Scroll() {
+        Row({ space: 8 }) {
+          this.sortChip('推荐', 0)
+          this.sortChip('最快上桌', 1)
+          this.sortChip('简单优先', 2)
+        }
+        .padding({ right: 12 })
+      }
+      .scrollable(ScrollDirection.Horizontal)
+      .scrollBar(BarState.Off)
+      .width('100%')
 
       if (this.source.totalCount() === 0) {
         EmptyState({ title: '这个分类还没有菜谱', message: '试试其他口味吧。' })
       } else {
-        Grid() {
-          LazyForEach(this.source, (id: number, index: number) => {
-            GridItem() {
-              RecipeCard({
-                recipeId: id,
-                index: index,
-                onOpen: (recipeId: number) => AppNavigator.recipe(this.navStack, recipeId)
-              })
+        GridRow({
+          columns: 12,
+          breakpoints: { value: ['600vp', '840vp', '1000vp', '1440vp'], reference: BreakpointsReference.ComponentSize }
+        }) {
+          GridCol({ span: 12 }) {
+            Grid() {
+              LazyForEach(this.source, (id: number, index: number) => {
+                GridItem() {
+                  RecipeCard({
+                    recipeId: id,
+                    index: index,
+                    onOpen: (recipeId: number) => AppNavigator.recipe(this.navStack, recipeId)
+                  })
+                }
+              }, (id: number) => `${id}-${this.sortMode}`)
             }
-          }, (id: number) => `${id}-${this.sortMode}`)
+            .columnsTemplate(this.columnsTemplate())
+            .columnsGap(14)
+            .rowsGap(16)
+            .width('100%')
+            .height('100%')
+            .scrollBar(BarState.Off)
+          }
         }
-        .columnsTemplate(this.columnsTemplate())
-        .columnsGap(14)
-        .rowsGap(16)
         .layoutWeight(1)
         .width('100%')
-        .scrollBar(BarState.Off)
-        .onAreaChange((oldValue: Area, newValue: Area) => {
-          const width = Number(newValue.width);
-          const next = width >= 1000 ? 4 : width >= 660 ? 3 : 2;
+        .onBreakpointChange((breakpoint: string) => {
+          let next = 2;
+          if (breakpoint === 'lg' || breakpoint === 'xl' || breakpoint === 'xxl') {
+            next = 4;
+          } else if (breakpoint === 'sm' || breakpoint === 'md') {
+            next = 3;
+          }
           if (next !== this.columns) {
             this.columns = next;
           }
