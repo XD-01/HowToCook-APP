@@ -2,7 +2,7 @@ import { ContentBlock, LinkInfo, RecipeImage } from '../models/Models';
 import { Format } from '../utils/Format';
 import { AppStore } from '../utils/Store';
 import { AppTheme } from '../utils/Theme';
-import { AppIcon } from './AppIcon';
+import { AppIcon, appIconBox } from './AppIcon';
 import { LengthMetrics } from '@kit.ArkUI';
 
 @Component
@@ -25,7 +25,7 @@ export struct BlockImageView {
         .objectFit(ImageFit.Contain)
         .borderRadius(12)
       Stack() {
-        Circle({ width: 48, height: 48 }).fill('#33FFFFFF')
+        Circle({ width: appIconBox(26, 28), height: appIconBox(26, 28) }).fill('#33FFFFFF')
         AppIcon({ name: 'close', iconSize: 26, color: '#FFFFFF' })
       }
       .margin({ top: 54, right: 22 })
@@ -80,11 +80,13 @@ export struct ContentBlockView {
     if (this.block.links.length > 0) {
       Flex({ wrap: FlexWrap.Wrap, space: { main: LengthMetrics.vp(7), cross: LengthMetrics.vp(7) } }) {
         ForEach(this.block.links, (link: LinkInfo, index: number) => {
-          Row({ space: 4 }) {
-            Text(link.label).fontSize(11).fontColor(AppTheme.primary)
+          Column({ space: 6 }) {
+            Text(link.label).fontSize(12).lineHeight(19).fontColor(AppTheme.primary)
+              .textAlign(TextAlign.Center).maxLines(3)
             AppIcon({ name: 'arrowRight', iconSize: 14, color: AppTheme.primary })
           }
-          .padding({ left: 9, right: 9, top: 5, bottom: 5 })
+          .alignItems(HorizontalAlign.Center)
+          .padding({ left: 12, right: 12, top: 9, bottom: 9 })
           .backgroundColor(AppTheme.primarySoft(this.dark)).borderRadius(12)
           .onClick(() => {
             if (link.recipeId > 0) {
@@ -116,17 +118,18 @@ export struct ContentBlockView {
   @Builder
   timerChips() {
     if (this.showStepActions) {
-      Row({ space: 7 }) {
+      Flex({ wrap: FlexWrap.Wrap, space: { main: LengthMetrics.vp(8), cross: LengthMetrics.vp(8) } }) {
         ForEach(Format.extractMinutes(this.block.text), (minutes: number) => {
-          Row({ space: 4 }) {
+          Column({ space: 6 }) {
             AppIcon({ name: 'timer', iconSize: 16, color: AppTheme.sage })
-            Text(`定时 ${minutes} 分钟`).fontSize(10).fontColor(AppTheme.sage)
+            Text(`定时 ${minutes} 分钟`).fontSize(12).fontColor(AppTheme.sage)
           }
-          .padding({ left: 8, right: 8, top: 5, bottom: 5 })
+          .alignItems(HorizontalAlign.Center)
+          .padding({ left: 12, right: 12, top: 9, bottom: 9 })
           .backgroundColor(this.dark ? '#26332E' : '#E7EEE8').borderRadius(12)
           .onClick(() => this.onTimer(minutes, this.block.text))
         }, (minutes: number) => `${this.block.id}-timer-${minutes}`)
-      }.margin({ top: 9 })
+      }.width('100%').margin({ top: 9 })
     }
   }
 
@@ -173,28 +176,27 @@ export struct ContentBlockView {
     } else if (this.block.kind === 'table') {
       this.tableView()
     } else if (this.block.kind === 'step') {
-      Row({ space: 13 }) {
+      Column({ space: 12 }) {
         Column() {
           if (this.done()) {
             Stack() {
-              Circle({ width: 38, height: 38 }).fill(AppTheme.sage)
+              Circle({ width: appIconBox(22, 16), height: appIconBox(22, 16) }).fill(AppTheme.sage)
               AppIcon({ name: 'check', iconSize: 22, color: '#FFFFFF' })
             }
           } else {
             Text(String(this.block.number))
-              .fontSize(14).fontWeight(FontWeight.Medium).fontColor(AppTheme.primary)
-              .width(38).height(38).textAlign(TextAlign.Center)
-              .backgroundColor(AppTheme.primarySoft(this.dark)).borderRadius(19)
+              .fontSize(18).fontWeight(FontWeight.Medium).fontColor(AppTheme.primary)
+              .width(48).height(48).textAlign(TextAlign.Center)
+              .backgroundColor(AppTheme.primarySoft(this.dark)).borderRadius(24)
           }
         }
-        .width(38)
         .onClick(() => {
           animateTo({ duration: 240, curve: Curve.EaseOut }, () => {
             AppStore.toggleStep(this.recipeId, this.block.id);
           });
         })
 
-        Column({ space: 4 }) {
+        Column({ space: 6 }) {
           Text(this.block.text)
             .fontSize(15)
             .lineHeight(25)
@@ -209,7 +211,7 @@ export struct ContentBlockView {
         .alignItems(HorizontalAlign.Start)
       }
       .width('100%')
-      .alignItems(VerticalAlign.Top)
+      .alignItems(HorizontalAlign.Start)
       .padding({ top: 12, bottom: 12 })
       .opacity(this.done() ? 0.72 : 1)
     } else if (this.block.kind === 'bullet' || this.block.kind === 'ordered') {

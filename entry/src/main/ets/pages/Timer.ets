@@ -1,6 +1,6 @@
 import { RouteParam } from '../models/Models';
 import { AppTheme } from '../utils/Theme';
-import { AppIcon } from '../components/AppIcon';
+import { AppIcon, appIconBox } from '../components/AppIcon';
 import { promptAction } from '@kit.ArkUI';
 import { vibrator } from '@kit.SensorServiceKit';
 
@@ -61,7 +61,6 @@ export struct TimerPage {
   notifyFinished(): void {
     promptAction.showDialog({
       title: '时间到',
-      message: '烹饪计时已结束，请及时检查火候与食物状态。',
       buttons: [{ text: '知道了', color: AppTheme.primary }]
     }).catch(() => {});
     try {
@@ -113,77 +112,96 @@ export struct TimerPage {
   }
 
   build() {
-    Column({ space: 20 }) {
-      Row() {
-        Stack() {
-          Circle({ width: 48, height: 48 }).fill(AppTheme.surface(this.dark))
-          AppIcon({ name: 'arrowLeft', iconSize: 25, color: AppTheme.text(this.dark) })
-        }.onClick(() => this.navStack.pop())
-        Text('厨房计时器').fontSize(15).fontWeight(FontWeight.Medium)
-          .fontColor(AppTheme.text(this.dark)).margin({ left: 12 }).layoutWeight(1)
-        if (this.remainingSeconds !== this.totalSeconds || this.running) {
-          AppIcon({ name: 'reset', iconSize: 25, color: AppTheme.secondary(this.dark) })
-            .onClick(() => this.reset())
+    Column({ space: 16 }) {
+      Column({ space: 10 }) {
+        Row() {
+          Stack() {
+            Circle({ width: appIconBox(25), height: appIconBox(25) }).fill(AppTheme.surface(this.dark))
+            AppIcon({ name: 'arrowLeft', iconSize: 25, color: AppTheme.text(this.dark) })
+          }
+          .width(appIconBox(25))
+          .height(appIconBox(25))
+          .onClick(() => this.navStack.pop())
+          .accessibilityText('返回')
+          Blank()
+        }.width('100%')
+
+        Text('厨房计时器').fontSize(20).lineHeight(28).fontWeight(FontWeight.Medium)
+          .fontColor(AppTheme.text(this.dark)).width('100%')
+      }.width('100%').alignItems(HorizontalAlign.Start)
+
+      Scroll() {
+        Column({ space: 20 }) {
+          Stack() {
+            Circle({ width: 300, height: 300 })
+              .fill(AppTheme.surface(this.dark))
+              .stroke(AppTheme.line(this.dark)).strokeWidth(10)
+            Circle({ width: 242, height: 242 })
+              .position({ x: 29, y: 29 })
+              .fill(this.finished ? AppTheme.primarySoft(this.dark) : AppTheme.bg(this.dark))
+            Column({ space: 12 }) {
+              AppIcon({ name: this.finished ? 'check' : 'timer', iconSize: 38, color: this.finished ? AppTheme.sage : AppTheme.primary })
+              Text(this.finished ? '时间到' : this.timeText())
+                .fontSize(this.timeText().length > 5 ? 40 : 54)
+                .fontFamily('Cook Serif').fontWeight(FontWeight.Bold)
+                .fontColor(this.finished ? AppTheme.sage : AppTheme.text(this.dark))
+                .textAlign(TextAlign.Center).maxLines(1)
+              Text(this.running ? '正在计时' : this.remainingSeconds === this.totalSeconds ? '准备开始' : '已暂停')
+                .fontSize(13).lineHeight(20).letterSpacing(1.5).fontColor(AppTheme.secondary(this.dark))
+            }.width('100%').alignItems(HorizontalAlign.Center)
+          }
+          .width('100%').constraintSize({ maxWidth: 300 }).aspectRatio(1)
+          .scale({ x: this.running ? 1.015 : 1, y: this.running ? 1.015 : 1 })
+          .animation({ duration: 900, curve: Curve.EaseInOut, iterations: -1, playMode: PlayMode.Alternate })
+
+          if (this.param.label.length > 0) {
+            Text(this.param.label)
+              .fontSize(14).lineHeight(23).textAlign(TextAlign.Center)
+              .fontColor(AppTheme.secondary(this.dark)).width('100%')
+          }
+
+          if (this.remainingSeconds !== this.totalSeconds || this.running) {
+            Button('重置计时')
+              .width('100%').constraintSize({ maxWidth: 360, minHeight: 48 }).fontSize(14)
+              .padding({ left: 18, right: 18, top: 12, bottom: 12 })
+              .backgroundColor(AppTheme.surface(this.dark)).fontColor(AppTheme.text(this.dark))
+              .onClick(() => this.reset())
+          }
+
+          Row({ space: 12 }) {
+            Button('− 1 分钟')
+              .constraintSize({ minHeight: 48 }).layoutWeight(1).fontSize(14)
+              .padding({ left: 12, right: 12, top: 12, bottom: 12 })
+              .backgroundColor(AppTheme.surface(this.dark)).fontColor(AppTheme.text(this.dark))
+              .enabled(!this.running && this.totalSeconds > 60)
+              .onClick(() => this.adjust(-1))
+            Button('+ 1 分钟')
+              .constraintSize({ minHeight: 48 }).layoutWeight(1).fontSize(14)
+              .padding({ left: 12, right: 12, top: 12, bottom: 12 })
+              .backgroundColor(AppTheme.surface(this.dark)).fontColor(AppTheme.text(this.dark))
+              .enabled(!this.running)
+              .onClick(() => this.adjust(1))
+          }.width('100%').constraintSize({ maxWidth: 360 })
+
+          Button(this.finished ? '再计一次' : this.running ? '暂停' : this.remainingSeconds < this.totalSeconds ? '继续' : '开始计时')
+            .width('100%').constraintSize({ maxWidth: 360, minHeight: 56 }).fontSize(17).fontWeight(FontWeight.Medium)
+            .padding({ left: 20, right: 20, top: 14, bottom: 14 })
+            .backgroundColor(this.finished ? AppTheme.sage : AppTheme.primary)
+            .borderRadius(18)
+            .onClick(() => this.toggle())
         }
-      }.width('100%')
-
-      Blank()
-
-      Stack() {
-        Circle({ width: 280, height: 280 })
-          .fill(AppTheme.surface(this.dark))
-          .stroke(AppTheme.line(this.dark)).strokeWidth(10)
-        Circle({ width: 242, height: 242 })
-          .fill(this.finished ? AppTheme.primarySoft(this.dark) : AppTheme.bg(this.dark))
-        Column({ space: 12 }) {
-          AppIcon({ name: this.finished ? 'check' : 'timer', iconSize: 38, color: this.finished ? AppTheme.sage : AppTheme.primary })
-          Text(this.finished ? '时间到' : this.timeText())
-            .fontSize(this.timeText().length > 5 ? 48 : 62)
-            .fontFamily('Cook Serif').fontWeight(FontWeight.Bold)
-            .fontColor(this.finished ? AppTheme.sage : AppTheme.text(this.dark))
-          Text(this.running ? '正在计时' : this.remainingSeconds === this.totalSeconds ? '准备开始' : '已暂停')
-            .fontSize(12).letterSpacing(1.5).fontColor(AppTheme.secondary(this.dark))
-        }
+        .width('100%')
+        .alignItems(HorizontalAlign.Center)
+        .padding({ bottom: 24 })
       }
-      .width(300).height(300)
-      .scale({ x: this.running ? 1.015 : 1, y: this.running ? 1.015 : 1 })
-      .animation({ duration: 900, curve: Curve.EaseInOut, iterations: -1, playMode: PlayMode.Alternate })
-
-      if (this.param.label.length > 0) {
-        Text(this.param.label)
-          .fontSize(13).lineHeight(21).textAlign(TextAlign.Center)
-          .fontColor(AppTheme.secondary(this.dark)).maxLines(2)
-          .textOverflow({ overflow: TextOverflow.Ellipsis }).constraintSize({ maxWidth: 320 })
-      }
-
-      Row({ space: 12 }) {
-        Button('− 1 分钟')
-          .height(44).layoutWeight(1).fontSize(13)
-          .backgroundColor(AppTheme.surface(this.dark)).fontColor(AppTheme.text(this.dark))
-          .enabled(!this.running && this.totalSeconds > 60)
-          .onClick(() => this.adjust(-1))
-        Button('+ 1 分钟')
-          .height(44).layoutWeight(1).fontSize(13)
-          .backgroundColor(AppTheme.surface(this.dark)).fontColor(AppTheme.text(this.dark))
-          .enabled(!this.running)
-          .onClick(() => this.adjust(1))
-      }.width('100%').constraintSize({ maxWidth: 360 })
-
-      Button(this.finished ? '再计一次' : this.running ? '暂停' : this.remainingSeconds < this.totalSeconds ? '继续' : '开始计时')
-        .width('100%').constraintSize({ maxWidth: 360 }).height(56).fontSize(17).fontWeight(FontWeight.Medium)
-        .backgroundColor(this.finished ? AppTheme.sage : AppTheme.primary)
-        .borderRadius(18)
-        .onClick(() => this.toggle())
-
-      Text('计时依据系统时间校准；切回应用后会自动更新。请同时留意食物实际状态。')
-        .fontSize(10).textAlign(TextAlign.Center).lineHeight(17)
-        .fontColor(AppTheme.muted(this.dark)).constraintSize({ maxWidth: 320 })
-
-      Blank()
+      .layoutWeight(1)
+      .width('100%')
+      .scrollBar(BarState.Off)
+      .align(Alignment.Top)
     }
     .width('100%').height('100%')
     .constraintSize({ maxWidth: 620 })
-    .padding({ left: 22, right: 22, top: 14, bottom: 24 })
+    .padding({ left: 12, right: 12, top: 14, bottom: 24 })
     .backgroundColor(AppTheme.bg(this.dark))
   }
 }

@@ -1,12 +1,11 @@
-import { ContentBlock, Recipe, RecipeImage, RouteParam } from '../models/Models';
+import { ContentBlock, LinkInfo, Recipe, RecipeImage, RouteParam } from '../models/Models';
 import { Format } from '../utils/Format';
 import { AppStore } from '../utils/Store';
 import { AppTheme } from '../utils/Theme';
 import { AppNavigator } from '../utils/AppNavigator';
-import { AppIcon } from '../components/AppIcon';
+import { AppIcon, appIconSize, appIconBox } from '../components/AppIcon';
 import { Pill } from '../components/Common';
-import { FavoriteButton } from '../components/RecipeCards';
-import { BlockImageView, ContentBlockView } from '../components/ContentBlocks';
+import { ContentBlockView } from '../components/ContentBlocks';
 import { LengthMetrics } from '@kit.ArkUI';
 
 export interface RecipeParam extends RouteParam {
@@ -19,11 +18,16 @@ export struct RecipeDetailPage {
   @Prop param: RecipeParam = { id: 0 };
   @StorageProp('darkMode') dark: boolean = false;
   @StorageProp('completedSteps') completed: string[] = [];
+  @StorageProp('favorites') favorites: number[] = [];
+  @State favoritePop: boolean = false;
   @State tab: number = 0;
 
   @State showCookingMode: boolean = false;
   @State cookStepIndex: number = 0;
   @State imageFailed: boolean = false;
+  @State failedImages: string[] = [];
+  @State previewVisible: boolean = false;
+  @State previewImageSrc: string = '';
   @State cookMotion: boolean = false;
   @State stepMotion: boolean = true;
   @State cookFinished: boolean = false;
@@ -48,6 +52,18 @@ export struct RecipeDetailPage {
     return this.steps().length === 0 ? 0 : this.doneCount() / this.steps().length;
   }
 
+  isFavorite(): boolean {
+    return this.favorites.includes(this.recipe().id);
+  }
+
+  toggleFavorite(): void {
+    animateTo({ duration: 150, curve: Curve.EaseOut }, () => { this.favoritePop = true; });
+    AppStore.toggleFavorite(this.recipe().id);
+    setTimeout(() => {
+      animateTo({ duration: 240, curve: Curve.Friction }, () => { this.favoritePop = false; });
+    }, 120);
+  }
+
   openRecipe(id: number): void {
     AppNavigator.recipe(this.navStack, id);
   }
@@ -58,6 +74,42 @@ export struct RecipeDetailPage {
 
   openTimer(minutes: number, label: string): void {
     AppNavigator.timer(this.navStack, this.recipe().id, minutes, label);
+  }
+
+  isImageFailed(src: string): boolean {
+    return this.failedImages.includes(src);
+  }
+
+  markImageFailed(src: string): void {
+    if (!this.isImageFailed(src)) {
+      this.failedImages = this.failedImages.concat(src);
+    }
+  }
+
+  openImagePreview(image: RecipeImage): void {
+    this.previewImageSrc = image.src;
+    this.previewVisible = true;
+  }
+
+  closeImagePreview(): void {
+    this.previewVisible = false;
+    this.previewImageSrc = '';
+  }
+
+  openLink(link: LinkInfo): void {
+    if (link.recipeId > 0) {
+      this.openRecipe(link.recipeId);
+    } else if (link.articleId > 0) {
+      this.openArticle(link.articleId);
+    } else if (link.target.startsWith('https://') || link.target.startsWith('http://')) {
+      AppStore.openExternal(link.target).catch(() => {});
+    }
+  }
+
+  toggleStep(block: ContentBlock): void {
+    animateTo({ duration: 240, curve: Curve.EaseOut }, () => {
+      AppStore.toggleStep(this.recipe().id, block.id);
+    });
   }
 
   openCooking(): void {
@@ -134,20 +186,50 @@ export struct RecipeDetailPage {
 
   @Builder
   topBar() {
-    Row({ space: 10 }) {
+    Flex({
+      wrap: FlexWrap.Wrap,
+      justifyContent: FlexAlign.SpaceBetween,
+      alignItems: ItemAlign.Center,
+      space: { main: LengthMetrics.vp(12), cross: LengthMetrics.vp(12) }
+    }) {
       Stack() {
-        Circle({ width: 48, height: 48 }).fill('#B3211F1A')
+        Circle({ width: appIconBox(25), height: appIconBox(25) }).fill('#B3211F1A')
         AppIcon({ name: 'arrowLeft', iconSize: 25, color: '#FFFFFF' })
-      }.onClick(() => this.navStack.pop())
-      Blank()
-      Pill({ text: Format.category(this.recipe().category).name, color: '#FFFFFF', filled: true, small: true })
-        .backgroundColor('#80211F1A')
-      FavoriteButton({ recipeId: this.recipe().id, light: true, iconSize: 23 })
+      }
+      .width(appIconBox(25))
+      .height(appIconBox(25))
+      .onClick(() => this.navStack.pop())
+      .accessibilityText('返回')
+
+      Stack() {
+        Circle({ width: appIconBox(23), height: appIconBox(23) }).fill('#521B1D18')
+        AppIcon({
+          name: 'heart',
+          iconSize: 23,
+          color: this.isFavorite() ? AppTheme.primary : '#FFFFFF',
+          filled: this.isFavorite()
+        })
+        .scale({ x: this.favoritePop ? 1.24 : 1, y: this.favoritePop ? 1.24 : 1 })
+        .animation({ duration: 220, curve: Curve.EaseOut })
+      }
+      .width(appIconBox(23))
+      .height(appIconBox(23))
+      .onClick(() => this.toggleFavorite())
+      .accessibilityText(this.isFavorite() ? '取消收藏' : '收藏菜谱')
     }
     .width('100%')
-    .padding({ left: 16, right: 16, top: 12, bottom: 8 })
-    .position({ x: 0, y: 0 })
-    .zIndex(5)
+    .padding({ top: 12, bottom: 8 })
+  }
+
+  @Builder
+  recipeMetaItem(iconName: string, text: string) {
+    Column({ space: 10 }) {
+      AppIcon({ name: iconName, iconSize: 16, color: '#E6FFFFFF' })
+      Text(text).fontSize(13).lineHeight(20).fontColor('#D9FFFFFF')
+        .textAlign(TextAlign.Center).width('100%')
+    }
+    .width(appIconSize(16))
+    .alignItems(HorizontalAlign.Center)
   }
 
   @Builder
@@ -156,48 +238,45 @@ export struct RecipeDetailPage {
       if (this.recipe().coverFull && !this.imageFailed) {
         Image($rawfile(`images/${this.recipe().coverFull}`))
           .width('100%').height('100%').objectFit(ImageFit.Cover)
+          .position({ x: 0, y: 0 })
           .onError(() => { this.imageFailed = true; })
       } else {
         Column()
           .width('100%').height('100%')
+          .position({ x: 0, y: 0 })
           .linearGradient({ angle: 135, colors: [[Format.category(this.recipe().category).color, 0], ['#292D27', 1]] })
         Text(Format.category(this.recipe().category).mark)
           .fontSize(150).fontFamily('Cook Serif').fontColor('#1AFFFFFF')
           .position({ right: 18, top: 50 })
       }
       Column().width('100%').height('100%')
+        .position({ x: 0, y: 0 })
         .linearGradient({ angle: 180, colors: [['#4D171812', 0], ['#00000000', 0.3], ['#D9171812', 1]] })
-      Column({ space: 10 }) {
-        Text(this.recipe().name)
-          .fontSize(32).lineHeight(40).fontFamily('Cook Serif').fontWeight(FontWeight.Bold)
-          .fontColor(Color.White).maxLines(2)
-        Flex({ wrap: FlexWrap.Wrap, space: { main: LengthMetrics.vp(13), cross: LengthMetrics.vp(8) } }) {
-          if (this.recipe().minutes > 0) {
-            Row({ space: 4 }) {
-              AppIcon({ name: 'clock', iconSize: 16, color: '#E6FFFFFF' })
-              Text(this.recipe().duration).fontSize(11).fontColor('#D9FFFFFF').maxLines(1)
+      Column({ space: 16 }) {
+        this.topBar()
+        Column({ space: 12 }) {
+          Pill({ text: Format.category(this.recipe().category).name, color: '#FFFFFF', filled: true, small: true })
+            .backgroundColor('#80211F1A')
+          Text(this.recipe().name)
+            .fontSize(32).lineHeight(40).fontFamily('Cook Serif').fontWeight(FontWeight.Bold)
+            .fontColor(Color.White)
+          Flex({ wrap: FlexWrap.Wrap, space: { main: LengthMetrics.vp(13), cross: LengthMetrics.vp(12) } }) {
+            if (this.recipe().minutes > 0) {
+              this.recipeMetaItem('clock', this.recipe().duration)
             }
-          }
-          Row({ space: 4 }) {
-            AppIcon({ name: 'flame', iconSize: 16, color: '#E6FFFFFF' })
-            Text(`难度 ${this.recipe().difficulty}/5`).fontSize(11).fontColor('#D9FFFFFF')
-          }
-          Row({ space: 4 }) {
-            AppIcon({ name: 'users', iconSize: 16, color: '#E6FFFFFF' })
-            Text(this.recipe().servings).fontSize(11).fontColor('#D9FFFFFF').maxLines(1)
-          }
-          if (this.recipe().calories > 0) {
-            Row({ space: 4 }) {
-              AppIcon({ name: 'flame', iconSize: 16, color: '#E6FFFFFF' })
-              Text(`${this.recipe().calories} 千卡`).fontSize(11).fontColor('#D9FFFFFF').maxLines(1)
+            this.recipeMetaItem('flame', `难度 ${this.recipe().difficulty}/5`)
+            this.recipeMetaItem('users', this.recipe().servings)
+            if (this.recipe().calories > 0) {
+              this.recipeMetaItem('flame', `${this.recipe().calories} 千卡`)
             }
-          }
-        }.width('100%')
+          }.width('100%')
+        }.width('100%').alignItems(HorizontalAlign.Start)
       }
       .width('100%').constraintSize({ maxWidth: 880 })
-      .alignItems(HorizontalAlign.Start).padding(20)
+      .alignItems(HorizontalAlign.Start)
+      .padding({ left: 16, right: 16, bottom: 20 })
     }
-    .width('100%').height(340)
+    .width('100%').constraintSize({ minHeight: 340 })
   }
 
   @Builder
@@ -209,7 +288,7 @@ export struct RecipeDetailPage {
     }
     .width('100%')
     .constraintSize({ maxWidth: 880 })
-    .padding({ left: 22, right: 22, top: 8 })
+    .padding({ left: 16, right: 16, top: 8 })
     .backgroundColor(AppTheme.bg(this.dark))
   }
 
@@ -220,7 +299,7 @@ export struct RecipeDetailPage {
         .fontSize(14)
         .fontWeight(this.tab === index ? FontWeight.Bold : FontWeight.Normal)
         .fontColor(this.tab === index ? AppTheme.text(this.dark) : AppTheme.muted(this.dark))
-        .maxLines(1)
+        .maxLines(2).textAlign(TextAlign.Center).lineHeight(20)
       Stack() {
         Divider().strokeWidth(3).color(this.tab === index ? AppTheme.primary : Color.Transparent)
       }.width(28).height(3)
@@ -230,6 +309,199 @@ export struct RecipeDetailPage {
     .onClick(() => {
       animateTo({ duration: 220, curve: Curve.EaseInOut }, () => { this.tab = index; });
     })
+  }
+
+  @Builder
+  contentImage(image: RecipeImage, compact: boolean) {
+    Column({ space: 7 }) {
+      if (!this.isImageFailed(compact ? image.thumb : image.src)) {
+        Image($rawfile(`images/${compact ? image.thumb : image.src}`))
+          .width('100%')
+          .aspectRatio(compact ? 1.7 : 1.45)
+          .objectFit(ImageFit.Cover)
+          .borderRadius(14)
+          .backgroundColor(AppTheme.soft(this.dark))
+          .onError(() => this.markImageFailed(compact ? image.thumb : image.src))
+          .onClick(() => this.openImagePreview(image))
+      }
+      if (image.caption.length > 0 && !compact) {
+        Text(image.caption).fontSize(11).lineHeight(17).fontColor(AppTheme.muted(this.dark))
+      }
+    }.width('100%')
+  }
+
+  @Builder
+  imagePreview() {
+    Stack() {
+      Column()
+        .width('100%').height('100%')
+        .backgroundColor('#F211130F')
+        .onClick(() => this.closeImagePreview())
+      if (this.previewImageSrc.length > 0) {
+        Image($rawfile(`images/${this.previewImageSrc}`))
+          .width('94%').objectFit(ImageFit.Contain).borderRadius(12)
+      }
+      Stack() {
+        Circle({ width: appIconBox(26), height: appIconBox(26) }).fill('#33FFFFFF')
+        AppIcon({ name: 'close', iconSize: 26, color: '#FFFFFF' })
+      }
+      .width(appIconBox(26)).height(appIconBox(26))
+      .position({ top: 18, right: 16 })
+      .onClick(() => this.closeImagePreview())
+      .accessibilityText('关闭图片预览')
+    }
+    .width('100%').height('100%').zIndex(10)
+  }
+
+  @Builder
+  contentLinkChips(block: ContentBlock) {
+    if (block.links.length > 0) {
+      Flex({ wrap: FlexWrap.Wrap, space: { main: LengthMetrics.vp(10), cross: LengthMetrics.vp(10) } }) {
+        ForEach(block.links, (link: LinkInfo, index: number) => {
+          Column({ space: 8 }) {
+            Text(link.label).fontSize(13).lineHeight(20).fontColor(AppTheme.primary)
+              .textAlign(TextAlign.Center).constraintSize({ maxWidth: '100%' })
+            AppIcon({ name: 'arrowRight', iconSize: 14, color: AppTheme.primary })
+          }
+          .alignItems(HorizontalAlign.Center)
+          .padding({ left: 14, right: 14, top: 10, bottom: 10 })
+          .backgroundColor(AppTheme.primarySoft(this.dark)).borderRadius(18)
+          .onClick(() => this.openLink(link))
+        }, (link: LinkInfo, index: number) => `${link.target}-${index}`)
+      }
+      .width('100%')
+      .margin({ top: 7 })
+    }
+  }
+
+  @Builder
+  stepTimerChips(block: ContentBlock) {
+    Flex({ wrap: FlexWrap.Wrap, space: { main: LengthMetrics.vp(10), cross: LengthMetrics.vp(10) } }) {
+      ForEach(Format.extractMinutes(block.text), (minutes: number) => {
+        Column({ space: 8 }) {
+          AppIcon({ name: 'timer', iconSize: 16, color: AppTheme.sage })
+          Text(`定时 ${minutes} 分钟`).fontSize(13).lineHeight(20).fontColor(AppTheme.sage)
+            .textAlign(TextAlign.Center)
+        }
+        .alignItems(HorizontalAlign.Center)
+        .padding({ left: 14, right: 14, top: 10, bottom: 10 })
+        .backgroundColor(this.dark ? '#26332E' : '#E7EEE8').borderRadius(20)
+        .onClick(() => this.openTimer(minutes, block.text))
+      }, (minutes: number) => `${block.id}-timer-${minutes}`)
+    }
+    .width('100%')
+    .margin({ top: 9 })
+  }
+
+  @Builder
+  blockImages(block: ContentBlock) {
+    if (block.images.length > 0) {
+      Column({ space: 9 }) {
+        ForEach(block.images, (image: RecipeImage) => {
+          this.contentImage(image, false)
+        }, (image: RecipeImage) => image.src)
+      }.width('100%').margin({ top: 10 })
+    }
+  }
+
+  @Builder
+  recipeStep(block: ContentBlock, showTimer: boolean) {
+    Column({ space: 14 }) {
+      Stack() {
+        Circle({ width: appIconBox(22, 16), height: appIconBox(22, 16) })
+          .fill(AppStore.isStepDone(this.completed, this.recipe().id, block.id) ?
+            AppTheme.sage : AppTheme.primarySoft(this.dark))
+        if (AppStore.isStepDone(this.completed, this.recipe().id, block.id)) {
+          AppIcon({ name: 'check', iconSize: 22, color: '#FFFFFF' })
+        } else {
+          Text(String(block.number)).fontSize(20).fontWeight(FontWeight.Medium).fontColor(AppTheme.primary)
+        }
+      }
+      .width(appIconBox(22, 16))
+      .height(appIconBox(22, 16))
+      .onClick(() => this.toggleStep(block))
+      .accessibilityText(AppStore.isStepDone(this.completed, this.recipe().id, block.id) ? '标记步骤未完成' : '标记步骤完成')
+
+      Column({ space: 6 }) {
+        Text(block.text)
+          .fontSize(15)
+          .lineHeight(25)
+          .fontColor(AppStore.isStepDone(this.completed, this.recipe().id, block.id) ?
+            AppTheme.muted(this.dark) : AppTheme.text(this.dark))
+          .decoration({
+            type: AppStore.isStepDone(this.completed, this.recipe().id, block.id) ?
+              TextDecorationType.LineThrough : TextDecorationType.None,
+            color: AppTheme.muted(this.dark)
+          })
+          .width('100%')
+        if (showTimer) {
+          this.stepTimerChips(block)
+        }
+        this.contentLinkChips(block)
+        this.blockImages(block)
+      }
+      .width('100%')
+      .alignItems(HorizontalAlign.Start)
+    }
+    .width('100%')
+    .alignItems(HorizontalAlign.Start)
+    .padding({ top: 12, bottom: 12 })
+    .opacity(AppStore.isStepDone(this.completed, this.recipe().id, block.id) ? 0.72 : 1)
+  }
+
+  @Builder
+  recipeTextBlock(block: ContentBlock) {
+    Column({ space: 4 }) {
+      if (block.kind === 'bullet' || block.kind === 'ordered') {
+        Row({ space: 10 }) {
+          if (block.kind === 'bullet') {
+            Circle({ width: 5, height: 5 }).fill(AppTheme.primary).margin({ top: 10 })
+          } else {
+            Text(`${block.number}.`).fontSize(13).lineHeight(23).fontColor(AppTheme.primary).width(24)
+          }
+          Text(block.text)
+            .fontSize(14).lineHeight(23).fontColor(AppTheme.secondary(this.dark)).layoutWeight(1)
+        }
+        .width('100%').alignItems(VerticalAlign.Top)
+      } else {
+        Text(block.text)
+          .fontSize(14)
+          .lineHeight(24)
+          .fontColor(block.kind === 'quote' ? AppTheme.sage : AppTheme.secondary(this.dark))
+          .width('100%')
+          .padding(block.kind === 'quote' ? 13 : 0)
+          .backgroundColor(block.kind === 'quote' ?
+            (this.dark ? '#26332E' : '#E7EEE8') : Color.Transparent)
+          .borderRadius(12)
+      }
+      this.contentLinkChips(block)
+      this.blockImages(block)
+    }
+    .width('100%')
+    .alignItems(HorizontalAlign.Start)
+    .padding({
+      left: block.kind === 'bullet' || block.kind === 'ordered' ? block.level * 18 : 0,
+      top: 5,
+      bottom: 5
+    })
+  }
+
+  @Builder
+  recipeContentBlock(block: ContentBlock, showStepActions: boolean) {
+    if (block.kind === 'step') {
+      this.recipeStep(block, showStepActions)
+    } else if (block.kind === 'heading' || block.kind === 'table') {
+      ContentBlockView({
+        block: block,
+        recipeId: this.recipe().id,
+        showStepActions: showStepActions,
+        onRecipe: (id: number) => this.openRecipe(id),
+        onArticle: (id: number) => this.openArticle(id),
+        onTimer: (minutes: number, label: string) => this.openTimer(minutes, label)
+      })
+    } else {
+      this.recipeTextBlock(block)
+    }
   }
 
   @Builder
@@ -249,8 +521,8 @@ export struct RecipeDetailPage {
             ForEach(this.recipe().gallery.slice(1), (image: RecipeImage) => {
               ListItem() {
                 Column() {
-                  BlockImageView({ image: image, compact: true }).width(220)
-                }
+                  this.contentImage(image, true)
+                }.width(220)
               }
             }, (image: RecipeImage) => image.src)
           }
@@ -261,15 +533,12 @@ export struct RecipeDetailPage {
         }.width('100%').alignItems(HorizontalAlign.Start)
       }
 
-      Row({ space: 12 }) {
+      Column({ space: 12 }) {
         AppIcon({ name: 'users', iconSize: 24, color: AppTheme.primary })
-        Column({ space: 3 }) {
-          Text(`配方份量：${this.recipe().servings}`).fontSize(13).fontWeight(FontWeight.Medium)
-            .fontColor(AppTheme.text(this.dark))
-          Text('具体人数与用量以原文“计算”章节为准').fontSize(10).fontColor(AppTheme.muted(this.dark))
-        }.alignItems(HorizontalAlign.Start).layoutWeight(1)
+        Text(`配方份量：${this.recipe().servings}`).fontSize(15).lineHeight(24).fontWeight(FontWeight.Medium)
+          .fontColor(AppTheme.text(this.dark)).width('100%')
       }
-      .width('100%').padding(15)
+      .width('100%').alignItems(HorizontalAlign.Start).padding(15)
       .backgroundColor(AppTheme.surface(this.dark)).borderRadius(18)
 
       Column({ space: 4 }) {
@@ -296,22 +565,17 @@ export struct RecipeDetailPage {
           Text('用量与计算').fontSize(19).fontFamily('Cook Serif')
             .fontWeight(FontWeight.Bold).fontColor(AppTheme.text(this.dark)).margin({ bottom: 8 })
           ForEach(this.recipe().calculation, (block: ContentBlock) => {
-            ContentBlockView({
-              block: block, recipeId: this.recipe().id, showStepActions: false,
-              onRecipe: (id: number) => this.openRecipe(id),
-              onArticle: (id: number) => this.openArticle(id)
-            })
+            this.recipeContentBlock(block, false)
           }, (block: ContentBlock) => block.id)
         }.width('100%').alignItems(HorizontalAlign.Start)
       }
 
-      this.sourceAndLicense()
       this.startCookingButton()
     }
     .width('100%')
     .constraintSize({ maxWidth: 880 })
     .alignItems(HorizontalAlign.Start)
-    .padding({ left: 22, right: 22, top: 18, bottom: 36 })
+    .padding({ left: 16, right: 16, top: 18, bottom: 36 })
   }
 
   @Builder
@@ -319,7 +583,7 @@ export struct RecipeDetailPage {
     Column({ space: 8 }) {
       Row({ space: 12 }) {
         Column({ space: 4 }) {
-          Text(this.doneCount() === this.steps().length ? '所有步骤都完成了，开饭吧。' : `已完成 ${this.doneCount()} / ${this.steps().length} 步`)
+          Text(`${this.doneCount()} / ${this.steps().length}`)
             .fontSize(13).fontColor(AppTheme.text(this.dark)).fontWeight(FontWeight.Medium)
           Progress({ value: this.progress() * 100, total: 100, type: ProgressType.Linear })
             .width('100%').height(5).color(AppTheme.sage).backgroundColor(AppTheme.soft(this.dark))
@@ -334,24 +598,18 @@ export struct RecipeDetailPage {
       .margin({ bottom: 10 })
 
       ForEach(this.recipe().blocks, (block: ContentBlock) => {
-        ContentBlockView({
-          block: block,
-          recipeId: this.recipe().id,
-          showStepActions: true,
-          onRecipe: (id: number) => this.openRecipe(id),
-          onArticle: (id: number) => this.openArticle(id),
-          onTimer: (minutes: number, label: string) => this.openTimer(minutes, label)
-        })
+        this.recipeContentBlock(block, true)
       }, (block: ContentBlock) => block.id)
 
       if (this.steps().length > 0 && this.doneCount() === this.steps().length) {
         Column({ space: 10 }) {
           AppIcon({ name: 'check', iconSize: 30, color: AppTheme.sage })
-          Text('这道菜完成啦').fontSize(20).fontFamily('Cook Serif')
-            .fontWeight(FontWeight.Bold).fontColor(AppTheme.text(this.dark))
-          Text('记录本次成果，下次可以在「做过」里找到。').fontSize(12).fontColor(AppTheme.secondary(this.dark))
+          Text('这道菜完成啦').fontSize(20).lineHeight(28).fontFamily('Cook Serif')
+            .fontWeight(FontWeight.Bold).fontColor(AppTheme.text(this.dark)).textAlign(TextAlign.Center)
           Button('完成这道菜', { type: ButtonType.Capsule })
-            .height(42).backgroundColor(AppTheme.sage).fontSize(14)
+            .constraintSize({ minHeight: 48 })
+            .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+            .backgroundColor(AppTheme.sage).fontSize(14)
             .onClick(() => {
               AppStore.markCooked(this.recipe().id);
               this.navStack.pop();
@@ -360,63 +618,48 @@ export struct RecipeDetailPage {
         .width('100%').padding(26).margin({ top: 18 })
         .backgroundColor(this.dark ? '#26332E' : '#E7EEE8').borderRadius(20)
       }
-      this.sourceAndLicense()
     }
     .width('100%')
-    .padding({ left: 22, right: 22, top: 18, bottom: 36 })
+    .padding({ left: 16, right: 16, top: 18, bottom: 36 })
   }
 
   @Builder
   notesPanel() {
     Column({ space: 6 }) {
       if (this.recipe().notes.length === 0) {
-        Text('这道菜没有额外提示，按步骤操作即可。')
+        Text('暂无提示')
           .fontSize(14).lineHeight(24).fontColor(AppTheme.secondary(this.dark))
       }
       ForEach(this.recipe().notes, (block: ContentBlock) => {
-        ContentBlockView({
-          block: block, recipeId: this.recipe().id, showStepActions: false,
-          onRecipe: (id: number) => this.openRecipe(id),
-          onArticle: (id: number) => this.openArticle(id)
-        })
+        this.recipeContentBlock(block, false)
       }, (block: ContentBlock) => block.id)
-      this.sourceAndLicense()
       this.startCookingButton()
     }
     .width('100%')
     .constraintSize({ maxWidth: 880 })
     .alignItems(HorizontalAlign.Start)
-    .padding({ left: 22, right: 22, top: 18, bottom: 36 })
-  }
-
-  @Builder
-  sourceAndLicense() {
-    Column({ space: 8 }) {
-      Divider().color(AppTheme.line(this.dark))
-      Row({ space: 7 }) {
-        AppIcon({ name: 'book', iconSize: 18, color: AppTheme.muted(this.dark) })
-        Text('原文：HowToCook 开源社区').fontSize(11).fontColor(AppTheme.muted(this.dark)).layoutWeight(1)
-        Row({ space: 3 }) {
-          Text('查看原文').fontSize(11).fontColor(AppTheme.secondary(this.dark))
-          AppIcon({ name: 'external', iconSize: 16, color: AppTheme.secondary(this.dark) })
-        }.onClick(() => AppStore.openExternal(Format.sourceUrl(this.recipe().sourcePath)))
-      }.width('100%')
-      Text('菜谱内容遵循 Unlicense；操作时请注意用火、刀具、生食与食品安全。')
-        .fontSize(10).lineHeight(17).fontColor(AppTheme.muted(this.dark))
-    }.width('100%').margin({ top: 24 })
+    .padding({ left: 16, right: 16, top: 18, bottom: 36 })
   }
 
   @Builder
   startCookingButton() {
-    Row({ space: 10 }) {
+    Flex({
+      wrap: FlexWrap.Wrap,
+      justifyContent: FlexAlign.Center,
+      alignItems: ItemAlign.Center,
+      space: { main: LengthMetrics.vp(16), cross: LengthMetrics.vp(12) }
+    }) {
       AppIcon({ name: 'pot', iconSize: 25, color: '#FFFFFF' })
       Text(this.doneCount() > 0 ? `继续做菜 · ${this.doneCount()}/${this.steps().length}` : '开始逐步做菜')
-        .fontSize(16).fontWeight(FontWeight.Medium).fontColor(Color.White)
+        .fontSize(16).lineHeight(24).fontWeight(FontWeight.Medium).fontColor(Color.White)
+        .textAlign(TextAlign.Center)
+        .constraintSize({ maxWidth: '100%' })
     }
-    .justifyContent(FlexAlign.Center)
-    .width('100%').height(56)
+    .width('100%')
+    .constraintSize({ minHeight: appIconBox(25) })
+    .padding({ left: 20, right: 20, top: 16, bottom: 16 })
     .backgroundColor(AppTheme.primary)
-    .borderRadius(18)
+    .borderRadius(24)
     .margin({ top: 22 })
     .scale({ x: this.startPressed ? 0.98 : 1, y: this.startPressed ? 0.98 : 1 })
     .shadow({ radius: 18, color: AppTheme.alpha(AppTheme.primary, 0.24), offsetY: 8 })
@@ -432,20 +675,25 @@ export struct RecipeDetailPage {
 
   @Builder
   cookingTopBar() {
-    Row({ space: 12 }) {
-      Column({ space: 3 }) {
-        Text('专注做菜').fontSize(12).letterSpacing(1.8).fontColor('#99FFFFFF')
-        Text(this.recipe().name).fontSize(15).fontColor('#F2EFE7').maxLines(1)
-          .textOverflow({ overflow: TextOverflow.Ellipsis })
-      }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-      Stack() {
-        Circle({ width: 46, height: 46 }).fill('#14FFFFFF')
-        AppIcon({ name: 'close', iconSize: 24, color: '#FFFFFF' })
-      }
-      .onClick(() => this.closeCooking())
-      .accessibilityText('退出专注做菜')
+    Column({ space: 14 }) {
+      Row() {
+        Blank()
+        Stack() {
+          Circle({ width: appIconBox(24), height: appIconBox(24) }).fill('#14FFFFFF')
+          AppIcon({ name: 'close', iconSize: 24, color: '#FFFFFF' })
+        }
+        .width(appIconBox(24))
+        .height(appIconBox(24))
+        .onClick(() => this.closeCooking())
+        .accessibilityText('退出专注做菜')
+      }.width('100%')
+
+      Column({ space: 6 }) {
+        Text(this.recipe().name).fontSize(18).lineHeight(26).fontColor('#F2EFE7')
+          .width('100%')
+      }.alignItems(HorizontalAlign.Start).width('100%')
     }
-    .width('100%').padding({ left: 22, right: 22, top: 18 })
+    .width('100%').padding({ left: 16, right: 16, top: 18 })
   }
 
   @Builder
@@ -467,38 +715,33 @@ export struct RecipeDetailPage {
 
   @Builder
   cookingFinish() {
-    Column({ space: 16 }) {
-      Stack() {
-        Circle({ width: 148, height: 148 }).fill('#164F7468')
-        Circle({ width: 112, height: 112 }).fill('#263F37')
+    Scroll() {
+      Column({ space: 20 }) {
         AppIcon({ name: 'check', iconSize: 54, color: '#A9CDBB' })
+          .scale({ x: this.finishMotion ? 1 : 0.55, y: this.finishMotion ? 1 : 0.55 })
+          .opacity(this.finishMotion ? 1 : 0)
+
+        Text('这道菜完成啦')
+          .fontSize(30).lineHeight(40).fontFamily('Cook Serif').fontWeight(FontWeight.Bold)
+          .fontColor(Color.White).textAlign(TextAlign.Center).width('100%')
+          .opacity(this.finishMotion ? 1 : 0)
+          .translate({ y: this.finishMotion ? 0 : 14 })
+          .animation({ duration: 380, delay: 140, curve: Curve.EaseOut })
+
+        Button('收好成果')
+          .width('100%').constraintSize({ maxWidth: 320, minHeight: 56 })
+          .fontSize(16).padding({ left: 24, right: 24, top: 14, bottom: 14 })
+          .backgroundColor(AppTheme.sage).fontColor(Color.White)
+          .opacity(this.finishMotion ? 1 : 0)
+          .translate({ y: this.finishMotion ? 0 : 12 })
+          .animation({ duration: 320, delay: 320, curve: Curve.EaseOut })
+          .onClick(() => this.finishCooking())
       }
-      .scale({ x: this.finishMotion ? 1 : 0.55, y: this.finishMotion ? 1 : 0.55 })
-      .opacity(this.finishMotion ? 1 : 0)
-
-      Text('这道菜完成啦')
-        .fontSize(30).lineHeight(38).fontFamily('Cook Serif').fontWeight(FontWeight.Bold)
-        .fontColor(Color.White)
-        .opacity(this.finishMotion ? 1 : 0)
-        .translate({ y: this.finishMotion ? 0 : 14 })
-        .animation({ duration: 380, delay: 140, curve: Curve.EaseOut })
-
-      Text('记录本次成果，下次可以在「收藏 · 做过」里找到。')
-        .fontSize(13).lineHeight(21).fontColor('#A8B3A8').textAlign(TextAlign.Center)
-        .constraintSize({ maxWidth: 300 })
-        .opacity(this.finishMotion ? 1 : 0)
-        .animation({ duration: 320, delay: 240, curve: Curve.EaseOut })
-
-      Button('收好成果')
-        .height(52).width(210).fontSize(16).margin({ top: 12 })
-        .backgroundColor(AppTheme.sage).fontColor(Color.White)
-        .opacity(this.finishMotion ? 1 : 0)
-        .translate({ y: this.finishMotion ? 0 : 12 })
-        .animation({ duration: 320, delay: 320, curve: Curve.EaseOut })
-        .onClick(() => this.finishCooking())
+      .width('100%').constraintSize({ maxWidth: 600 })
+      .alignItems(HorizontalAlign.Center)
+      .padding({ left: 24, right: 24, top: 24, bottom: 40 })
     }
-    .width('100%').layoutWeight(1).justifyContent(FlexAlign.Center)
-    .padding({ left: 30, right: 30, bottom: 40 })
+    .layoutWeight(1).width('100%').scrollBar(BarState.Off).align(Alignment.Top)
   }
 
   @Builder
@@ -519,7 +762,7 @@ export struct RecipeDetailPage {
             Text(`${this.cookStepIndex + 1} / ${this.steps().length}`)
               .fontSize(13).fontColor('#8E9A90')
           }
-          .width('100%').padding({ left: 26, right: 26, top: 22, bottom: 4 })
+          .width('100%').padding({ left: 16, right: 16, top: 22, bottom: 4 })
 
           Scroll() {
             Column({ space: 20 }) {
@@ -532,42 +775,53 @@ export struct RecipeDetailPage {
               }, (image: RecipeImage) => image.src)
               Flex({ wrap: FlexWrap.Wrap, space: { main: LengthMetrics.vp(8), cross: LengthMetrics.vp(8) } }) {
                 ForEach(Format.extractMinutes(this.steps()[this.cookStepIndex].text), (minutes: number) => {
-                  Row({ space: 6 }) {
+                  Column({ space: 10 }) {
                     AppIcon({ name: 'timer', iconSize: 18, color: '#F3C7B2' })
                     Text(`计时 ${minutes} 分钟`)
-                      .fontSize(13).fontColor('#F3C7B2')
+                      .fontSize(14).lineHeight(22).fontColor('#F3C7B2').textAlign(TextAlign.Center)
+                      .constraintSize({ maxWidth: '100%' })
                   }
-                  .padding({ left: 14, right: 14, top: 9, bottom: 9 })
-                  .backgroundColor('#12FFFFFF').borderRadius(18)
+                  .alignItems(HorizontalAlign.Center)
+                  .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+                  .backgroundColor('#12FFFFFF').borderRadius(24)
                   .onClick(() => this.openTimer(minutes, this.steps()[this.cookStepIndex].text))
                 }, (minutes: number) => `focus-timer-${minutes}`)
               }.width('100%')
-            }.width('100%').padding({ left: 26, right: 26, top: 12, bottom: 30 })
+            }.width('100%').padding({ left: 16, right: 16, top: 12, bottom: 30 })
           }
           .layoutWeight(1).scrollBar(BarState.Off).align(Alignment.Top)
           .opacity(this.stepMotion ? 1 : 0)
           .translate({ y: this.stepMotion ? 0 : 18 })
 
-          Row({ space: 12 }) {
+          Column({ space: 12 }) {
             Button('上一步')
-              .layoutWeight(1).height(52).fontSize(15)
+              .width('100%').constraintSize({ minHeight: 52 })
+              .fontSize(15).padding({ left: 20, right: 20, top: 13, bottom: 13 })
               .backgroundColor('#12FFFFFF').fontColor(Color.White)
               .enabled(this.cookStepIndex > 0)
               .opacity(this.cookStepIndex > 0 ? 1 : 0.38)
               .onClick(() => this.switchStep(-1))
             Button(this.cookStepIndex === this.steps().length - 1 ? '完成本步' : '完成并继续')
-              .layoutWeight(1.6).height(52).fontSize(15)
+              .width('100%').constraintSize({ minHeight: 52 })
+              .fontSize(15).padding({ left: 20, right: 20, top: 13, bottom: 13 })
               .backgroundColor(AppTheme.primary).fontColor(Color.White)
               .onClick(() => this.completeCookingStep())
-          }.width('100%').padding({ left: 22, right: 22, bottom: 28, top: 8 })
+          }.width('100%').padding({ left: 16, right: 16, bottom: 28, top: 12 })
         }
       } else {
-        Column({ space: 16 }) {
-          AppIcon({ name: 'book', iconSize: 46, color: '#8E9A90' })
-          Text('这道菜没有可逐步跟随的步骤').fontSize(17).fontColor(Color.White)
-          Button('返回菜谱').height(46).backgroundColor('#12FFFFFF')
-            .onClick(() => this.closeCooking())
-        }.layoutWeight(1).justifyContent(FlexAlign.Center)
+        Scroll() {
+          Column({ space: 20 }) {
+            AppIcon({ name: 'book', iconSize: 46, color: '#8E9A90' })
+            Text('暂无步骤').fontSize(17).lineHeight(26).fontColor(Color.White)
+              .textAlign(TextAlign.Center).width('100%')
+            Button('返回菜谱').constraintSize({ minHeight: 48 })
+              .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+              .backgroundColor('#12FFFFFF')
+              .onClick(() => this.closeCooking())
+          }
+          .width('100%').padding({ left: 24, right: 24, top: 24, bottom: 36 })
+        }
+        .layoutWeight(1).width('100%').scrollBar(BarState.Off).align(Alignment.Top)
       }
     }
     .width('100%').height('100%').backgroundColor('#191C18')
@@ -579,7 +833,6 @@ export struct RecipeDetailPage {
   build() {
     Stack() {
       Column() {
-        this.topBar()
         Scroll() {
           Column() {
             this.recipeHeader()
@@ -603,6 +856,10 @@ export struct RecipeDetailPage {
 
       if (this.showCookingMode) {
         this.cookingMode()
+      }
+
+      if (this.previewVisible) {
+        this.imagePreview()
       }
     }
     .width('100%').height('100%')

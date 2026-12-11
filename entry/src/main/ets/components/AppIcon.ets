@@ -1,3 +1,13 @@
+export const APP_ICON_SCALE: number = 8;
+
+export function appIconSize(base: number): number {
+  return Math.round(base * 1.34 * APP_ICON_SCALE);
+}
+
+export function appIconBox(base: number, extra: number = 28): number {
+  return appIconSize(base) + extra;
+}
+
 function iconPath(name: string): string {
   switch (name) {
     case 'home': return 'M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9 20v-6h6v6';
@@ -32,7 +42,7 @@ export struct AppIcon {
   @Prop filled: boolean = false;
 
   private scaledSize(): number {
-    return Math.round(this.iconSize * 1.34);
+    return appIconSize(this.iconSize);
   }
 
   build() {
