@@ -31,7 +31,7 @@
 
 ### 若升级后仍出现 `error.json is not the correct JSON/JSON5 format`
 
-该报错可能是 Hvigor 6 加载了旧版 5.17.x 插件；旧插件会把自身 `parseJsonText` 不兼容误报为 JSON 格式错误。先确认使用本目录最新的 `hvigor/hvigor-config.json5`（只保留 `modelVersion`），并删除旧的 `package.json` / `package-lock.json`。然后关闭 DevEco，清理以下缓存后重新 Sync：
+该报错可能是 Hvigor 6 加载了旧版 5.17.x 插件；旧插件会把自身 `parseJsonText` 不兼容误报为 JSON 格式错误。先确认使用本目录最新的 `hvigor/hvigor-config.json5`（保留 `modelVersion` 和空的 `dependencies: {}`），并删除旧的 `package.json` / `package-lock.json`。然后关闭 DevEco，清理以下缓存后重新 Sync：
 
 - 工程目录下的 `.hvigor`、`node_modules`、`oh_modules`（若存在）。
 - `C:\Users\<用户名>\.hvigor\project_caches\` 中与本工程对应的缓存目录；不要删除不认识的其他工程缓存。
