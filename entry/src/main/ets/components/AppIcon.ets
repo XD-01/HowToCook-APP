@@ -31,8 +31,16 @@ export struct AppIcon {
   @Prop color: string = '#252822';
   @Prop filled: boolean = false;
 
-  private scaledSize(): number {
+  private boxSize(): number {
     return Math.round(this.iconSize * 1.34);
+  }
+
+  private graphicSize(): number {
+    return this.boxSize() * 2;
+  }
+
+  private graphicOffset(): number {
+    return -(this.graphicSize() - this.boxSize()) / 2;
   }
 
   build() {
@@ -47,12 +55,13 @@ export struct AppIcon {
           .strokeLineJoin(LineJoinStyle.Round)
       }
       .viewPort({ x: 0, y: 0, width: 24, height: 24 })
-      .width(this.scaledSize())
-      .height(this.scaledSize())
-      .scale({ x: 3, y: 3, centerX: '50%', centerY: '50%' })
+      .width(this.graphicSize())
+      .height(this.graphicSize())
+      .position({ x: this.graphicOffset(), y: this.graphicOffset() })
     }
-    .width(this.scaledSize())
-    .height(this.scaledSize())
+    .width(this.boxSize())
+    .height(this.boxSize())
     .alignContent(Alignment.Center)
+    .clip(false)
   }
 }
