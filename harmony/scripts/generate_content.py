@@ -34,6 +34,27 @@ CATEGORY_ORDER = [
     ("semi-finished", "半成品", "QUICK", "速", "#7A7280", "省时也好吃"),
 ]
 CATEGORY_MAP = {x[0]: x for x in CATEGORY_ORDER}
+TIP_COVERS = {
+    "tips/advanced/油温判断技巧.md": "oil-temperature",
+    "tips/advanced/糖色的炒制.md": "caramel-sugar",
+    "tips/advanced/辅料技巧.md": "seasoning-order",
+    "tips/advanced/高级专业术语.md": "culinary-terms",
+    "tips/learn/去腥.md": "remove-fishy",
+    "tips/learn/学习凉拌.md": "cold-dishes",
+    "tips/learn/学习炒与煎.md": "stir-fry",
+    "tips/learn/学习焯水.md": "blanching",
+    "tips/learn/学习煮.md": "boiling",
+    "tips/learn/学习用刀.md": "knife-skills",
+    "tips/learn/学习腌.md": "marinating",
+    "tips/learn/学习蒸.md": "steaming",
+    "tips/learn/微波炉.md": "microwave",
+    "tips/learn/空气炸锅.md": "air-fryer",
+    "tips/learn/食品安全.md": "food-safety",
+    "tips/learn/高压力锅.md": "rice-cooker",
+    "tips/厨房准备.md": "kitchen-prep",
+    "tips/如何洗碗.md": "washing-dishes",
+    "tips/如何选择现在吃什么.md": "choose-meal",
+}
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp"}
 COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 HEADING_RE = re.compile(r"^(#{1,4})\s+(.+?)\s*#*\s*$")
@@ -448,6 +469,24 @@ def collect_candidate_images(file: Path, referenced: list[str], category_dir: Pa
     return candidates
 
 
+def prepare_tip_covers() -> None:
+    """Normalize generated tip illustrations and trim the generator corner mark."""
+    for name in TIP_COVERS.values():
+        source = MEDIA / f"tip_{name}.jpg"
+        if not source.exists():
+            continue
+        with Image.open(source) as opened:
+            image = ImageOps.exif_transpose(opened).convert("RGB")
+        width, height = image.size
+        if width <= 960 and height < 700:
+            continue
+        if height >= 700:
+            crop = int(height * 0.085)
+            image = image.crop((0, 0, width, height - crop))
+        image.thumbnail((960, 720), Image.Resampling.LANCZOS)
+        image.save(source, "JPEG", quality=86, optimize=True)
+
+
 def choose_cover(preamble: list[dict[str, Any]], groups: dict[str, list[dict[str, Any]]]) -> dict[str, str] | None:
     """Prefer a late operation/finished-dish image over a raw ingredient shot."""
     def images(blocks: list[dict[str, Any]]) -> list[dict[str, str]]:
@@ -481,6 +520,7 @@ def main() -> int:
     for old in MEDIA.glob("img_*"):
         if old.is_file():
             old.unlink()
+    prepare_tip_covers()
 
     files: list[tuple[str, Path]] = []
     for category, *_ in CATEGORY_ORDER:
@@ -605,7 +645,9 @@ def main() -> int:
             "category": tip_category,
             "mark": tip_mark,
             "summary": summary,
-            "cover": images[0]["thumb"] if images else "",
+            "cover": f"tip_{TIP_COVERS[file.relative_to(ROOT).as_posix()]}.jpg"
+            if file.relative_to(ROOT).as_posix() in TIP_COVERS
+            else (images[0]["thumb"] if images else ""),
             "blocks": blocks,
             "sourcePath": str(file.relative_to(ROOT)).replace("\\", "/"),
             "search": " ".join([title, summary, plain_blocks_text(blocks)]).lower(),

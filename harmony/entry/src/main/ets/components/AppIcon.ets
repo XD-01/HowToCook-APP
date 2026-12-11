@@ -38,20 +38,27 @@ export struct AppIcon {
   @Prop color: string = '#252822';
   @Prop filled: boolean = false;
 
+  private scaledSize(): number {
+    return Math.round(this.iconSize * 1.34);
+  }
+
   build() {
     Stack() {
-      Path()
-        .commands(iconPath(this.name))
-        .fill(this.filled ? this.color : '#00000000')
-        .stroke(this.color)
-        .strokeWidth(this.filled ? 1.2 : 1.75)
-        .strokeLineCap(LineCapStyle.Round)
-        .strokeLineJoin(LineJoinStyle.Round)
-        .width(this.iconSize)
-        .height(this.iconSize)
+      Shape() {
+        Path()
+          .commands(iconPath(this.name))
+          .fill(this.filled ? this.color : '#00000000')
+          .stroke(this.color)
+          .strokeWidth(this.filled ? 1.5 : 1.75)
+          .strokeLineCap(LineCapStyle.Round)
+          .strokeLineJoin(LineJoinStyle.Round)
+      }
+      .viewPort({ x: 0, y: 0, width: 24, height: 24 })
+      .width(this.scaledSize())
+      .height(this.scaledSize())
     }
-    .width(this.iconSize)
-    .height(this.iconSize)
+    .width(this.scaledSize())
+    .height(this.scaledSize())
     .alignContent(Alignment.Center)
   }
 }

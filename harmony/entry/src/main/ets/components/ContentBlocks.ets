@@ -25,8 +25,8 @@ export struct BlockImageView {
         .objectFit(ImageFit.Contain)
         .borderRadius(12)
       Stack() {
-        Circle({ width: 42, height: 42 }).fill('#33FFFFFF')
-        AppIcon({ name: 'close', iconSize: 22, color: '#FFFFFF' })
+        Circle({ width: 48, height: 48 }).fill('#33FFFFFF')
+        AppIcon({ name: 'close', iconSize: 26, color: '#FFFFFF' })
       }
       .margin({ top: 54, right: 22 })
       .onClick(() => { this.preview = false; })
@@ -82,7 +82,7 @@ export struct ContentBlockView {
         ForEach(this.block.links, (link: LinkInfo, index: number) => {
           Row({ space: 4 }) {
             Text(link.label).fontSize(11).fontColor(AppTheme.primary)
-            AppIcon({ name: 'arrowRight', iconSize: 11, color: AppTheme.primary })
+            AppIcon({ name: 'arrowRight', iconSize: 14, color: AppTheme.primary })
           }
           .padding({ left: 9, right: 9, top: 5, bottom: 5 })
           .backgroundColor(AppTheme.primarySoft(this.dark)).borderRadius(12)
@@ -119,7 +119,7 @@ export struct ContentBlockView {
       Row({ space: 7 }) {
         ForEach(Format.extractMinutes(this.block.text), (minutes: number) => {
           Row({ space: 4 }) {
-            AppIcon({ name: 'timer', iconSize: 12, color: AppTheme.sage })
+            AppIcon({ name: 'timer', iconSize: 16, color: AppTheme.sage })
             Text(`定时 ${minutes} 分钟`).fontSize(10).fontColor(AppTheme.sage)
           }
           .padding({ left: 8, right: 8, top: 5, bottom: 5 })
@@ -177,17 +177,17 @@ export struct ContentBlockView {
         Column() {
           if (this.done()) {
             Stack() {
-              Circle({ width: 32, height: 32 }).fill(AppTheme.sage)
-              AppIcon({ name: 'check', iconSize: 18, color: '#FFFFFF' })
+              Circle({ width: 38, height: 38 }).fill(AppTheme.sage)
+              AppIcon({ name: 'check', iconSize: 22, color: '#FFFFFF' })
             }
           } else {
             Text(String(this.block.number))
               .fontSize(14).fontWeight(FontWeight.Medium).fontColor(AppTheme.primary)
-              .width(32).height(32).textAlign(TextAlign.Center)
-              .backgroundColor(AppTheme.primarySoft(this.dark)).borderRadius(16)
+              .width(38).height(38).textAlign(TextAlign.Center)
+              .backgroundColor(AppTheme.primarySoft(this.dark)).borderRadius(19)
           }
         }
-        .width(32)
+        .width(38)
         .onClick(() => {
           animateTo({ duration: 240, curve: Curve.EaseOut }, () => {
             AppStore.toggleStep(this.recipeId, this.block.id);

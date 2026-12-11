@@ -9,14 +9,14 @@ import { CategoryMark } from './Common';
 export struct FavoriteButton {
   @Prop recipeId: number = 0;
   @Prop light: boolean = false;
-  @Prop iconSize: number = 19;
+  @Prop iconSize: number = 21;
   @StorageProp('favorites') favorites: number[] = [];
   @StorageProp('darkMode') dark: boolean = false;
   @State pop: boolean = false;
 
   build() {
     Stack() {
-      Circle({ width: 36, height: 36 })
+      Circle({ width: 46, height: 46 })
         .fill(this.light ? '#521B1D18' : (this.isFavorite() ? AppTheme.primarySoft(this.dark) : AppTheme.alpha(AppTheme.surface(this.dark), 0.94)))
       AppIcon({
         name: 'heart',
@@ -27,8 +27,8 @@ export struct FavoriteButton {
       .scale({ x: this.pop ? 1.24 : 1, y: this.pop ? 1.24 : 1 })
       .animation({ duration: 220, curve: Curve.EaseOut })
     }
-    .width(40)
-    .height(40)
+    .width(52)
+    .height(52)
     .onClick(() => {
       animateTo({ duration: 150, curve: Curve.EaseOut }, () => { this.pop = true; });
       AppStore.toggleFavorite(this.recipeId);
@@ -71,7 +71,7 @@ export struct RecipeCard {
           CategoryMark({ category: Format.category(this.recipe().category), markSize: 44, radius: 0 })
         }
 
-        FavoriteButton({ recipeId: this.recipeId, light: this.recipe().cover.length > 0, iconSize: 17 })
+        FavoriteButton({ recipeId: this.recipeId, light: this.recipe().cover.length > 0, iconSize: 20 })
           .margin({ top: 5, right: 5 })
       }
       .width('100%')
@@ -96,7 +96,7 @@ export struct RecipeCard {
           if (this.recipe().minutes > 0) {
             Circle({ width: 3, height: 3 }).fill(AppTheme.muted(this.dark))
             Row({ space: 3 }) {
-              AppIcon({ name: 'clock', iconSize: 11, color: AppTheme.muted(this.dark) })
+              AppIcon({ name: 'clock', iconSize: 13, color: AppTheme.muted(this.dark) })
               Text(this.recipe().duration)
                 .fontSize(10)
                 .fontColor(AppTheme.secondary(this.dark))
@@ -172,7 +172,7 @@ export struct RecipeRow {
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .layoutWeight(1)
-          FavoriteButton({ recipeId: this.recipeId, iconSize: 16 })
+          FavoriteButton({ recipeId: this.recipeId, iconSize: 19 })
         }
         .width('100%')
 
@@ -223,6 +223,7 @@ export struct RecipeRow {
 export struct HeroRecipeCard {
   @Prop recipeId: number = 0;
   @Prop cardHeight: number = 258;
+  @Prop eyebrow: string = '今日灵感';
   @State imageFailed: boolean = false;
   @StorageProp('darkMode') dark: boolean = false;
   onOpen: (id: number) => void = () => {};
@@ -249,7 +250,7 @@ export struct HeroRecipeCard {
 
       Column({ space: 8 }) {
         Row({ space: 8 }) {
-          Text('今日灵感')
+          Text(this.eyebrow)
             .fontSize(9).letterSpacing(1.2).fontColor('#F6E8D6')
             .padding({ left: 9, right: 9, top: 4, bottom: 4 })
             .backgroundColor('#1FFFFFFF').borderRadius(16)
@@ -267,18 +268,18 @@ export struct HeroRecipeCard {
         Row({ space: 11 }) {
           if (this.recipe().minutes > 0) {
             Row({ space: 4 }) {
-              AppIcon({ name: 'clock', iconSize: 13, color: '#CCFFFFFF' })
+              AppIcon({ name: 'clock', iconSize: 17, color: '#CCFFFFFF' })
               Text(this.recipe().duration).fontSize(11).fontColor('#CCFFFFFF').maxLines(1)
             }
           }
           Row({ space: 4 }) {
-            AppIcon({ name: 'flame', iconSize: 13, color: '#CCFFFFFF' })
+            AppIcon({ name: 'flame', iconSize: 15, color: '#CCFFFFFF' })
             Text(`${this.recipe().difficulty}/5`).fontSize(11).fontColor('#CCFFFFFF')
           }
           Blank()
           Row({ space: 4 }) {
             Text('开始做').fontSize(12).fontColor('#FFFFFF')
-            AppIcon({ name: 'arrowRight', iconSize: 14, color: '#FFFFFF' })
+            AppIcon({ name: 'arrowRight', iconSize: 19, color: '#FFFFFF' })
           }
         }
         .width('100%')
@@ -289,7 +290,7 @@ export struct HeroRecipeCard {
 
       Row() {
         Blank()
-        FavoriteButton({ recipeId: this.recipeId, light: true, iconSize: 18 })
+        FavoriteButton({ recipeId: this.recipeId, light: true, iconSize: 21 })
       }
       .width('100%')
       .padding({ top: 8, right: 8 })

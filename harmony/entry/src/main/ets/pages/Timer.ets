@@ -116,13 +116,13 @@ export struct TimerPage {
     Column({ space: 20 }) {
       Row() {
         Stack() {
-          Circle({ width: 40, height: 40 }).fill(AppTheme.surface(this.dark))
-          AppIcon({ name: 'arrowLeft', iconSize: 20, color: AppTheme.text(this.dark) })
+          Circle({ width: 48, height: 48 }).fill(AppTheme.surface(this.dark))
+          AppIcon({ name: 'arrowLeft', iconSize: 25, color: AppTheme.text(this.dark) })
         }.onClick(() => this.navStack.pop())
         Text('厨房计时器').fontSize(15).fontWeight(FontWeight.Medium)
           .fontColor(AppTheme.text(this.dark)).margin({ left: 12 }).layoutWeight(1)
         if (this.remainingSeconds !== this.totalSeconds || this.running) {
-          AppIcon({ name: 'reset', iconSize: 20, color: AppTheme.secondary(this.dark) })
+          AppIcon({ name: 'reset', iconSize: 25, color: AppTheme.secondary(this.dark) })
             .onClick(() => this.reset())
         }
       }.width('100%')
@@ -136,7 +136,7 @@ export struct TimerPage {
         Circle({ width: 242, height: 242 })
           .fill(this.finished ? AppTheme.primarySoft(this.dark) : AppTheme.bg(this.dark))
         Column({ space: 12 }) {
-          AppIcon({ name: this.finished ? 'check' : 'timer', iconSize: 30, color: this.finished ? AppTheme.sage : AppTheme.primary })
+          AppIcon({ name: this.finished ? 'check' : 'timer', iconSize: 38, color: this.finished ? AppTheme.sage : AppTheme.primary })
           Text(this.finished ? '时间到' : this.timeText())
             .fontSize(this.timeText().length > 5 ? 48 : 62)
             .fontFamily('Cook Serif').fontWeight(FontWeight.Bold)

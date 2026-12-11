@@ -106890,7 +106890,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "进阶技巧",
     "mark": "进",
     "summary": "* 油温在 120&deg;C-140&deg;C 之间：适合软炸[^1]、滑炒[^2], 把筷子放入油锅中，周围基本不起泡泡，无青烟、无响声、油温平静。",
-    "cover": "",
+    "cover": "tip_oil-temperature.jpg",
     "blocks": [
       {
         "id": "b1",
@@ -107118,7 +107118,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "进阶技巧",
     "mark": "进",
     "summary": "原理： 糖遇高温融化，且在加热不同时间后呈不同性状",
-    "cover": "",
+    "cover": "tip_caramel-sugar.jpg",
     "blocks": [
       {
         "id": "p1",
@@ -107480,7 +107480,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "进阶技巧",
     "mark": "进",
     "summary": "* 辅料的放入顺序基本为下：先放姜、后放葱和蒜、辣椒、再放干料（八角/花椒/麻椒）、再放干辣椒。以上每一步骤根据所做菜的不同，可以把不需要的辅料从队列中移除。",
-    "cover": "",
+    "cover": "tip_seasoning-order.jpg",
     "blocks": [
       {
         "id": "b1",
@@ -107609,7 +107609,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "进阶技巧",
     "mark": "进",
     "summary": "做菜和学习编程一样，首先得认识专业术语就好比学习基础语法，通过术语之间的组合方能完成一道菜。",
-    "cover": "",
+    "cover": "tip_culinary-terms.jpg",
     "blocks": [
       {
         "id": "p1",
@@ -108471,7 +108471,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "基础课堂",
     "mark": "学",
     "summary": "去腥是做菜过程中的一道工序。",
-    "cover": "",
+    "cover": "tip_remove-fishy.jpg",
     "blocks": [
       {
         "id": "p1",
@@ -108716,7 +108716,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "基础课堂",
     "mark": "学",
     "summary": "",
-    "cover": "",
+    "cover": "tip_cold-dishes.jpg",
     "blocks": [
       {
         "id": "h1",
@@ -109728,7 +109728,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "基础课堂",
     "mark": "学",
     "summary": "",
-    "cover": "",
+    "cover": "tip_stir-fry.jpg",
     "blocks": [
       {
         "id": "h1",
@@ -110060,7 +110060,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "基础课堂",
     "mark": "学",
     "summary": "焯水是做饭的一道工序，读作 chāo shuǐ。",
-    "cover": "",
+    "cover": "tip_blanching.jpg",
     "blocks": [
       {
         "id": "p1",
@@ -110352,7 +110352,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "基础课堂",
     "mark": "学",
     "summary": "",
-    "cover": "",
+    "cover": "tip_boiling.jpg",
     "blocks": [
       {
         "id": "h1",
@@ -110434,7 +110434,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "基础课堂",
     "mark": "学",
     "summary": "这是一份面向家庭厨房初学者的用刀教程。目标是切得稳定、大小合适、清洁安全，不追求速度。先读安全与握刀，再选需要处理的食材；遇到硬骨、坚硬外壳或冻得梆硬的食物，换工具或购买预处理食材。",
-    "cover": "img_afec88a28f4773a9ba.svg",
+    "cover": "tip_knife-skills.jpg",
     "blocks": [
       {
         "id": "p1",
@@ -111965,7 +111965,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "基础课堂",
     "mark": "学",
     "summary": "",
-    "cover": "",
+    "cover": "tip_marinating.jpg",
     "blocks": [
       {
         "id": "h1",
@@ -112947,7 +112947,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "基础课堂",
     "mark": "学",
     "summary": "",
-    "cover": "",
+    "cover": "tip_steaming.jpg",
     "blocks": [
       {
         "id": "h1",
@@ -113079,7 +113079,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "基础课堂",
     "mark": "学",
     "summary": "",
-    "cover": "",
+    "cover": "tip_microwave.jpg",
     "blocks": [
       {
         "id": "h1",
@@ -113415,7 +113415,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "基础课堂",
     "mark": "学",
     "summary": "",
-    "cover": "",
+    "cover": "tip_air-fryer.jpg",
     "blocks": [
       {
         "id": "h1",
@@ -113858,7 +113858,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "基础课堂",
     "mark": "学",
     "summary": "",
-    "cover": "",
+    "cover": "tip_food-safety.jpg",
     "blocks": [
       {
         "id": "h1",
@@ -114696,7 +114696,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "基础课堂",
     "mark": "学",
     "summary": "",
-    "cover": "",
+    "cover": "tip_rice-cooker.jpg",
     "blocks": [
       {
         "id": "h1",
@@ -114958,7 +114958,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "厨房准备",
     "mark": "备",
     "summary": "在阅读和参考菜谱之前，假想你已经在厨房中准备好了下列物品。这些物品不会在原材料和工具部分提及。",
-    "cover": "",
+    "cover": "tip_kitchen-prep.jpg",
     "blocks": [
       {
         "id": "p1",
@@ -115799,7 +115799,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "厨房准备",
     "mark": "备",
     "summary": "",
-    "cover": "",
+    "cover": "tip_washing-dishes.jpg",
     "blocks": [
       {
         "id": "h1",
@@ -117842,7 +117842,7 @@ export const ARTICLES: TipArticle[] = [
     "category": "厨房准备",
     "mark": "备",
     "summary": "如何决策吃什么也是我做菜之前一大难题。所以只能用数学描述一下了。",
-    "cover": "",
+    "cover": "tip_choose-meal.jpg",
     "blocks": [
       {
         "id": "p1",

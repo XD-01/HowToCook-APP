@@ -51,8 +51,8 @@ export struct SectionTitle {
 
       if (this.actionText.length > 0) {
         Row({ space: 2 }) {
-          Text(this.actionText).fontSize(11).fontColor(AppTheme.secondary(this.dark))
-          AppIcon({ name: 'arrowRight', iconSize: 13, color: AppTheme.secondary(this.dark) })
+          Text(this.actionText).fontSize(12).fontColor(AppTheme.secondary(this.dark))
+          AppIcon({ name: 'arrowRight', iconSize: 17, color: AppTheme.secondary(this.dark) })
         }
         .height(36)
         .padding({ left: 8 })
@@ -110,8 +110,8 @@ export struct EmptyState {
   build() {
     Column({ space: 13 }) {
       Stack() {
-        Circle({ width: 84, height: 84 }).fill(AppTheme.soft(this.dark))
-        AppIcon({ name: this.icon, iconSize: 34, color: AppTheme.muted(this.dark) })
+        Circle({ width: 96, height: 96 }).fill(AppTheme.soft(this.dark))
+        AppIcon({ name: this.icon, iconSize: 42, color: AppTheme.muted(this.dark) })
       }
       Text(this.title)
         .fontSize(18)
@@ -190,7 +190,7 @@ export struct SearchEntry {
 
   build() {
     Row({ space: 10 }) {
-      AppIcon({ name: 'search', iconSize: 19, color: AppTheme.primary })
+      AppIcon({ name: 'search', iconSize: 23, color: AppTheme.primary })
       Text(this.placeholder)
         .fontSize(13)
         .fontColor(AppTheme.muted(this.dark))

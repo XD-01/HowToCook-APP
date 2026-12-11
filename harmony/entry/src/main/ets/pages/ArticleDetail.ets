@@ -16,6 +16,7 @@ export struct ArticleDetailPage {
   @Prop param: ArticleParam = { id: 0 };
   @StorageProp('darkMode') dark: boolean = false;
   @State failed: boolean = false;
+  @State enter: boolean = false;
 
   article(): TipArticle {
     return Format.article(this.param.id);
@@ -33,13 +34,13 @@ export struct ArticleDetailPage {
     Column() {
       Row({ space: 12 }) {
         Stack() {
-          Circle({ width: 40, height: 40 }).fill(AppTheme.surface(this.dark))
-          AppIcon({ name: 'arrowLeft', iconSize: 20, color: AppTheme.text(this.dark) })
+          Circle({ width: 48, height: 48 }).fill(AppTheme.surface(this.dark))
+          AppIcon({ name: 'arrowLeft', iconSize: 25, color: AppTheme.text(this.dark) })
         }.onClick(() => this.navStack.pop())
         Text(this.article().category).fontSize(12).fontColor(AppTheme.primary).layoutWeight(1)
         Row({ space: 4 }) {
           Text('原文').fontSize(11).fontColor(AppTheme.secondary(this.dark))
-          AppIcon({ name: 'external', iconSize: 13, color: AppTheme.secondary(this.dark) })
+          AppIcon({ name: 'external', iconSize: 17, color: AppTheme.secondary(this.dark) })
         }.onClick(() => AppStore.openExternal(Format.sourceUrl(this.article().sourcePath)))
       }.width('100%').padding({ left: 18, right: 18, top: 12, bottom: 8 })
 
@@ -88,5 +89,10 @@ export struct ArticleDetailPage {
       .layoutWeight(1).scrollBar(BarState.Off).align(Alignment.Top)
     }
     .width('100%').height('100%').backgroundColor(AppTheme.bg(this.dark))
+    .opacity(this.enter ? 1 : 0)
+    .translate({ y: this.enter ? 0 : 12 })
+    .onAppear(() => {
+      animateTo({ duration: 360, curve: Curve.EaseOut }, () => { this.enter = true; });
+    })
   }
 }

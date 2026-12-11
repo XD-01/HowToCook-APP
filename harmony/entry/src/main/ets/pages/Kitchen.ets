@@ -31,8 +31,8 @@ export struct KitchenPage {
       Column({ space: 14 }) {
         Row({ space: 12 }) {
           Stack() {
-            Circle({ width: 48, height: 48 }).fill(this.dark ? '#26332E' : '#E7EEE8')
-            AppIcon({ name: 'book', iconSize: 24, color: AppTheme.sage })
+            Circle({ width: 58, height: 58 }).fill(this.dark ? '#26332E' : '#E7EEE8')
+            AppIcon({ name: 'book', iconSize: 31, color: AppTheme.sage })
           }
           Column({ space: 4 }) {
             Text('把基本功练扎实').fontSize(19).fontFamily('Cook Serif')
@@ -62,16 +62,16 @@ export struct KitchenPage {
                       Text(article.mark).fontSize(24).fontFamily('Cook Serif').fontColor(AppTheme.sage)
                     }
                   }
-                  .width(60).height(60).borderRadius(14).clip(true)
+                  .width(96).height(82).borderRadius(16).clip(true)
                   .backgroundColor(AppTheme.soft(this.dark))
-                  Column({ space: 5 }) {
-                    Text(article.title).fontSize(15).fontWeight(FontWeight.Medium)
+                  Column({ space: 6 }) {
+                    Text(article.title).fontSize(16).fontWeight(FontWeight.Medium)
                       .fontColor(AppTheme.text(this.dark)).maxLines(1)
-                    Text(article.summary).fontSize(10).lineHeight(16)
+                    Text(article.summary).fontSize(11).lineHeight(17)
                       .fontColor(AppTheme.secondary(this.dark)).maxLines(2)
                       .textOverflow({ overflow: TextOverflow.Ellipsis })
                   }.layoutWeight(1).alignItems(HorizontalAlign.Start)
-                  AppIcon({ name: 'arrowRight', iconSize: 15, color: AppTheme.muted(this.dark) })
+                  AppIcon({ name: 'arrowRight', iconSize: 20, color: AppTheme.muted(this.dark) })
                 }
                 .width('100%').padding(9)
                 .backgroundColor(AppTheme.surface(this.dark)).borderRadius(16)
@@ -188,7 +188,9 @@ export struct KitchenPage {
       Text(title).fontSize(14)
         .fontWeight(this.tab === index ? FontWeight.Bold : FontWeight.Normal)
         .fontColor(this.tab === index ? AppTheme.text(this.dark) : AppTheme.muted(this.dark))
-      Divider().width(26).strokeWidth(3).color(this.tab === index ? AppTheme.primary : Color.Transparent).borderRadius(2)
-    }.onClick(() => { this.tab = index; })
+      Divider().width(30).strokeWidth(3).color(this.tab === index ? AppTheme.primary : Color.Transparent).borderRadius(2)
+    }.onClick(() => {
+      animateTo({ duration: 220, curve: Curve.EaseOut }, () => { this.tab = index; });
+    })
   }
 }

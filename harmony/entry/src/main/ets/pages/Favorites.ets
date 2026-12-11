@@ -51,8 +51,8 @@ export struct FavoritesPage {
           Text('已经做过').fontSize(11).fontColor(AppTheme.secondary(this.dark))
         }.alignItems(HorizontalAlign.Start).layoutWeight(1)
         Stack() {
-          Circle({ width: 46, height: 46 }).fill(this.dark ? '#26332E' : '#E7EEE8')
-          AppIcon({ name: 'pot', iconSize: 23, color: AppTheme.sage })
+          Circle({ width: 54, height: 54 }).fill(this.dark ? '#26332E' : '#E7EEE8')
+          AppIcon({ name: 'pot', iconSize: 29, color: AppTheme.sage })
         }
       }
       .width('100%').padding(18)
@@ -122,7 +122,7 @@ export struct FavoritesPage {
       Divider().width(24).strokeWidth(3).color(this.tab === index ? AppTheme.primary : Color.Transparent)
         .borderRadius(2)
     }.onClick(() => {
-      this.tab = index;
+      animateTo({ duration: 220, curve: Curve.EaseOut }, () => { this.tab = index; });
       this.refresh();
     })
   }

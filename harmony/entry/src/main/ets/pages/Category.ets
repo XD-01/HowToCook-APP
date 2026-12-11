@@ -21,6 +21,7 @@ export struct CategoryPage {
   @State activeCategory: string = 'all';
   @State sortMode: number = 0;
   @State columns: number = 2;
+  @State enter: boolean = false;
   private source: RecipeDataSource = new RecipeDataSource([]);
 
   aboutToAppear(): void {
@@ -67,8 +68,8 @@ export struct CategoryPage {
     Column({ space: 13 }) {
       Row({ space: 12 }) {
         Stack() {
-          Circle({ width: 40, height: 40 }).fill(AppTheme.surface(this.dark))
-          AppIcon({ name: 'arrowLeft', iconSize: 20, color: AppTheme.text(this.dark) })
+          Circle({ width: 48, height: 48 }).fill(AppTheme.surface(this.dark))
+          AppIcon({ name: 'arrowLeft', iconSize: 25, color: AppTheme.text(this.dark) })
         }.onClick(() => this.navStack.pop())
         Column({ space: 2 }) {
           Text(this.activeCategory === 'all' ? '全部菜谱' : Format.category(this.activeCategory).name)
@@ -172,5 +173,10 @@ export struct CategoryPage {
     .padding({ left: 18, right: 18, top: 12, bottom: 10 })
     .constraintSize({ maxWidth: 1180 })
     .backgroundColor(AppTheme.bg(this.dark))
+    .opacity(this.enter ? 1 : 0)
+    .translate({ y: this.enter ? 0 : 12 })
+    .onAppear(() => {
+      animateTo({ duration: 360, curve: Curve.EaseOut }, () => { this.enter = true; });
+    })
   }
 }
