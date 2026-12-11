@@ -5,7 +5,7 @@ import { AppTheme } from '../utils/Theme';
 import { AppNavigator } from '../utils/AppNavigator';
 import { AppStore } from '../utils/Store';
 import { AppIcon } from '../components/AppIcon';
-import { SectionTitle, PageHeader, CategoryMark } from '../components/Common';
+import { SectionTitle, PageHeader, CategoryMark, SearchEntry } from '../components/Common';
 import { HeroRecipeCard, RecipeCard } from '../components/RecipeCards';
 
 @Component
@@ -17,13 +17,15 @@ export struct HomePage {
   @State rolling: boolean = false;
   @State reveal: boolean = false;
   @State pickSeed: number = 0;
+  @State heroStacked: boolean = true;
 
   featuredIds(): number[] {
-    const ids = RECIPES.filter((item: Recipe) => item.featured).map((item: Recipe) => item.id);
-    if (ids.length > 0) {
-      return ids;
+    const preferred = [22, 105, 45, 218, 257, 65, 103, 317];
+    const available = preferred.filter((id: number) => Format.recipe(id).cover.length > 0);
+    if (available.length >= 4) {
+      return available;
     }
-    return RECIPES.filter((item: Recipe) => item.cover.length > 0).slice(0, 12).map((item: Recipe) => item.id);
+    return RECIPES.filter((item: Recipe) => item.featured && item.cover.length > 0).map((item: Recipe) => item.id);
   }
 
   dailyId(): number {
@@ -34,8 +36,7 @@ export struct HomePage {
   }
 
   quickPicks(): number[] {
-    const now = new Date();
-    const seed = now.getDate() + this.pickSeed * 13;
+    const seed = new Date().getDate() + this.pickSeed * 13;
     const withImages = RECIPES.filter((item: Recipe) => item.cover.length > 0);
     const result: number[] = [];
     let offset = 0;
@@ -75,96 +76,117 @@ export struct HomePage {
     AppNavigator.category(this.navStack, key, title);
   }
 
+  @Builder
+  quickTool(title: string, subtitle: string, icon: string, sage: boolean, onTap: () => void) {
+    Column({ space: 6 }) {
+      Row() {
+        Stack() {
+          Circle({ width: 32, height: 32 })
+            .fill(sage ? AppTheme.sageSoft(this.dark) : AppTheme.primarySoft(this.dark))
+          AppIcon({ name: icon, iconSize: 17, color: sage ? AppTheme.sage : AppTheme.primary })
+        }
+        Blank()
+        AppIcon({ name: 'arrowRight', iconSize: 14, color: AppTheme.muted(this.dark) })
+      }.width('100%')
+      Blank()
+      Text(title)
+        .fontSize(14)
+        .fontWeight(FontWeight.Medium)
+        .fontColor(AppTheme.text(this.dark))
+        .maxLines(1)
+      Text(subtitle)
+        .fontSize(10)
+        .fontColor(AppTheme.secondary(this.dark))
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+    }
+    .layoutWeight(this.heroStacked ? 1 : 0)
+    .width('100%')
+    .height(this.heroStacked ? 92 : 136)
+    .padding(13)
+    .alignItems(HorizontalAlign.Start)
+    .backgroundColor(sage ? AppTheme.sageSoft(this.dark) : AppTheme.primarySoft(this.dark))
+    .borderRadius(18)
+    .onClick(() => onTap())
+  }
+
   build() {
     Scroll() {
-      Column({ space: 28 }) {
+      Column({ space: 22 }) {
         Row() {
-          Column({ space: 3 }) {
+          Column({ space: 2 }) {
             Text('HOW TO COOK · 家常厨房')
-              .fontSize(9).letterSpacing(2).fontColor(AppTheme.primary)
+              .fontSize(8).letterSpacing(1.8).fontColor(AppTheme.primary)
             Text(this.greeting())
-              .fontSize(14).fontColor(AppTheme.secondary(this.dark))
+              .fontSize(12).fontColor(AppTheme.secondary(this.dark))
+              .maxLines(1)
+              .textOverflow({ overflow: TextOverflow.Ellipsis })
           }
           .alignItems(HorizontalAlign.Start)
           .layoutWeight(1)
           Stack() {
-            Circle({ width: 40, height: 40 }).fill(AppTheme.surface(this.dark))
-            AppIcon({ name: this.dark ? 'moon' : 'sun', iconSize: 19, color: AppTheme.secondary(this.dark) })
+            Circle({ width: 36, height: 36 }).fill(AppTheme.surface(this.dark))
+            AppIcon({ name: this.dark ? 'moon' : 'sun', iconSize: 17, color: AppTheme.secondary(this.dark) })
           }
           .onClick(() => AppStore.setDark(!this.dark))
         }
         .width('100%')
 
-        Column({ space: 18 }) {
-          PageHeader({ title: '今天做点好的。', subtitle: `${RECIPES.length} 道经过整理的家常菜谱，陪你从备菜到上桌。` })
-          Row({ space: 10 }) {
-            AppIcon({ name: 'search', iconSize: 19, color: AppTheme.muted(this.dark) })
-            Text('搜索菜名、食材，例如「番茄 鸡蛋」')
-              .fontSize(13).fontColor(AppTheme.muted(this.dark)).layoutWeight(1)
-            Text('搜索')
-              .fontSize(11).fontColor(AppTheme.primary)
-              .padding({ left: 10, right: 10, top: 5, bottom: 5 })
-              .backgroundColor(AppTheme.primarySoft(this.dark)).borderRadius(14)
-          }
-          .width('100%')
-          .height(50)
-          .padding({ left: 16, right: 14 })
-          .backgroundColor(AppTheme.surface(this.dark))
-          .borderRadius(17)
-          .border({ width: 0.6, color: AppTheme.line(this.dark) })
-          .onClick(() => this.goSearch())
-        }
-        .alignItems(HorizontalAlign.Start)
-        .width('100%')
+        PageHeader({
+          title: '今天做点好的。',
+          subtitle: `${RECIPES.length} 道家常菜谱，从备菜到上桌，一步步陪你完成。`,
+          compact: true
+        })
 
-        HeroRecipeCard({ recipeId: this.dailyId(), onOpen: (id: number) => this.openRecipe(id) })
+        SearchEntry({ onTap: () => this.goSearch() })
 
-        Row({ space: 12 }) {
-          Column({ space: 7 }) {
-            Row() {
-              AppIcon({ name: 'shuffle', iconSize: 20, color: AppTheme.primary })
-              Blank()
-              AppIcon({ name: 'arrowRight', iconSize: 16, color: AppTheme.secondary(this.dark) })
-            }.width('100%')
-            Text('随机选一道').fontSize(16).fontWeight(FontWeight.Medium).fontColor(AppTheme.text(this.dark))
-            Text('选择困难症救星').fontSize(11).fontColor(AppTheme.secondary(this.dark))
+        GridRow({
+          columns: 12,
+          gutter: { x: 14, y: 14 },
+          breakpoints: { value: ['560vp', '760vp', '1000vp', '1440vp'], reference: BreakpointsReference.ComponentSize }
+        }) {
+          GridCol({ span: { xs: 12, sm: 7, md: 7, lg: 8 } }) {
+            HeroRecipeCard({
+              recipeId: this.dailyId(),
+              cardHeight: this.heroStacked ? 248 : 286,
+              onOpen: (id: number) => this.openRecipe(id)
+            })
           }
-          .layoutWeight(1).alignItems(HorizontalAlign.Start).padding(16)
-          .height(126)
-          .backgroundColor(AppTheme.primarySoft(this.dark)).borderRadius(20)
-          .scale({ x: this.rolling ? 0.97 : 1, y: this.rolling ? 0.97 : 1 })
-          .onClick(() => this.randomRecipe())
-
-          Column({ space: 7 }) {
-            Row() {
-              AppIcon({ name: 'timer', iconSize: 20, color: AppTheme.sage })
-              Blank()
-              AppIcon({ name: 'arrowRight', iconSize: 16, color: AppTheme.secondary(this.dark) })
-            }.width('100%')
-            Text('厨房计时器').fontSize(16).fontWeight(FontWeight.Medium).fontColor(AppTheme.text(this.dark))
-            Text('火候与等待，从容掌握').fontSize(11).fontColor(AppTheme.secondary(this.dark))
+          GridCol({ span: { xs: 12, sm: 5, md: 5, lg: 4 } }) {
+            if (this.heroStacked) {
+              Row({ space: 12 }) {
+                this.quickTool('随机选一道', '今天不纠结', 'shuffle', false, () => this.randomRecipe())
+                this.quickTool('厨房计时器', '掌握火候', 'timer', true, () => this.goKitchen())
+              }.width('100%')
+            } else {
+              Column({ space: 14 }) {
+                this.quickTool('随机选一道', '让灵感替你做决定', 'shuffle', false, () => this.randomRecipe())
+                this.quickTool('厨房计时器', '等待与火候从容掌握', 'timer', true, () => this.goKitchen())
+              }.width('100%')
+            }
           }
-          .layoutWeight(1).alignItems(HorizontalAlign.Start).padding(16)
-          .height(126)
-          .backgroundColor(this.dark ? '#26332E' : '#E7EEE8').borderRadius(20)
-          .onClick(() => this.goKitchen())
         }
         .width('100%')
+        .onBreakpointChange((breakpoint: string) => {
+          this.heroStacked = breakpoint === 'xs';
+        })
 
-        Column({ space: 15 }) {
-          SectionTitle({ title: '按口味逛逛', subtitle: '从今天想吃的类型开始', actionText: '全部菜谱', onAction: () => {
-            this.openCategory('all', '全部菜谱');
-          } })
-          List({ space: 12 }) {
+        Column({ space: 13 }) {
+          SectionTitle({
+            title: '按口味逛逛',
+            actionText: '全部',
+            onAction: () => this.openCategory('all', '全部菜谱')
+          })
+          List({ space: 8 }) {
             ForEach(CATEGORIES, (category: CategoryInfo) => {
               ListItem() {
-                Column({ space: 9 }) {
-                  CategoryMark({ category: category, markSize: 30, radius: 15 })
-                    .width(64).height(64)
-                  Text(category.name).fontSize(12).fontColor(AppTheme.text(this.dark))
+                Column({ space: 6 }) {
+                  CategoryMark({ category: category, markSize: 25, radius: 14 })
+                    .width(54).height(54)
+                  Text(category.name).fontSize(11).fontColor(AppTheme.text(this.dark))
                   Text(`${this.countCategory(category.key)} 道`).fontSize(9).fontColor(AppTheme.muted(this.dark))
                 }
-                .width(76)
+                .width(62)
                 .onClick(() => this.openCategory(category.key, category.name))
               }
             }, (category: CategoryInfo) => category.key)
@@ -172,21 +194,21 @@ export struct HomePage {
           .listDirection(Axis.Horizontal)
           .scrollBar(BarState.Off)
           .width('100%')
-          .height(112)
+          .height(94)
         }
         .width('100%')
 
-        Column({ space: 16 }) {
-          SectionTitle({ title: '最近值得做', subtitle: '从真实步骤与图片中挑选', actionText: '换一批', onAction: () => {
-            this.reveal = false;
-            setTimeout(() => {
-              this.refreshPicks();
-            }, 120);
-          } })
+        Column({ space: 14 }) {
+          SectionTitle({
+            title: '最近值得做',
+            subtitle: '来自社区的真实步骤与图片',
+            actionText: '换一批',
+            onAction: () => this.refreshPicks()
+          })
           if (this.reveal) {
-            GridRow({ columns: 12, gutter: { x: 14, y: 16 } }) {
+            GridRow({ columns: 12, gutter: { x: 12, y: 14 } }) {
               ForEach(this.quickPicks(), (id: number, index: number) => {
-                GridCol({ span: { xs: 12, sm: 6, md: 4, lg: 3 } }) {
+                GridCol({ span: { xs: 6, sm: 4, md: 4, lg: 3 } }) {
                   RecipeCard({ recipeId: id, index: index, onOpen: (recipeId: number) => this.openRecipe(recipeId) })
                 }
               }, (id: number) => `${id}-${this.pickSeed}`)
@@ -196,51 +218,48 @@ export struct HomePage {
         }
         .width('100%')
 
-        Column({ space: 15 }) {
-          SectionTitle({ title: '厨房基本功', subtitle: '刀工、火候与食品安全' })
-          ForEach(ARTICLES.slice(0, 3), (article: TipArticle) => {
-            Row({ space: 14 }) {
+        Column({ space: 12 }) {
+          SectionTitle({ title: '厨房基本功', actionText: '全部指南', onAction: () => this.goKitchen() })
+          ForEach(ARTICLES.slice(0, 2), (article: TipArticle) => {
+            Row({ space: 12 }) {
               Stack() {
                 if (article.cover) {
                   Image($rawfile(`images/${article.cover}`))
                     .width('100%').height('100%').objectFit(ImageFit.Cover)
                 } else {
-                  Text(article.mark).fontSize(28).fontFamily('Cook Serif').fontColor(AppTheme.sage)
+                  Text(article.mark).fontSize(24).fontFamily('Cook Serif').fontColor(AppTheme.sage)
                 }
               }
-              .width(72).height(72).backgroundColor(AppTheme.soft(this.dark)).borderRadius(16).clip(true)
-              Column({ space: 6 }) {
-                Text(article.category).fontSize(10).fontColor(AppTheme.sage)
-                Text(article.title).fontSize(16).fontWeight(FontWeight.Medium)
+              .width(62).height(62).backgroundColor(AppTheme.soft(this.dark)).borderRadius(14).clip(true)
+              Column({ space: 5 }) {
+                Text(article.category).fontSize(9).fontColor(AppTheme.sage)
+                Text(article.title).fontSize(15).fontWeight(FontWeight.Medium)
                   .fontColor(AppTheme.text(this.dark)).maxLines(1)
-                Text(article.summary).fontSize(11).fontColor(AppTheme.secondary(this.dark))
+                Text(article.summary).fontSize(10).fontColor(AppTheme.secondary(this.dark))
                   .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
               }
               .layoutWeight(1).alignItems(HorizontalAlign.Start)
-              AppIcon({ name: 'arrowRight', iconSize: 17, color: AppTheme.muted(this.dark) })
+              AppIcon({ name: 'arrowRight', iconSize: 15, color: AppTheme.muted(this.dark) })
             }
             .width('100%')
-            .padding(10)
+            .padding(9)
             .backgroundColor(AppTheme.surface(this.dark))
-            .borderRadius(18)
+            .borderRadius(16)
             .onClick(() => AppNavigator.article(this.navStack, article.id))
           }, (article: TipArticle) => `${article.id}`)
-          Text('查看全部厨房指南')
-            .fontSize(12).fontColor(AppTheme.primary)
-            .width('100%').textAlign(TextAlign.Center).padding(10)
-            .onClick(() => this.goKitchen())
         }
         .width('100%')
 
-        Row({ space: 8 }) {
-          AppIcon({ name: 'book', iconSize: 14, color: AppTheme.muted(this.dark) })
-          Text(`内容来自 HowToCook 开源社区 · 共 ${RECIPES.length} 道菜谱`)
-            .fontSize(10).fontColor(AppTheme.muted(this.dark))
+        Row({ space: 7 }) {
+          AppIcon({ name: 'book', iconSize: 13, color: AppTheme.muted(this.dark) })
+          Text(`HowToCook 开源社区 · ${RECIPES.length} 道菜谱 · 全部离线可用`)
+            .fontSize(9).fontColor(AppTheme.muted(this.dark))
+            .maxLines(1)
         }
-        .width('100%').justifyContent(FlexAlign.Center).padding({ top: 4, bottom: 12 })
+        .width('100%').justifyContent(FlexAlign.Center).padding({ top: 2, bottom: 8 })
       }
       .width('100%')
-      .padding({ left: 20, right: 20, top: 12, bottom: 28 })
+      .padding({ left: 18, right: 18, top: 10, bottom: 24 })
       .constraintSize({ maxWidth: 1180 })
     }
     .width('100%').height('100%')
@@ -260,12 +279,11 @@ export struct HomePage {
   }
 
   randomRecipe(): void {
-    animateTo({ duration: 160 }, () => { this.rolling = true; });
+    animateTo({ duration: 150 }, () => { this.rolling = true; });
     const id = RECIPES[Math.floor(Math.random() * RECIPES.length)].id;
     setTimeout(() => {
-      animateTo({ duration: 200 }, () => { this.rolling = false; });
+      animateTo({ duration: 180 }, () => { this.rolling = false; });
       this.openRecipe(id);
-    }, 180);
+    }, 160);
   }
-
 }

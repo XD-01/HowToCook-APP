@@ -17,6 +17,7 @@ export struct SearchPage {
   @State query: string = '';
   @State submitted: boolean = false;
   @State resultCount: number = 0;
+  @State columns: number = 1;
   private source: RecipeDataSource = new RecipeDataSource([]);
   private readonly suggestions: string[] = ['西红柿', '鸡蛋', '牛肉', '土豆', '空气炸锅', '豆腐', '汤'];
 
@@ -41,14 +42,22 @@ export struct SearchPage {
     this.source.reset(matched.map((recipe: Recipe) => recipe.id));
   }
 
+  resultColumns(): string {
+    let template = '1fr';
+    for (let i = 1; i < this.columns; i++) {
+      template += ' 1fr';
+    }
+    return template;
+  }
+
   openRecipe(id: number): void {
     AppStore.addRecentSearch(this.query);
     AppNavigator.recipe(this.navStack, id);
   }
 
   build() {
-    Column({ space: 18 }) {
-      PageHeader({ eyebrow: 'FIND YOUR DISH', title: '想找点什么？', subtitle: '菜名、手边食材，甚至一个步骤关键词都可以。' })
+    Column({ space: 14 }) {
+      PageHeader({ eyebrow: 'FIND YOUR DISH', title: '想找点什么？', subtitle: '搜索菜名、食材或步骤关键词', compact: true })
 
       Row({ space: 10 }) {
         AppIcon({ name: 'search', iconSize: 20, color: AppTheme.primary })
@@ -72,8 +81,8 @@ export struct SearchPage {
             .onClick(() => this.search(''))
         }
       }
-      .width('100%').height(54).padding({ left: 16, right: 14 })
-      .backgroundColor(AppTheme.surface(this.dark)).borderRadius(18)
+      .width('100%').height(48).padding({ left: 14, right: 12 })
+      .backgroundColor(AppTheme.surface(this.dark)).borderRadius(16)
       .border({ width: 1, color: this.query.length > 0 ? AppTheme.alpha(AppTheme.primary, 0.4) : AppTheme.line(this.dark) })
 
       if (this.query.trim().length === 0) {
@@ -146,18 +155,36 @@ export struct SearchPage {
           Text(`找到 ${this.resultCount} 道菜`).fontSize(12).fontColor(AppTheme.secondary(this.dark)).layoutWeight(1)
           Text('按菜名与相关度排序').fontSize(10).fontColor(AppTheme.muted(this.dark))
         }.width('100%')
-        List({ space: 12 }) {
-          LazyForEach(this.source, (id: number) => {
-            ListItem() {
-              RecipeRow({ recipeId: id, onOpen: (recipeId: number) => this.openRecipe(recipeId) })
+        GridRow({
+          columns: 12,
+          breakpoints: { value: ['600vp', '840vp', '1200vp'], reference: BreakpointsReference.ComponentSize }
+        }) {
+          GridCol({ span: 12 }) {
+            Grid() {
+              LazyForEach(this.source, (id: number) => {
+                GridItem() {
+                  RecipeRow({ recipeId: id, onOpen: (recipeId: number) => this.openRecipe(recipeId) })
+                }
+              }, (id: number) => `${id}-${this.query}`)
             }
-          }, (id: number) => `${id}-${this.query}`)
+            .columnsTemplate(this.resultColumns())
+            .columnsGap(12)
+            .rowsGap(12)
+            .width('100%')
+            .height('100%')
+            .scrollBar(BarState.Off)
+          }
+          .height('100%')
         }
-        .layoutWeight(1).width('100%').scrollBar(BarState.Off)
+        .layoutWeight(1)
+        .onBreakpointChange((breakpoint: string) => {
+          this.columns = breakpoint === 'lg' || breakpoint === 'xl' ? 3 : breakpoint === 'sm' || breakpoint === 'md' ? 2 : 1;
+        })
       }
     }
     .width('100%').height('100%')
-    .padding({ left: 20, right: 20, top: 14, bottom: 12 })
+    .padding({ left: 18, right: 18, top: 12, bottom: 10 })
+    .constraintSize({ maxWidth: 1180 })
     .backgroundColor(AppTheme.bg(this.dark))
   }
 }

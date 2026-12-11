@@ -5,7 +5,7 @@ import { AppIcon } from './AppIcon';
 @Component
 export struct Pill {
   @Prop text: string = '';
-  @Prop color: string = '#6F7469';
+  @Prop color: string = '#687065';
   @Prop filled: boolean = false;
   @Prop small: boolean = false;
 
@@ -31,32 +31,36 @@ export struct SectionTitle {
 
   build() {
     Row() {
-      Column({ space: 5 }) {
+      Column({ space: 4 }) {
         Text(this.title)
-          .fontSize(23)
+          .fontSize(20)
           .fontFamily('Cook Serif')
           .fontWeight(FontWeight.Bold)
           .fontColor(AppTheme.text(this.dark))
+          .maxLines(1)
         if (this.subtitle.length > 0) {
           Text(this.subtitle)
-            .fontSize(12)
+            .fontSize(11)
+            .lineHeight(16)
             .fontColor(AppTheme.secondary(this.dark))
+            .maxLines(1)
         }
       }
       .alignItems(HorizontalAlign.Start)
       .layoutWeight(1)
 
       if (this.actionText.length > 0) {
-        Row({ space: 3 }) {
-          Text(this.actionText).fontSize(12).fontColor(AppTheme.secondary(this.dark))
-          AppIcon({ name: 'arrowRight', iconSize: 14, color: AppTheme.secondary(this.dark) })
+        Row({ space: 2 }) {
+          Text(this.actionText).fontSize(11).fontColor(AppTheme.secondary(this.dark))
+          AppIcon({ name: 'arrowRight', iconSize: 13, color: AppTheme.secondary(this.dark) })
         }
-        .padding({ bottom: 4 })
+        .height(36)
+        .padding({ left: 8 })
         .onClick(() => this.onAction())
       }
     }
     .width('100%')
-    .alignItems(VerticalAlign.Bottom)
+    .alignItems(VerticalAlign.Center)
   }
 }
 
@@ -73,24 +77,21 @@ export struct CategoryMark {
       Column()
         .width('100%')
         .height('100%')
-        .linearGradient({
-          angle: 135,
-          colors: [[this.category.color, 0.0], [AppTheme.alpha(this.category.color, 0.72), 1.0]]
-        })
-      Circle({ width: this.markSize * 2.4, height: this.markSize * 2.4 })
-        .fill('#0DFFFFFF')
-        .position({ x: '52%', y: '-28%' })
+        .backgroundColor(AppTheme.alpha(this.category.color, 0.16))
+      Circle({ width: this.markSize * 2.2, height: this.markSize * 2.2 })
+        .fill(AppTheme.alpha(this.category.color, 0.09))
+        .position({ x: '48%', y: '-24%' })
       Text(this.category.mark)
         .fontSize(this.markSize)
         .fontFamily('Cook Serif')
         .fontWeight(FontWeight.Bold)
-        .fontColor('#FFF9ED')
-        .opacity(0.92)
+        .fontColor(this.category.color)
+        .opacity(0.88)
       Text(this.category.english)
-        .fontSize(8)
-        .letterSpacing(2)
-        .fontColor('#80FFFFFF')
-        .position({ x: 12, y: 10 })
+        .fontSize(7)
+        .letterSpacing(1.8)
+        .fontColor(AppTheme.alpha(this.category.color, 0.58))
+        .position({ x: 10, y: 9 })
     }
     .clip(true)
     .borderRadius(this.radius)
@@ -107,13 +108,13 @@ export struct EmptyState {
   @StorageProp('darkMode') dark: boolean = false;
 
   build() {
-    Column({ space: 14 }) {
+    Column({ space: 13 }) {
       Stack() {
-        Circle({ width: 92, height: 92 }).fill(AppTheme.soft(this.dark))
-        AppIcon({ name: this.icon, iconSize: 38, color: AppTheme.muted(this.dark) })
+        Circle({ width: 84, height: 84 }).fill(AppTheme.soft(this.dark))
+        AppIcon({ name: this.icon, iconSize: 34, color: AppTheme.muted(this.dark) })
       }
       Text(this.title)
-        .fontSize(19)
+        .fontSize(18)
         .fontFamily('Cook Serif')
         .fontWeight(FontWeight.Bold)
         .fontColor(AppTheme.text(this.dark))
@@ -123,7 +124,7 @@ export struct EmptyState {
           .lineHeight(21)
           .textAlign(TextAlign.Center)
           .fontColor(AppTheme.secondary(this.dark))
-          .constraintSize({ maxWidth: 280 })
+          .constraintSize({ maxWidth: 300 })
       }
       if (this.actionText.length > 0) {
         Text(this.actionText)
@@ -137,7 +138,7 @@ export struct EmptyState {
       }
     }
     .width('100%')
-    .padding({ left: 32, right: 32, top: 64, bottom: 64 })
+    .padding({ left: 32, right: 32, top: 54, bottom: 54 })
     .justifyContent(FlexAlign.Center)
   }
 }
@@ -147,31 +148,69 @@ export struct PageHeader {
   @Prop eyebrow: string = '';
   @Prop title: string = '';
   @Prop subtitle: string = '';
+  @Prop compact: boolean = false;
   @StorageProp('darkMode') dark: boolean = false;
 
   build() {
-    Column({ space: 7 }) {
+    Column({ space: this.compact ? 4 : 6 }) {
       if (this.eyebrow.length > 0) {
         Text(this.eyebrow)
-          .fontSize(10)
-          .letterSpacing(2.4)
+          .fontSize(9)
+          .letterSpacing(2.2)
           .fontWeight(FontWeight.Medium)
           .fontColor(AppTheme.primary)
       }
       Text(this.title)
-        .fontSize(32)
-        .lineHeight(40)
+        .fontSize(this.compact ? 26 : 30)
+        .lineHeight(this.compact ? 34 : 38)
         .fontFamily('Cook Serif')
         .fontWeight(FontWeight.Bold)
         .fontColor(AppTheme.text(this.dark))
+        .maxLines(2)
       if (this.subtitle.length > 0) {
         Text(this.subtitle)
-          .fontSize(13)
-          .lineHeight(20)
+          .fontSize(12)
+          .lineHeight(19)
           .fontColor(AppTheme.secondary(this.dark))
+          .maxLines(this.compact ? 1 : 3)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
       }
     }
     .alignItems(HorizontalAlign.Start)
     .width('100%')
+  }
+}
+
+@Component
+export struct SearchEntry {
+  @Prop placeholder: string = '搜索菜名或手边食材';
+  @Prop compact: boolean = false;
+  onTap: () => void = () => {};
+  @StorageProp('darkMode') dark: boolean = false;
+
+  build() {
+    Row({ space: 10 }) {
+      AppIcon({ name: 'search', iconSize: 19, color: AppTheme.primary })
+      Text(this.placeholder)
+        .fontSize(13)
+        .fontColor(AppTheme.muted(this.dark))
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+        .layoutWeight(1)
+      Text('搜索')
+        .fontSize(11)
+        .fontColor(AppTheme.primary)
+        .padding({ left: 10, right: 10, top: 5, bottom: 5 })
+        .backgroundColor(AppTheme.primarySoft(this.dark))
+        .borderRadius(14)
+    }
+    .width('100%')
+    .height(this.compact ? 44 : 48)
+    .padding({ left: 14, right: 10 })
+    .backgroundColor(AppTheme.surface(this.dark))
+    .borderRadius(16)
+    .border({ width: 0.7, color: AppTheme.line(this.dark) })
+    .onClick(() => this.onTap())
+    .accessibilityText('打开菜谱搜索')
   }
 }

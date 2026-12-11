@@ -1,43 +1,47 @@
 export class AppTheme {
-  static readonly primary: string = '#C9522E';
-  static readonly primaryDark: string = '#E57A52';
-  static readonly sage: string = '#52796F';
-  static readonly gold: string = '#C49345';
+  static readonly primary: string = '#C64F2D';
+  static readonly primaryDark: string = '#E47A55';
+  static readonly sage: string = '#4F7468';
+  static readonly gold: string = '#B98535';
 
   static bg(dark: boolean): string {
-    return dark ? '#151715' : '#F6F3EC';
+    return dark ? '#121512' : '#F7F4ED';
   }
 
   static surface(dark: boolean): string {
-    return dark ? '#20231F' : '#FFFDF8';
+    return dark ? '#1C211C' : '#FFFCF6';
   }
 
   static surfaceRaised(dark: boolean): string {
-    return dark ? '#292D27' : '#FFFFFF';
+    return dark ? '#252B24' : '#FFFFFF';
   }
 
   static text(dark: boolean): string {
-    return dark ? '#F2EFE6' : '#252822';
+    return dark ? '#F3F0E7' : '#252821';
   }
 
   static secondary(dark: boolean): string {
-    return dark ? '#B5B8AD' : '#6F7469';
+    return dark ? '#B4BCAF' : '#687065';
   }
 
   static muted(dark: boolean): string {
-    return dark ? '#858B80' : '#9A9D92';
+    return dark ? '#858E81' : '#92988D';
   }
 
   static line(dark: boolean): string {
-    return dark ? '#363B33' : '#E8E2D6';
+    return dark ? '#31392F' : '#E7E0D4';
   }
 
   static soft(dark: boolean): string {
-    return dark ? '#2C302A' : '#EFE9DD';
+    return dark ? '#282F27' : '#EFE9DE';
   }
 
   static primarySoft(dark: boolean): string {
-    return dark ? '#3A2922' : '#F7E4DB';
+    return dark ? '#38261F' : '#F6E3D9';
+  }
+
+  static sageSoft(dark: boolean): string {
+    return dark ? '#22322C' : '#E6EDE7';
   }
 
   static alpha(hex: string, opacity: number): string {
@@ -48,6 +52,6 @@ export class AppTheme {
   }
 
   static cardGradient(dark: boolean): [string, string] {
-    return dark ? ['#262A24', '#1B1E1A'] : ['#FFFDF8', '#F2EBDD'];
+    return dark ? ['#232923', '#191E19'] : ['#FFFCF6', '#F1E9DC'];
   }
 }

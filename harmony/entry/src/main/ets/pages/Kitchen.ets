@@ -47,36 +47,40 @@ export struct KitchenPage {
       .width('100%').alignItems(HorizontalAlign.Start).padding(18)
       .backgroundColor(AppTheme.surface(this.dark)).borderRadius(20)
 
-      ForEach(['厨房准备', '基础课堂', '进阶技巧'], (group: string) => {
-        Column({ space: 12 }) {
-          SectionTitle({ title: group })
-          ForEach(ARTICLES.filter((article: TipArticle) => article.category === group), (article: TipArticle) => {
-            Row({ space: 14 }) {
-              Stack() {
-                if (article.cover) {
-                  Image($rawfile(`images/${article.cover}`))
-                    .width('100%').height('100%').objectFit(ImageFit.Cover)
-                } else {
-                  Text(article.mark).fontSize(26).fontFamily('Cook Serif').fontColor(AppTheme.sage)
+      GridRow({ columns: 12, gutter: { x: 16, y: 22 } }) {
+        ForEach(['厨房准备', '基础课堂', '进阶技巧'], (group: string) => {
+          GridCol({ span: { xs: 12, md: 6, lg: 4 } }) {
+            Column({ space: 12 }) {
+              SectionTitle({ title: group })
+              ForEach(ARTICLES.filter((article: TipArticle) => article.category === group), (article: TipArticle) => {
+                Row({ space: 12 }) {
+                  Stack() {
+                    if (article.cover) {
+                      Image($rawfile(`images/${article.cover}`))
+                        .width('100%').height('100%').objectFit(ImageFit.Cover)
+                    } else {
+                      Text(article.mark).fontSize(24).fontFamily('Cook Serif').fontColor(AppTheme.sage)
+                    }
+                  }
+                  .width(60).height(60).borderRadius(14).clip(true)
+                  .backgroundColor(AppTheme.soft(this.dark))
+                  Column({ space: 5 }) {
+                    Text(article.title).fontSize(15).fontWeight(FontWeight.Medium)
+                      .fontColor(AppTheme.text(this.dark)).maxLines(1)
+                    Text(article.summary).fontSize(10).lineHeight(16)
+                      .fontColor(AppTheme.secondary(this.dark)).maxLines(2)
+                      .textOverflow({ overflow: TextOverflow.Ellipsis })
+                  }.layoutWeight(1).alignItems(HorizontalAlign.Start)
+                  AppIcon({ name: 'arrowRight', iconSize: 15, color: AppTheme.muted(this.dark) })
                 }
-              }
-              .width(66).height(66).borderRadius(15).clip(true)
-              .backgroundColor(AppTheme.soft(this.dark))
-              Column({ space: 6 }) {
-                Text(article.title).fontSize(16).fontWeight(FontWeight.Medium)
-                  .fontColor(AppTheme.text(this.dark)).maxLines(1)
-                Text(article.summary).fontSize(11).lineHeight(17)
-                  .fontColor(AppTheme.secondary(this.dark)).maxLines(2)
-                  .textOverflow({ overflow: TextOverflow.Ellipsis })
-              }.layoutWeight(1).alignItems(HorizontalAlign.Start)
-              AppIcon({ name: 'arrowRight', iconSize: 16, color: AppTheme.muted(this.dark) })
-            }
-            .width('100%').padding(10)
-            .backgroundColor(AppTheme.surface(this.dark)).borderRadius(18)
-            .onClick(() => this.openArticle(article.id))
-          }, (article: TipArticle) => `${article.id}`)
-        }.width('100%').alignItems(HorizontalAlign.Start)
-      }, (group: string) => group)
+                .width('100%').padding(9)
+                .backgroundColor(AppTheme.surface(this.dark)).borderRadius(16)
+                .onClick(() => this.openArticle(article.id))
+              }, (article: TipArticle) => `${article.id}`)
+            }.width('100%').alignItems(HorizontalAlign.Start)
+          }
+        }, (group: string) => group)
+      }.width('100%')
     }.width('100%')
   }
 
@@ -159,7 +163,7 @@ export struct KitchenPage {
 
   build() {
     Column({ space: 18 }) {
-      PageHeader({ eyebrow: 'KITCHEN NOTES', title: '厨房工具箱', subtitle: '掌握方法，也掌握火候与分量。' })
+      PageHeader({ eyebrow: 'KITCHEN NOTES', title: '厨房工具箱', subtitle: '掌握方法，也掌握火候与分量。', compact: true })
       Row({ space: 22 }) {
         this.tabItem('厨房指南', 0)
         this.tabItem('单位换算', 1)

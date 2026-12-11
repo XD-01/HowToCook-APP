@@ -427,19 +427,50 @@ def extract_ingredients(blocks: list[dict[str, Any]]) -> list[str]:
     return ingredients
 
 
-def collect_candidate_images(file: Path, referenced: list[str]) -> list[Path]:
+def collect_candidate_images(file: Path, referenced: list[str], category_dir: Path | None = None) -> list[Path]:
     candidates: list[Path] = []
     for destination in referenced:
         source = resolve_image(file, destination)
         if source:
             candidates.append(source)
     try:
-        for source in sorted(file.parent.rglob("*"), key=lambda x: natural_key(x)):
-            if source.is_file() and source.suffix.lower() in IMAGE_SUFFIXES and source not in candidates:
-                candidates.append(source)
+        if category_dir is not None and file.parent == category_dir:
+            for suffix in IMAGE_SUFFIXES:
+                exact = file.parent / f"{file.stem}{suffix}"
+                if exact.is_file() and exact not in candidates:
+                    candidates.append(exact)
+        else:
+            for source in sorted(file.parent.rglob("*"), key=lambda x: natural_key(x)):
+                if source.is_file() and source.suffix.lower() in IMAGE_SUFFIXES and source not in candidates:
+                    candidates.append(source)
     except OSError:
         pass
     return candidates
+
+
+def choose_cover(preamble: list[dict[str, Any]], groups: dict[str, list[dict[str, Any]]]) -> dict[str, str] | None:
+    """Prefer a late operation/finished-dish image over a raw ingredient shot."""
+    def images(blocks: list[dict[str, Any]]) -> list[dict[str, str]]:
+        return [image for block in blocks for image in block["images"]]
+
+    operation_images = images(groups["operation"])
+    note_images = images(groups["notes"]) + images(groups["other"])
+    preamble_images = images(preamble)
+    explicit_finished = re.compile(r"成品|出锅|装盘|上菜|完成|预览|final|done|cooked", re.I)
+    for image in reversed(operation_images + note_images + preamble_images):
+        if explicit_finished.search(image.get("caption", "")):
+            return image
+    if operation_images:
+        return operation_images[-1]
+    if note_images:
+        return note_images[-1]
+    if preamble_images:
+        return preamble_images[0]
+    for blocks in groups.values():
+        remaining = images(blocks)
+        if remaining:
+            return remaining[-1]
+    return None
 
 
 def main() -> int:
@@ -488,21 +519,14 @@ def main() -> int:
             grouped[kind].extend(parsed)
 
         all_preamble_images = [img for block in preamble_blocks for img in block["images"]]
-        if not all_preamble_images:
-            all_preamble_images = [img for blocks in grouped.values() for block in blocks for img in block["images"]]
-        referenced_destinations = []
-        for block in preamble_blocks:
-            for image in block["images"]:
-                pass
-        # Folder images are used only as covers when the Markdown has no usable image.
-        if all_preamble_images:
-            cover = all_preamble_images[0]
-        else:
-            candidates = collect_candidate_images(file, [])
-            cover = None
+        cover = choose_cover(preamble_blocks, grouped)
+        # Folder images are used only when the Markdown has no usable image.
+        if cover is None:
+            candidates = collect_candidate_images(file, [], DISHES / category)
             if candidates:
                 full, thumb = prepare_image(candidates[0])
-                cover = {"src": full + ".jpg", "thumb": thumb + ".jpg", "caption": name}
+                extension = ".svg" if candidates[0].suffix.lower() == ".svg" else ".jpg"
+                cover = {"src": full + extension, "thumb": thumb + extension, "caption": name}
 
         difficulty, calories, duration, minutes, serving = extract_meta(preamble + [line for _, lines in sections for line in lines[:8]])
         summary = first_paragraph(preamble)
