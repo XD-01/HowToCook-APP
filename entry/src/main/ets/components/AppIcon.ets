@@ -39,10 +39,6 @@ export struct AppIcon {
     return this.boxSize() * 2;
   }
 
-  private graphicOffset(): number {
-    return -(this.graphicSize() - this.boxSize()) / 2;
-  }
-
   build() {
     Stack() {
       Shape() {
@@ -57,7 +53,6 @@ export struct AppIcon {
       .viewPort({ x: 0, y: 0, width: 24, height: 24 })
       .width(this.graphicSize())
       .height(this.graphicSize())
-      .position({ x: this.graphicOffset(), y: this.graphicOffset() })
     }
     .width(this.boxSize())
     .height(this.boxSize())
