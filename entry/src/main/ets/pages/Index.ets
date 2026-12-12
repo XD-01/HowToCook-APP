@@ -6,6 +6,7 @@ import { ArticleDetailPage, ArticleParam } from './ArticleDetail';
 import { TimerPage, TimerParam } from './Timer';
 import { HomePage } from './Home';
 import { AppIcon } from '../components/AppIcon';
+import { AppMotion } from '../utils/Motion';
 import { AppTheme } from '../utils/Theme';
 import { AppStore } from '../utils/Store';
 
@@ -19,15 +20,35 @@ struct Index {
   @State splashRemoved: boolean = false;
   @State splashContent: boolean = false;
   @State rootVisible: boolean = false;
+  @State kitchenTab: number = 0;
   @StorageProp('darkMode') dark: boolean = false;
   private tabsController: TabsController = new TabsController();
+  private splashTimers: number[] = [];
+
+  aboutToDisappear(): void {
+    this.clearSplashTimers();
+  }
+
+  private clearSplashTimers(): void {
+    for (let i = 0; i < this.splashTimers.length; i++) {
+      clearTimeout(this.splashTimers[i]);
+    }
+    this.splashTimers = [];
+  }
 
   switchTab(index: number): void {
     if (this.currentTab === index) {
       return;
     }
-    animateTo({ duration: 240, curve: Curve.EaseOut }, () => { this.currentTab = index; });
+    AppMotion.run(this.getUIContext(), AppMotion.springParam(0.28, 0.90), () => {
+      this.currentTab = index;
+    });
     this.tabsController.changeIndex(index);
+  }
+
+  openKitchen(tab: number): void {
+    this.kitchenTab = tab;
+    this.switchTab(2);
   }
 
   @Builder
@@ -65,8 +86,7 @@ struct Index {
     .height(58)
     .justifyContent(FlexAlign.Center)
     .borderRadius(17)
-    .scale({ x: this.currentTab === index ? 1.04 : 1, y: this.currentTab === index ? 1.04 : 1 })
-    .animation({ duration: 220, curve: Curve.EaseOut })
+    .scale({ x: this.currentTab === index ? 1.05 : 1, y: this.currentTab === index ? 1.05 : 1 })
     .onClick(() => this.switchTab(index))
     .accessibilityText(title)
   }
@@ -122,19 +142,25 @@ struct Index {
   mainTabs() {
     Tabs({ barPosition: BarPosition.End, controller: this.tabsController }) {
       TabContent() {
-        HomePage({ goKitchen: () => this.switchTab(2) })
+        HomePage({ goKitchen: (tab: number): void => this.openKitchen(tab) })
       }.tabBar('')
       TabContent() {
         FavoritesPage({ goSearch: () => this.switchTab(0) })
       }.tabBar('')
       TabContent() {
-        KitchenPage()
+        KitchenPage({ tab: this.$kitchenTab })
       }.tabBar('')
     }
     .scrollable(false)
     .barHeight(0)
-    .animationDuration(260)
-    .onChange((index: number) => { this.currentTab = index; })
+    .animationDuration(240)
+    .onChange((index: number) => {
+      if (this.currentTab !== index) {
+        AppMotion.run(this.getUIContext(), AppMotion.springParam(0.28, 0.90), () => {
+          this.currentTab = index;
+        });
+      }
+    })
     .layoutWeight(1)
     .width('100%')
   }
@@ -144,7 +170,7 @@ struct Index {
     Stack() {
       Column({ space: 18 }) {
         Stack() {
-          Circle({ width: 126, height: 126 }).fill(AppTheme.primarySoft(false))
+          Circle({ width: 126, height: 126 }).fill(AppTheme.primarySoft(this.dark))
           Circle({ width: 98, height: 98 }).fill(AppTheme.primary)
           AppIcon({ name: 'pot', iconSize: 56, color: '#FFFFFF' })
             .translate({ y: this.splashContent ? 0 : 8 })
@@ -157,17 +183,18 @@ struct Index {
             .fontSize(30)
             .fontFamily('Cook Serif')
             .fontWeight(FontWeight.Bold)
-            .fontColor('#252821')
+            .fontColor(AppTheme.text(this.dark))
         }
         .opacity(this.splashContent ? 1 : 0)
         .translate({ y: this.splashContent ? 0 : 12 })
       }
-      .scale({ x: this.splashVisible ? 1 : 1.035, y: this.splashVisible ? 1 : 1.035 })
+      .scale({ x: this.splashVisible ? 1 : 1.03, y: this.splashVisible ? 1 : 1.03 })
       .opacity(this.splashVisible ? 1 : 0)
-      .animation({ duration: 420, curve: Curve.EaseInOut })
     }
     .width('100%').height('100%')
-    .backgroundColor('#F7F4ED')
+    .backgroundColor(AppTheme.bg(this.dark))
+    .opacity(this.splashVisible ? 1 : 0)
+    .hitTestBehavior(this.splashVisible ? HitTestMode.Default : HitTestMode.None)
     .zIndex(99)
   }
 
@@ -192,7 +219,12 @@ struct Index {
                     AppIcon({ name: this.dark ? 'moon' : 'sun', iconSize: 25, color: AppTheme.secondary(this.dark) })
                   }
                   .margin({ bottom: 18 })
-                  .onClick(() => AppStore.setDark(!this.dark))
+                  .onClick(() => {
+                    AppMotion.run(this.getUIContext(), AppMotion.easeParam(240), () => {
+                      AppStore.setDark(!this.dark);
+                    });
+                  })
+                  .accessibilityText(this.dark ? '切换到浅色模式' : '切换到深色模式')
                 }
                 .width(this.layoutMode === 2 ? 180 : 82)
                 .height('100%')
@@ -248,16 +280,21 @@ struct Index {
     .width('100%').height('100%')
     .backgroundColor(AppTheme.bg(this.dark))
     .onAppear(() => {
-      setTimeout(() => {
-        animateTo({ duration: 480, curve: Curve.EaseOut }, () => {
+      this.clearSplashTimers();
+      this.splashTimers.push(setTimeout(() => {
+        AppMotion.run(this.getUIContext(), AppMotion.springParam(0.40, 0.86), () => {
           this.splashContent = true;
           this.rootVisible = true;
         });
-      }, 120);
-      setTimeout(() => {
-        animateTo({ duration: 380, curve: Curve.EaseInOut }, () => { this.splashVisible = false; });
-      }, 1120);
-      setTimeout(() => { this.splashRemoved = true; }, 1530);
+      }, 60));
+      this.splashTimers.push(setTimeout(() => {
+        AppMotion.run(this.getUIContext(), AppMotion.easeParam(280), () => {
+          this.splashVisible = false;
+        });
+      }, 820));
+      this.splashTimers.push(setTimeout(() => {
+        this.splashRemoved = true;
+      }, 1120));
     })
   }
 }

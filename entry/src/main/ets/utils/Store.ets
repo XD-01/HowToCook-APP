@@ -14,25 +14,36 @@ export class AppStore {
 
   static init(context: common.UIAbilityContext): void {
     AppStore.context = context;
-    AppStore.pref = preferences.getPreferencesSync(context, { name: 'cook_state' });
-    const pref = AppStore.pref;
-    if (pref === null) {
-      return;
+    try {
+      AppStore.pref = preferences.getPreferencesSync(context, { name: 'cook_state' });
+      const pref = AppStore.pref;
+      if (pref === null) {
+        return;
+      }
+      AppStorage.setOrCreate<number[]>('favorites', AppStore.decodeNumbers(pref.getSync(FAVORITES_KEY, '') as string));
+      AppStorage.setOrCreate<string[]>('completedSteps', AppStore.decodeStrings(pref.getSync(STEPS_KEY, '') as string));
+      AppStorage.setOrCreate<number[]>('cookedRecipes', AppStore.decodeNumbers(pref.getSync(COOKED_KEY, '') as string));
+      const storedDark = pref.getSync(DARK_KEY, false) as boolean;
+      AppStorage.setOrCreate<boolean>('darkMode', storedDark);
+      AppStore.applySystemBars(storedDark);
+      AppStorage.setOrCreate<string[]>('recentSearches', AppStore.decodeStrings(pref.getSync(RECENT_KEY, '') as string));
+    } catch (_error) {
+      AppStorage.setOrCreate<number[]>('favorites', []);
+      AppStorage.setOrCreate<string[]>('completedSteps', []);
+      AppStorage.setOrCreate<number[]>('cookedRecipes', []);
+      AppStorage.setOrCreate<boolean>('darkMode', false);
+      AppStorage.setOrCreate<string[]>('recentSearches', []);
     }
-    AppStorage.setOrCreate<number[]>('favorites', AppStore.decodeNumbers(pref.getSync(FAVORITES_KEY, '') as string));
-    AppStorage.setOrCreate<string[]>('completedSteps', AppStore.decodeStrings(pref.getSync(STEPS_KEY, '') as string));
-    AppStorage.setOrCreate<number[]>('cookedRecipes', AppStore.decodeNumbers(pref.getSync(COOKED_KEY, '') as string));
-    const storedDark = pref.getSync(DARK_KEY, false) as boolean;
-    AppStorage.setOrCreate<boolean>('darkMode', storedDark);
-    AppStore.applySystemBars(storedDark);
-    AppStorage.setOrCreate<string[]>('recentSearches', AppStore.decodeStrings(pref.getSync(RECENT_KEY, '') as string));
   }
 
   private static decodeNumbers(value: string): number[] {
     if (!value) {
       return [];
     }
-    return value.split(',').filter((part: string) => part.length > 0).map((part: string) => Number(part));
+    return value.split(',')
+      .filter((part: string) => part.length > 0)
+      .map((part: string) => Number(part))
+      .filter((num: number) => !isNaN(num));
   }
 
   private static decodeStrings(value: string): string[] {
@@ -46,10 +57,14 @@ export class AppStore {
     if (AppStore.pref === null) {
       return;
     }
-    AppStore.pref.putSync(key, value);
-    AppStore.pref.flush().catch(() => {
-      // The in-memory value remains usable even if disk persistence is unavailable.
-    });
+    try {
+      AppStore.pref.putSync(key, value);
+      AppStore.pref.flush().catch(() => {
+        // The in-memory value remains usable even if disk persistence is unavailable.
+      });
+    } catch (_error) {
+      // Keep in-memory state working even if preferences write fails.
+    }
   }
 
   static toggleFavorite(id: number): void {
@@ -88,8 +103,12 @@ export class AppStore {
     AppStorage.setOrCreate<boolean>('darkMode', dark);
     AppStore.applySystemBars(dark);
     if (AppStore.pref !== null) {
-      AppStore.pref.putSync(DARK_KEY, dark);
-      AppStore.pref.flush().catch(() => {});
+      try {
+        AppStore.pref.putSync(DARK_KEY, dark);
+        AppStore.pref.flush().catch(() => {});
+      } catch (_error) {
+        // Keep in-memory dark mode active even if disk persistence fails.
+      }
     }
   }
 
@@ -107,6 +126,21 @@ export class AppStore {
   static clearRecentSearches(): void {
     AppStorage.setOrCreate<string[]>('recentSearches', []);
     AppStore.persist(RECENT_KEY, '');
+  }
+
+  static saveTimers(value: string): void {
+    AppStore.persist('kitchen_timers_v1', value);
+  }
+
+  static readTimers(): string {
+    if (AppStore.pref === null) {
+      return '';
+    }
+    try {
+      return AppStore.pref.getSync('kitchen_timers_v1', '') as string;
+    } catch (_error) {
+      return '';
+    }
   }
 
   static clearRecipeSteps(recipeId: number): void {
@@ -136,15 +170,5 @@ export class AppStore {
     } catch (error) {
       // System bar styling is optional on 2-in-1 and preview environments.
     }
-  }
-
-  static async openExternal(url: string): Promise<void> {
-    if (AppStore.context === null) {
-      return;
-    }
-    await AppStore.context.startAbility({
-      action: 'ohos.want.action.viewData',
-      uri: url
-    });
   }
 }

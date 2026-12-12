@@ -1,16 +1,18 @@
 import { ARTICLES } from '../data/GeneratedContent';
 import { TipArticle } from '../models/Models';
+import { AppMotion } from '../utils/Motion';
 import { AppTheme } from '../utils/Theme';
 import { AppNavigator } from '../utils/AppNavigator';
 import { AppIcon } from '../components/AppIcon';
 import { PageHeader, SectionTitle } from '../components/Common';
 import { LengthMetrics } from '@kit.ArkUI';
+import { TimerPanel } from './Timer';
 
 @Component
 export struct KitchenPage {
   @Consume('navStack') navStack: NavPathStack;
   @StorageProp('darkMode') dark: boolean = false;
-  @State tab: number = 0;
+  @Link tab: number;
   @State ingredientIndex: number = 0;
   @State milliliters: number = 200;
 
@@ -153,17 +155,22 @@ export struct KitchenPage {
   build() {
     Column({ space: 18 }) {
       PageHeader({ eyebrow: 'KITCHEN NOTES', title: '厨房工具箱', subtitle: '掌握方法，也掌握火候与分量。', compact: true })
-      Row({ space: 22 }) {
-        this.tabItem('厨房指南', 0)
-        this.tabItem('单位换算', 1)
+      Row({ space: 20 }) {
+        this.tabItem('计时', 0)
+        this.tabItem('指南', 1)
+        this.tabItem('换算', 2)
       }.width('100%')
-      Scroll() {
-        if (this.tab === 0) {
-          this.guideList()
-        } else {
-          this.converter()
-        }
-      }.layoutWeight(1).scrollBar(BarState.Off).align(Alignment.Top)
+      if (this.tab === 0) {
+        TimerPanel().layoutWeight(1).width('100%')
+      } else {
+        Scroll() {
+          if (this.tab === 1) {
+            this.guideList()
+          } else {
+            this.converter()
+          }
+        }.layoutWeight(1).scrollBar(BarState.Off).edgeEffect(EdgeEffect.Spring).align(Alignment.Top)
+      }
     }
     .width('100%').height('100%')
     .constraintSize({ maxWidth: 1040 })
@@ -179,7 +186,10 @@ export struct KitchenPage {
         .fontColor(this.tab === index ? AppTheme.text(this.dark) : AppTheme.muted(this.dark))
       Divider().width(30).strokeWidth(3).color(this.tab === index ? AppTheme.primary : Color.Transparent).borderRadius(2)
     }.onClick(() => {
-      animateTo({ duration: 220, curve: Curve.EaseOut }, () => { this.tab = index; });
+      if (this.tab === index) {
+        return;
+      }
+      AppMotion.run(this.getUIContext(), AppMotion.springParam(0.28, 0.90), () => { this.tab = index; });
     })
   }
 }

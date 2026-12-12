@@ -1,6 +1,7 @@
 import { CATEGORIES, RECIPES, ARTICLES } from '../data/GeneratedContent';
 import { CategoryInfo, Recipe, TipArticle } from '../models/Models';
 import { Format } from '../utils/Format';
+import { AppMotion } from '../utils/Motion';
 import { AppTheme } from '../utils/Theme';
 import { AppNavigator } from '../utils/AppNavigator';
 import { AppStore } from '../utils/Store';
@@ -13,7 +14,7 @@ import { HeroRecipeCard, RecipeCard, RecipeRow } from '../components/RecipeCards
 @Component
 export struct HomePage {
   @Consume('navStack') navStack: NavPathStack;
-  goKitchen: () => void = () => {};
+  goKitchen: (tab: number) => void = (tab: number): void => {};
   @StorageProp('darkMode') dark: boolean = false;
   @StorageProp('recentSearches') recent: string[] = [];
   @State reveal: boolean = false;
@@ -29,9 +30,11 @@ export struct HomePage {
   @State columns: number = 1;
   @State resultReveal: boolean = false;
   @State toolPressed: string = '';
+  @State articlePressedId: number = -1;
   private source: RecipeDataSource = new RecipeDataSource([]);
-  private searchSeq: number = 0;
   private periodTimer: number = -1;
+  private rollTimer: number = -1;
+  private rollSeq: number = 0;
   private shownPeriod: number = -1;
   private readonly suggestions: string[] = ['番茄鸡蛋', '牛肉', '土豆', '空气炸锅', '豆腐', '汤'];
 
@@ -49,6 +52,10 @@ export struct HomePage {
     if (this.periodTimer >= 0) {
       clearInterval(this.periodTimer);
       this.periodTimer = -1;
+    }
+    if (this.rollTimer >= 0) {
+      clearTimeout(this.rollTimer);
+      this.rollTimer = -1;
     }
   }
 
@@ -144,18 +151,30 @@ export struct HomePage {
     if (ids.length === 0) {
       return;
     }
+    this.rollSeq += 1;
+    const seq = this.rollSeq;
+    if (this.rollTimer >= 0) {
+      clearTimeout(this.rollTimer);
+      this.rollTimer = -1;
+    }
     const apply = () => {
+      if (seq !== this.rollSeq) {
+        return;
+      }
       this.recommendationId = ids[0];
       this.pickIds = ids.slice(1);
       if (animate) {
-        animateTo({ duration: 260, curve: Curve.EaseOut }, () => { this.heroVisible = true; });
+        AppMotion.run(this.getUIContext(), AppMotion.springParam(0.32, 0.88), () => { this.heroVisible = true; });
       } else {
         this.heroVisible = true;
       }
     };
     if (animate) {
-      animateTo({ duration: 140, curve: Curve.EaseIn }, () => { this.heroVisible = false; });
-      setTimeout(apply, 150);
+      AppMotion.run(this.getUIContext(), AppMotion.exitParam(110), () => { this.heroVisible = false; });
+      this.rollTimer = setTimeout(() => {
+        this.rollTimer = -1;
+        apply();
+      }, 115);
     } else {
       apply();
     }
@@ -173,10 +192,8 @@ export struct HomePage {
   }
 
   search(value: string): void {
+    const hadResults = this.resultCount > 0;
     this.query = value;
-    this.searchSeq += 1;
-    const seq = this.searchSeq;
-    this.resultReveal = false;
     const terms = value.trim().toLowerCase().split(/\s+/).filter((term: string) => term.length > 0);
     if (terms.length === 0) {
       this.source.reset([]);
@@ -195,16 +212,16 @@ export struct HomePage {
     });
     this.resultCount = matched.length;
     this.source.reset(matched.map((recipe: Recipe) => recipe.id));
-    setTimeout(() => {
-      if (seq === this.searchSeq) {
-        animateTo({ duration: 280, curve: Curve.EaseOut }, () => { this.resultReveal = true; });
-      }
-    }, 50);
+    if (matched.length > 0 && !hadResults) {
+      this.resultReveal = false;
+      AppMotion.run(this.getUIContext(), AppMotion.easeParam(240), () => { this.resultReveal = true; });
+    } else if (matched.length > 0) {
+      this.resultReveal = true;
+    }
   }
 
   clearSearch(exit: boolean = false): void {
-    this.searchSeq += 1;
-    animateTo({ duration: 200, curve: Curve.EaseOut }, () => {
+    AppMotion.run(this.getUIContext(), AppMotion.springParam(0.28, 0.90), () => {
       this.query = '';
       this.resultReveal = false;
       if (exit) {
@@ -249,12 +266,16 @@ export struct HomePage {
         .caretColor(AppTheme.primary)
         .enterKeyType(EnterKeyType.Search)
         .onFocus(() => {
-          animateTo({ duration: 260, curve: Curve.EaseOut }, () => {
+          AppMotion.run(this.getUIContext(), AppMotion.springParam(0.28, 0.90), () => {
             this.searchFocused = true;
             this.searchActive = true;
           });
         })
-        .onBlur(() => { this.searchFocused = false; })
+        .onBlur(() => {
+          AppMotion.run(this.getUIContext(), AppMotion.easeParam(180), () => {
+            this.searchFocused = false;
+          });
+        })
         .onChange((value: string) => this.search(value))
         .onSubmit(() => AppStore.addRecentSearch(this.query))
       if (this.query.length > 0) {
@@ -281,7 +302,6 @@ export struct HomePage {
     .borderRadius(18)
     .border({ width: this.searchFocused ? 1.3 : 0.7, color: this.searchFocused ? AppTheme.primary : AppTheme.line(this.dark) })
     .shadow({ radius: this.searchFocused ? 16 : 0, color: AppTheme.alpha(AppTheme.primary, 0.10), offsetY: 5 })
-    .animation({ duration: 220, curve: Curve.EaseOut })
   }
 
   @Builder
@@ -307,16 +327,20 @@ export struct HomePage {
     .alignItems(HorizontalAlign.Start)
     .backgroundColor(sage ? AppTheme.sageSoft(this.dark) : AppTheme.primarySoft(this.dark))
     .borderRadius(19)
-    .scale({ x: this.toolPressed === icon ? 0.965 : 1, y: this.toolPressed === icon ? 0.965 : 1 })
-    .animation({ duration: 180, curve: Curve.EaseOut })
+    .scale({ x: this.toolPressed === icon ? 0.962 : 1, y: this.toolPressed === icon ? 0.962 : 1 })
     .onTouch((event: TouchEvent) => {
-      if (event.type === TouchType.Down) {
-        this.toolPressed = icon;
-      } else if (event.type === TouchType.Up || event.type === TouchType.Cancel) {
-        if (this.toolPressed === icon) {
-          this.toolPressed = '';
+      AppMotion.onTouchPress(
+        event,
+        this.getUIContext(),
+        this.toolPressed === icon,
+        (pressed: boolean) => {
+          if (pressed) {
+            this.toolPressed = icon;
+          } else if (this.toolPressed === icon) {
+            this.toolPressed = '';
+          }
         }
-      }
+      );
     })
     .onClick(() => onTap())
   }
@@ -336,10 +360,7 @@ export struct HomePage {
             .fontSize(12).fontColor(AppTheme.secondary(this.dark))
             .padding({ left: 13, right: 13, top: 8, bottom: 8 })
             .backgroundColor(AppTheme.soft(this.dark)).borderRadius(16)
-            .onClick(() => {
-              AppStore.addRecentSearch(item);
-              this.search(item);
-            })
+            .onClick(() => this.search(item))
         }, (item: string) => item)
       }.width('100%')
 
@@ -350,7 +371,7 @@ export struct HomePage {
     .borderRadius(19)
     .border({ width: 0.6, color: AppTheme.line(this.dark) })
     .transition(TransitionEffect.OPACITY.combine(TransitionEffect.translate({ y: -10 }))
-      .animation({ duration: 240, curve: Curve.EaseOut }))
+      .animation(AppMotion.springParam(0.28, 0.90)))
   }
 
   @Builder
@@ -392,18 +413,17 @@ export struct HomePage {
           })
             .opacity(this.heroVisible ? 1 : 0)
             .scale({ x: this.heroVisible ? 1 : 0.97, y: this.heroVisible ? 1 : 0.97 })
-            .animation({ duration: 260, curve: Curve.EaseOut })
         }
         GridCol({ span: { xs: 12, sm: 5, md: 5, lg: 4 } }) {
           if (this.heroStacked) {
             Row({ space: 12 }) {
               this.quickTool('随机选一道', '今天不纠结', 'shuffle', false, () => this.randomRecipe())
-              this.quickTool('厨房计时器', '掌握火候', 'timer', true, () => this.goKitchen())
+              this.quickTool('厨房计时器', '掌握火候', 'timer', true, () => this.goKitchen(0))
             }.width('100%')
           } else {
             Column({ space: 14 }) {
               this.quickTool('随机选一道', '让灵感替你做决定', 'shuffle', false, () => this.randomRecipe())
-              this.quickTool('厨房计时器', '等待与火候从容掌握', 'timer', true, () => this.goKitchen())
+              this.quickTool('厨房计时器', '等待与火候从容掌握', 'timer', true, () => this.goKitchen(0))
             }.width('100%')
           }
         }
@@ -431,6 +451,7 @@ export struct HomePage {
         }
         .listDirection(Axis.Horizontal)
         .scrollBar(BarState.Off)
+        .edgeEffect(EdgeEffect.Spring)
         .width('100%')
         .height(104)
       }.width('100%')
@@ -451,7 +472,7 @@ export struct HomePage {
       }.width('100%')
 
       Column({ space: 12 }) {
-        SectionTitle({ title: '厨房基本功', actionText: '全部指南', onAction: () => this.goKitchen() })
+        SectionTitle({ title: '厨房基本功', actionText: '全部指南', onAction: () => this.goKitchen(1) })
         ForEach(ARTICLES.slice(0, 2), (article: TipArticle) => {
           Row({ space: 13 }) {
             if (article.cover) {
@@ -472,6 +493,21 @@ export struct HomePage {
           }
           .width('100%').padding(10)
           .backgroundColor(AppTheme.surface(this.dark)).borderRadius(18)
+          .scale({ x: this.articlePressedId === article.id ? 0.985 : 1, y: this.articlePressedId === article.id ? 0.985 : 1 })
+          .onTouch((event: TouchEvent) => {
+            AppMotion.onTouchPress(
+              event,
+              this.getUIContext(),
+              this.articlePressedId === article.id,
+              (pressed: boolean) => {
+                if (pressed) {
+                  this.articlePressedId = article.id;
+                } else if (this.articlePressedId === article.id) {
+                  this.articlePressedId = -1;
+                }
+              }
+            );
+          })
           .onClick(() => AppNavigator.article(this.navStack, article.id))
         }, (article: TipArticle) => `${article.id}`)
       }.width('100%')
@@ -480,8 +516,7 @@ export struct HomePage {
     .width('100%')
     .padding({ top: 10, bottom: 24 })
     .opacity(this.reveal ? 1 : 0)
-    .translate({ y: this.reveal ? 0 : 14 })
-    .animation({ duration: 420, curve: Curve.EaseOut })
+    .translate({ y: this.reveal ? 0 : 12 })
   }
 
   build() {
@@ -492,7 +527,12 @@ export struct HomePage {
           Circle({ width: 48, height: 48 }).fill(AppTheme.surface(this.dark))
           AppIcon({ name: this.dark ? 'moon' : 'sun', iconSize: 25, color: AppTheme.secondary(this.dark) })
         }
-        .onClick(() => AppStore.setDark(!this.dark))
+        .onClick(() => {
+          AppMotion.run(this.getUIContext(), AppMotion.easeParam(240), () => {
+            AppStore.setDark(!this.dark);
+          });
+        })
+        .accessibilityText(this.dark ? '切换到浅色模式' : '切换到深色模式')
       }.width('100%')
 
       this.searchBar()
@@ -504,7 +544,7 @@ export struct HomePage {
               icon: 'search', title: `没有找到「${this.query}」`,
               actionText: '清空搜索', onAction: () => this.clearSearch(true)
             })
-          }.layoutWeight(1).scrollBar(BarState.Off)
+          }.layoutWeight(1).scrollBar(BarState.Off).edgeEffect(EdgeEffect.Spring)
         } else {
           Row() {
             Text(`找到 ${this.resultCount} 道菜`).fontSize(13).fontColor(AppTheme.secondary(this.dark)).layoutWeight(1)
@@ -515,23 +555,24 @@ export struct HomePage {
           }) {
             GridCol({ span: 12 }) {
               Grid() {
-                LazyForEach(this.source, (id: number, index: number) => {
+                LazyForEach(this.source, (id: number) => {
                   GridItem() {
                     RecipeRow({ recipeId: id, onOpen: (recipeId: number) => this.openRecipe(recipeId) })
                       .opacity(this.resultReveal ? 1 : 0)
                       .translate({ y: this.resultReveal ? 0 : 10 })
-                      .animation({ duration: 280, delay: Math.min(index % 6, 5) * 35, curve: Curve.EaseOut })
                   }
                 }, (id: number) => `${id}-${this.query}`)
               }
               .columnsTemplate(this.resultColumns())
               .columnsGap(12).rowsGap(12)
               .width('100%').height('100%').scrollBar(BarState.Off)
+              .edgeEffect(EdgeEffect.Spring)
             }.height('100%')
           }
           .layoutWeight(1)
           .onBreakpointChange((breakpoint: string) => {
-            this.columns = breakpoint === 'lg' || breakpoint === 'xl' ? 3 : breakpoint === 'sm' || breakpoint === 'md' ? 2 : 1;
+            this.columns = breakpoint === 'lg' || breakpoint === 'xl' || breakpoint === 'xxl'
+              ? 3 : breakpoint === 'sm' || breakpoint === 'md' ? 2 : 1;
           })
         }
       } else if (this.searchActive) {
@@ -540,8 +581,12 @@ export struct HomePage {
             this.searchSuggestions()
             if (this.recent.length > 0) {
               Column({ space: 11 }) {
-                Text('最近搜索').fontSize(13).fontWeight(FontWeight.Medium)
-                  .fontColor(AppTheme.text(this.dark)).width('100%')
+                Row() {
+                  Text('最近搜索').fontSize(13).fontWeight(FontWeight.Medium)
+                    .fontColor(AppTheme.text(this.dark)).layoutWeight(1)
+                  Text('清空').fontSize(11).fontColor(AppTheme.muted(this.dark))
+                    .onClick(() => AppStore.clearRecentSearches())
+                }.width('100%')
                 Flex({ wrap: FlexWrap.Wrap, space: { main: LengthMetrics.vp(8), cross: LengthMetrics.vp(8) } }) {
                   ForEach(this.recent.slice(0, 8), (item: string) => {
                     Row({ space: 5 }) {
@@ -561,6 +606,7 @@ export struct HomePage {
         }
         .layoutWeight(1)
         .scrollBar(BarState.Off)
+        .edgeEffect(EdgeEffect.Spring)
         .align(Alignment.Top)
       } else {
         Scroll() {
@@ -577,7 +623,7 @@ export struct HomePage {
     .constraintSize({ maxWidth: 1180 })
     .backgroundColor(AppTheme.bg(this.dark))
     .onAppear(() => {
-      animateTo({ duration: 420, curve: Curve.EaseOut }, () => { this.reveal = true; });
+      AppMotion.run(this.getUIContext(), AppMotion.easeParam(320), () => { this.reveal = true; });
     })
   }
 }

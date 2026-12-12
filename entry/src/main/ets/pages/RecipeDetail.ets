@@ -1,5 +1,6 @@
 import { ContentBlock, Recipe, RecipeImage, RouteParam } from '../models/Models';
 import { Format } from '../utils/Format';
+import { AppMotion } from '../utils/Motion';
 import { AppStore } from '../utils/Store';
 import { AppTheme } from '../utils/Theme';
 import { AppNavigator } from '../utils/AppNavigator';
@@ -24,13 +25,18 @@ export struct RecipeDetailPage {
   @State showCookingMode: boolean = false;
   @State cookStepIndex: number = 0;
   @State imageFailed: boolean = false;
-  @State cookMotion: boolean = false;
   @State stepMotion: boolean = true;
   @State cookFinished: boolean = false;
-  @State finishMotion: boolean = false;
   @State startPressed: boolean = false;
-  @State contentEnter: boolean = false;
-  private switchingStep: boolean = false;
+  private stepTimer: number = -1;
+  private stepSeq: number = 0;
+
+  aboutToDisappear(): void {
+    if (this.stepTimer >= 0) {
+      clearTimeout(this.stepTimer);
+      this.stepTimer = -1;
+    }
+  }
 
   recipe(): Recipe {
     return Format.recipe(this.param.id);
@@ -65,45 +71,46 @@ export struct RecipeDetailPage {
       !AppStore.isStepDone(this.completed, this.recipe().id, block.id));
     this.cookStepIndex = Math.max(0, firstUndone);
     this.cookFinished = false;
-    this.finishMotion = false;
     this.stepMotion = true;
-    this.cookMotion = false;
-    this.showCookingMode = true;
-    animateTo({ duration: 380, curve: Curve.EaseOut }, () => {
-      this.cookMotion = true;
+    AppMotion.run(this.getUIContext(), AppMotion.springParam(0.36, 0.88), () => {
+      this.showCookingMode = true;
     });
   }
 
   closeCooking(): void {
-    animateTo({ duration: 240, curve: Curve.EaseIn }, () => {
-      this.cookMotion = false;
-    });
-    setTimeout(() => {
+    if (this.stepTimer >= 0) {
+      clearTimeout(this.stepTimer);
+      this.stepTimer = -1;
+    }
+    AppMotion.run(this.getUIContext(), AppMotion.easeParam(220), () => {
       this.showCookingMode = false;
-    }, 250);
+    });
   }
 
   switchStep(delta: number): void {
-    if (this.switchingStep) {
-      return;
-    }
     const target = this.cookStepIndex + delta;
     if (target < 0 || target >= this.steps().length) {
       return;
     }
-    this.switchingStep = true;
-    animateTo({ duration: 150, curve: Curve.EaseIn }, () => {
+    this.stepSeq += 1;
+    const seq = this.stepSeq;
+    if (this.stepTimer >= 0) {
+      clearTimeout(this.stepTimer);
+      this.stepTimer = -1;
+    }
+    AppMotion.run(this.getUIContext(), AppMotion.exitParam(105), () => {
       this.stepMotion = false;
     });
-    setTimeout(() => {
+    this.stepTimer = setTimeout(() => {
+      this.stepTimer = -1;
+      if (seq !== this.stepSeq) {
+        return;
+      }
       this.cookStepIndex = target;
-      animateTo({ duration: 300, curve: Curve.EaseOut }, () => {
+      AppMotion.run(this.getUIContext(), AppMotion.springParam(0.28, 0.88), () => {
         this.stepMotion = true;
       });
-      setTimeout(() => {
-        this.switchingStep = false;
-      }, 320);
-    }, 160);
+    }, 105);
   }
 
   completeCookingStep(): void {
@@ -115,15 +122,9 @@ export struct RecipeDetailPage {
       this.switchStep(1);
       return;
     }
-    animateTo({ duration: 220, curve: Curve.EaseOut }, () => {
-      this.stepMotion = false;
-    });
-    setTimeout(() => {
+    AppMotion.run(this.getUIContext(), AppMotion.springParam(0.40, 0.80), () => {
       this.cookFinished = true;
-      animateTo({ duration: 460, curve: Curve.Friction }, () => {
-        this.finishMotion = true;
-      });
-    }, 200);
+    });
   }
 
   finishCooking(): void {
@@ -138,7 +139,9 @@ export struct RecipeDetailPage {
       Stack() {
         Circle({ width: 48, height: 48 }).fill('#B3211F1A')
         AppIcon({ name: 'arrowLeft', iconSize: 25, color: '#FFFFFF' })
-      }.onClick(() => this.navStack.pop())
+      }
+      .onClick(() => this.navStack.pop())
+      .accessibilityText('返回')
       Blank()
       Pill({ text: Format.category(this.recipe().category).name, color: '#FFFFFF', filled: true, small: true })
         .backgroundColor('#80211F1A')
@@ -147,6 +150,7 @@ export struct RecipeDetailPage {
     .width('100%')
     .padding({ left: 16, right: 16, top: 12, bottom: 8 })
     .position({ x: 0, y: 0 })
+    .hitTestBehavior(HitTestMode.Transparent)
     .zIndex(5)
   }
 
@@ -228,7 +232,10 @@ export struct RecipeDetailPage {
     .layoutWeight(1)
     .alignItems(HorizontalAlign.Center)
     .onClick(() => {
-      animateTo({ duration: 220, curve: Curve.EaseInOut }, () => { this.tab = index; });
+      if (this.tab === index) {
+        return;
+      }
+      AppMotion.run(this.getUIContext(), AppMotion.springParam(0.28, 0.90), () => { this.tab = index; });
     })
   }
 
@@ -250,6 +257,7 @@ export struct RecipeDetailPage {
           }
           .listDirection(Axis.Horizontal)
           .scrollBar(BarState.Off)
+          .edgeEffect(EdgeEffect.Spring)
           .width('100%')
           .height(142)
         }.width('100%').alignItems(HorizontalAlign.Start)
@@ -320,6 +328,7 @@ export struct RecipeDetailPage {
         }.layoutWeight(1).alignItems(HorizontalAlign.Start)
         if (this.doneCount() > 0) {
           Text('重置').fontSize(11).fontColor(AppTheme.muted(this.dark))
+            .padding({ left: 8, top: 4, bottom: 4 })
             .onClick(() => this.resetSteps())
         }
       }
@@ -355,6 +364,8 @@ export struct RecipeDetailPage {
       this.sourceAndLicense()
     }
     .width('100%')
+    .constraintSize({ maxWidth: 880 })
+    .alignItems(HorizontalAlign.Start)
     .padding({ left: 22, right: 22, top: 18, bottom: 36 })
   }
 
@@ -397,14 +408,10 @@ export struct RecipeDetailPage {
     .backgroundColor(AppTheme.primary)
     .borderRadius(18)
     .margin({ top: 22 })
-    .scale({ x: this.startPressed ? 0.98 : 1, y: this.startPressed ? 0.98 : 1 })
+    .scale({ x: this.startPressed ? 0.975 : 1, y: this.startPressed ? 0.975 : 1 })
     .shadow({ radius: 18, color: AppTheme.alpha(AppTheme.primary, 0.24), offsetY: 8 })
     .onTouch((event: TouchEvent) => {
-      if (event.type === TouchType.Down) {
-        animateTo({ duration: 120 }, () => { this.startPressed = true; });
-      } else if (event.type === TouchType.Up || event.type === TouchType.Cancel) {
-        animateTo({ duration: 180, curve: Curve.EaseOut }, () => { this.startPressed = false; });
-      }
+      AppMotion.onTouchPress(event, this.getUIContext(), this.startPressed, (v: boolean) => { this.startPressed = v; });
     })
     .onClick(() => this.openCooking())
   }
@@ -436,7 +443,7 @@ export struct RecipeDetailPage {
         .height(4)
         .borderRadius(2)
         .backgroundColor(index <= this.cookStepIndex ? '#D97652' : '#26FFFFFF')
-        .animation({ duration: 280, curve: Curve.EaseOut })
+        .animation(AppMotion.easeParam(220))
       }, (block: ContentBlock) => `focus-progress-${block.id}`)
     }
     .width('100%')
@@ -451,27 +458,23 @@ export struct RecipeDetailPage {
         Circle({ width: 112, height: 112 }).fill('#263F37')
         AppIcon({ name: 'check', iconSize: 54, color: '#A9CDBB' })
       }
-      .scale({ x: this.finishMotion ? 1 : 0.55, y: this.finishMotion ? 1 : 0.55 })
-      .opacity(this.finishMotion ? 1 : 0)
 
       Text('这道菜完成啦')
         .fontSize(30).lineHeight(38).fontFamily('Cook Serif').fontWeight(FontWeight.Bold)
         .fontColor(Color.White)
-        .opacity(this.finishMotion ? 1 : 0)
-        .translate({ y: this.finishMotion ? 0 : 14 })
-        .animation({ duration: 380, delay: 140, curve: Curve.EaseOut })
-
 
       Button('收好成果')
         .height(52).width(210).fontSize(16).margin({ top: 12 })
         .backgroundColor(AppTheme.sage).fontColor(Color.White)
-        .opacity(this.finishMotion ? 1 : 0)
-        .translate({ y: this.finishMotion ? 0 : 12 })
-        .animation({ duration: 320, delay: 320, curve: Curve.EaseOut })
         .onClick(() => this.finishCooking())
     }
     .width('100%').layoutWeight(1).justifyContent(FlexAlign.Center)
     .padding({ left: 30, right: 30, bottom: 40 })
+    .transition(
+      TransitionEffect.OPACITY
+        .combine(TransitionEffect.scale({ x: 0.86, y: 0.86 }))
+        .animation(AppMotion.springParam(0.38, 0.80))
+    )
   }
 
   @Builder
@@ -517,9 +520,9 @@ export struct RecipeDetailPage {
               }.width('100%')
             }.width('100%').padding({ left: 26, right: 26, top: 12, bottom: 30 })
           }
-          .layoutWeight(1).scrollBar(BarState.Off).align(Alignment.Top)
+          .layoutWeight(1).scrollBar(BarState.Off).edgeEffect(EdgeEffect.Spring).align(Alignment.Top)
           .opacity(this.stepMotion ? 1 : 0)
-          .translate({ y: this.stepMotion ? 0 : 18 })
+          .translate({ y: this.stepMotion ? 0 : 14 })
 
           Row({ space: 12 }) {
             Button('上一步')
@@ -544,9 +547,12 @@ export struct RecipeDetailPage {
       }
     }
     .width('100%').height('100%').backgroundColor('#191C18')
-    .opacity(this.cookMotion ? 1 : 0)
-    .translate({ y: this.cookMotion ? 0 : 46 })
-    .scale({ x: this.cookMotion ? 1 : 1.035, y: this.cookMotion ? 1 : 1.035 })
+    .transition(
+      TransitionEffect.OPACITY
+        .combine(TransitionEffect.translate({ y: 40 }))
+        .combine(TransitionEffect.scale({ x: 0.97, y: 0.97 }))
+        .animation(AppMotion.springParam(0.36, 0.88))
+    )
   }
 
   build() {
@@ -571,8 +577,6 @@ export struct RecipeDetailPage {
         .edgeEffect(EdgeEffect.Spring)
       }
       .width('100%').height('100%')
-      .opacity(this.contentEnter ? 1 : 0)
-      .translate({ y: this.contentEnter ? 0 : 12 })
 
       if (this.showCookingMode) {
         this.cookingMode()
@@ -580,9 +584,6 @@ export struct RecipeDetailPage {
     }
     .width('100%').height('100%')
     .backgroundColor(AppTheme.bg(this.dark))
-    .onAppear(() => {
-      animateTo({ duration: 380, curve: Curve.EaseOut }, () => { this.contentEnter = true; });
-    })
   }
 
   resetSteps(): void {

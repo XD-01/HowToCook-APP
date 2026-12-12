@@ -13,6 +13,10 @@
       "value": "今天做点好的"
     },
     {
+      "name": "reminder_reason",
+      "value": "在计时结束时发送本地提醒"
+    },
+    {
       "name": "vibrate_reason",
       "value": "计时结束时提醒你检查火候"
     }

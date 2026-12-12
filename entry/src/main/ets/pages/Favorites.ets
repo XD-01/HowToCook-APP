@@ -1,5 +1,6 @@
 import { Format } from '../utils/Format';
 import { AppStore } from '../utils/Store';
+import { AppMotion } from '../utils/Motion';
 import { RecipeDataSource } from '../utils/RecipeDataSource';
 import { AppTheme } from '../utils/Theme';
 import { AppNavigator } from '../utils/AppNavigator';
@@ -96,12 +97,14 @@ export struct FavoritesPage {
             .width('100%')
             .height('100%')
             .scrollBar(BarState.Off)
+            .edgeEffect(EdgeEffect.Spring)
           }
           .height('100%')
         }
         .layoutWeight(1)
         .onBreakpointChange((breakpoint: string) => {
-          this.columns = breakpoint === 'lg' || breakpoint === 'xl' ? 3 : breakpoint === 'sm' || breakpoint === 'md' ? 2 : 1;
+          this.columns = breakpoint === 'lg' || breakpoint === 'xl' || breakpoint === 'xxl'
+            ? 3 : breakpoint === 'sm' || breakpoint === 'md' ? 2 : 1;
         })
       }
     }
@@ -121,7 +124,10 @@ export struct FavoritesPage {
       Divider().width(24).strokeWidth(3).color(this.tab === index ? AppTheme.primary : Color.Transparent)
         .borderRadius(2)
     }.onClick(() => {
-      animateTo({ duration: 220, curve: Curve.EaseOut }, () => { this.tab = index; });
+      if (this.tab === index) {
+        return;
+      }
+      AppMotion.run(this.getUIContext(), AppMotion.springParam(0.28, 0.90), () => { this.tab = index; });
       this.refresh();
     })
   }

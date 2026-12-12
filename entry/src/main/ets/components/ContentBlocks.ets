@@ -1,5 +1,6 @@
 import { ContentBlock, LinkInfo, RecipeImage } from '../models/Models';
 import { Format } from '../utils/Format';
+import { AppMotion } from '../utils/Motion';
 import { AppStore } from '../utils/Store';
 import { AppTheme } from '../utils/Theme';
 import { AppIcon } from './AppIcon';
@@ -15,7 +16,7 @@ export struct BlockImageView {
 
   @Builder
   fullPreview() {
-    Stack({ alignContent: Alignment.TopEnd }) {
+    Stack({ alignContent: Alignment.Center }) {
       Column()
         .width('100%').height('100%')
         .backgroundColor('#F211130F')
@@ -24,12 +25,19 @@ export struct BlockImageView {
         .width('94%')
         .objectFit(ImageFit.Contain)
         .borderRadius(12)
-      Stack() {
-        Circle({ width: 48, height: 48 }).fill('#33FFFFFF')
-        AppIcon({ name: 'close', iconSize: 26, color: '#FFFFFF' })
+      Row() {
+        Blank()
+        Stack() {
+          Circle({ width: 48, height: 48 }).fill('#33FFFFFF')
+          AppIcon({ name: 'close', iconSize: 26, color: '#FFFFFF' })
+        }
+        .onClick(() => { this.preview = false; })
+        .accessibilityText('关闭预览')
       }
-      .margin({ top: 54, right: 22 })
-      .onClick(() => { this.preview = false; })
+      .width('100%')
+      .padding({ top: 54, right: 22 })
+      .position({ x: 0, y: 0 })
+      .hitTestBehavior(HitTestMode.Transparent)
     }
     .width('100%').height('100%')
   }
@@ -75,11 +83,15 @@ export struct ContentBlockView {
     return AppStore.isStepDone(this.completed, this.recipeId, this.block.id);
   }
 
+  internalLinks(): LinkInfo[] {
+    return this.block.links.filter((link: LinkInfo) => link.recipeId > 0 || link.articleId > 0);
+  }
+
   @Builder
   linkChips() {
-    if (this.block.links.length > 0) {
+    if (this.internalLinks().length > 0) {
       Flex({ wrap: FlexWrap.Wrap, space: { main: LengthMetrics.vp(7), cross: LengthMetrics.vp(7) } }) {
-        ForEach(this.block.links, (link: LinkInfo, index: number) => {
+        ForEach(this.internalLinks(), (link: LinkInfo, index: number) => {
           Row({ space: 4 }) {
             Text(link.label).fontSize(11).fontColor(AppTheme.primary)
             AppIcon({ name: 'arrowRight', iconSize: 14, color: AppTheme.primary })
@@ -91,8 +103,6 @@ export struct ContentBlockView {
               this.onRecipe(link.recipeId);
             } else if (link.articleId > 0) {
               this.onArticle(link.articleId);
-            } else if (/^https:\/\//.test(link.target) || /^http:\/\//.test(link.target)) {
-              AppStore.openExternal(link.target).catch(() => {});
             }
           })
         }, (link: LinkInfo, index: number) => `${link.target}-${index}`)
@@ -115,8 +125,8 @@ export struct ContentBlockView {
 
   @Builder
   timerChips() {
-    if (this.showStepActions) {
-      Row({ space: 7 }) {
+    if (this.showStepActions && Format.extractMinutes(this.block.text).length > 0) {
+      Flex({ wrap: FlexWrap.Wrap, space: { main: LengthMetrics.vp(7), cross: LengthMetrics.vp(7) } }) {
         ForEach(Format.extractMinutes(this.block.text), (minutes: number) => {
           Row({ space: 4 }) {
             AppIcon({ name: 'timer', iconSize: 16, color: AppTheme.sage })
@@ -126,7 +136,7 @@ export struct ContentBlockView {
           .backgroundColor(this.dark ? '#26332E' : '#E7EEE8').borderRadius(12)
           .onClick(() => this.onTimer(minutes, this.block.text))
         }, (minutes: number) => `${this.block.id}-timer-${minutes}`)
-      }.margin({ top: 9 })
+      }.width('100%').margin({ top: 9 })
     }
   }
 
@@ -138,6 +148,7 @@ export struct ContentBlockView {
           Row() {
             ForEach(row, (cell: string) => {
               Text(cell)
+                .enableDataDetector(false)
                 .fontSize(12)
                 .lineHeight(18)
                 .fontWeight(rowIndex === 0 ? FontWeight.Medium : FontWeight.Normal)
@@ -164,6 +175,7 @@ export struct ContentBlockView {
   build() {
     if (this.block.kind === 'heading') {
       Text(this.block.text)
+        .enableDataDetector(false)
         .fontSize(this.block.level >= 2 ? 19 : 16)
         .fontFamily('Cook Serif')
         .fontWeight(FontWeight.Bold)
@@ -189,13 +201,14 @@ export struct ContentBlockView {
         }
         .width(38)
         .onClick(() => {
-          animateTo({ duration: 240, curve: Curve.EaseOut }, () => {
+          AppMotion.run(this.getUIContext(), AppMotion.springParam(0.28, 0.86), () => {
             AppStore.toggleStep(this.recipeId, this.block.id);
           });
         })
 
         Column({ space: 4 }) {
           Text(this.block.text)
+            .enableDataDetector(false)
             .fontSize(15)
             .lineHeight(25)
             .fontColor(this.done() ? AppTheme.muted(this.dark) : AppTheme.text(this.dark))
@@ -221,6 +234,7 @@ export struct ContentBlockView {
         }
         Column({ space: 3 }) {
           Text(this.block.text)
+            .enableDataDetector(false)
             .fontSize(14).lineHeight(23).fontColor(AppTheme.secondary(this.dark)).width('100%')
           this.linkChips()
           this.imageList()
@@ -232,6 +246,7 @@ export struct ContentBlockView {
     } else {
       Column({ space: 4 }) {
         Text(this.block.text)
+          .enableDataDetector(false)
           .fontSize(14)
           .lineHeight(24)
           .fontColor(this.block.kind === 'quote' ? AppTheme.sage : AppTheme.secondary(this.dark))

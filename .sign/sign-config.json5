@@ -1,0 +1,17 @@
+{
+  "signingConfigs": [
+    {
+      "name": "default",
+      "type": "HarmonyOS",
+      "material": {
+        "storeFile": "C:/Users/Xing/myKey.p12",
+        "storePassword": "0000001B8A41E896FFE9FECBF22044C97D3927F3103B720732947A02DBEBAAE5754A28632D53C987E5B9DA",
+        "keyAlias": "MyKey",
+        "keyPassword": "0000001BC53FC09BDCD3B0DFA99C0B7E8DE3EC8DCD43109816BE5EC9B32B3751090BDB6AD5DA89CB89BBCD",
+        "signAlg": "SHA256withECDSA",
+        "profile": "C:/Users/Xing/Downloads/CookRelease.p7b",
+        "certpath": "C:/Users/Xing/Downloads/Cook.cer"
+      }
+    }
+  ]
+}

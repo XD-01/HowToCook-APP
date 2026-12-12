@@ -1,5 +1,6 @@
 import { Recipe } from '../models/Models';
 import { Format } from '../utils/Format';
+import { AppMotion } from '../utils/Motion';
 import { AppStore } from '../utils/Store';
 import { AppTheme } from '../utils/Theme';
 import { AppIcon } from './AppIcon';
@@ -13,6 +14,14 @@ export struct FavoriteButton {
   @StorageProp('favorites') favorites: number[] = [];
   @StorageProp('darkMode') dark: boolean = false;
   @State pop: boolean = false;
+  private popTimer: number = -1;
+
+  aboutToDisappear(): void {
+    if (this.popTimer >= 0) {
+      clearTimeout(this.popTimer);
+      this.popTimer = -1;
+    }
+  }
 
   build() {
     Stack() {
@@ -25,16 +34,19 @@ export struct FavoriteButton {
         filled: this.isFavorite()
       })
       .scale({ x: this.pop ? 1.24 : 1, y: this.pop ? 1.24 : 1 })
-      .animation({ duration: 220, curve: Curve.EaseOut })
     }
     .width(52)
     .height(52)
     .onClick(() => {
-      animateTo({ duration: 150, curve: Curve.EaseOut }, () => { this.pop = true; });
+      if (this.popTimer >= 0) {
+        clearTimeout(this.popTimer);
+      }
+      AppMotion.run(this.getUIContext(), AppMotion.springParam(0.22, 0.68), () => { this.pop = true; });
       AppStore.toggleFavorite(this.recipeId);
-      setTimeout(() => {
-        animateTo({ duration: 240, curve: Curve.Friction }, () => { this.pop = false; });
-      }, 120);
+      this.popTimer = setTimeout(() => {
+        this.popTimer = -1;
+        AppMotion.run(this.getUIContext(), AppMotion.springParam(0.30, 0.84), () => { this.pop = false; });
+      }, 110);
     })
     .accessibilityText(this.isFavorite() ? '取消收藏' : '收藏菜谱')
   }
@@ -116,17 +128,19 @@ export struct RecipeCard {
     .borderRadius(17)
     .border({ width: 0.6, color: AppTheme.line(this.dark) })
     .clip(true)
-    .scale({ x: this.pressed ? 0.975 : 1, y: this.pressed ? 0.975 : 1 })
+    .scale({ x: this.pressed ? 0.972 : 1, y: this.pressed ? 0.972 : 1 })
     .opacity(this.entered ? 1 : 0)
-    .translate({ y: this.entered ? 12 : 0 })
-    .animation({ duration: 320, delay: Math.min(this.index % 6, 5) * 35, curve: Curve.EaseOut })
-    .onAppear(() => { this.entered = true; })
+    .translate({ y: this.entered ? 0 : 12 })
+    .onAppear(() => {
+      const isInitialBatch = this.index < 6;
+      const delay = isInitialBatch ? this.index * 26 : 0;
+      const duration = isInitialBatch ? 260 : 160;
+      AppMotion.run(this.getUIContext(), AppMotion.easeParam(duration, delay), () => {
+        this.entered = true;
+      });
+    })
     .onTouch((event: TouchEvent) => {
-      if (event.type === TouchType.Down) {
-        animateTo({ duration: 130 }, () => { this.pressed = true; });
-      } else if (event.type === TouchType.Up || event.type === TouchType.Cancel) {
-        animateTo({ duration: 170, curve: Curve.EaseOut }, () => { this.pressed = false; });
-      }
+      AppMotion.onTouchPress(event, this.getUIContext(), this.pressed, (v: boolean) => { this.pressed = v; });
     })
     .onClick(() => this.onOpen(this.recipeId))
     .accessibilityText(`${this.recipe().name}，${Format.category(this.recipe().category).name}`)
@@ -209,11 +223,7 @@ export struct RecipeRow {
     .border({ width: 0.6, color: AppTheme.line(this.dark) })
     .scale({ x: this.pressed ? 0.985 : 1, y: this.pressed ? 0.985 : 1 })
     .onTouch((event: TouchEvent) => {
-      if (event.type === TouchType.Down) {
-        animateTo({ duration: 110 }, () => { this.pressed = true; });
-      } else {
-        animateTo({ duration: 170 }, () => { this.pressed = false; });
-      }
+      AppMotion.onTouchPress(event, this.getUIContext(), this.pressed, (v: boolean) => { this.pressed = v; });
     })
     .onClick(() => this.onOpen(this.recipeId))
   }
@@ -224,6 +234,7 @@ export struct HeroRecipeCard {
   @Prop recipeId: number = 0;
   @Prop cardHeight: number = 258;
   @Prop eyebrow: string = '今日灵感';
+  @State pressed: boolean = false;
   @State imageFailed: boolean = false;
   @StorageProp('darkMode') dark: boolean = false;
   onOpen: (id: number) => void = () => {};
@@ -295,11 +306,16 @@ export struct HeroRecipeCard {
       .width('100%')
       .padding({ top: 8, right: 8 })
       .position({ x: 0, y: 0 })
+      .hitTestBehavior(HitTestMode.Transparent)
     }
     .width('100%')
     .height(this.cardHeight)
     .borderRadius(22)
     .clip(true)
+    .scale({ x: this.pressed ? 0.985 : 1, y: this.pressed ? 0.985 : 1 })
+    .onTouch((event: TouchEvent) => {
+      AppMotion.onTouchPress(event, this.getUIContext(), this.pressed, (v: boolean) => { this.pressed = v; });
+    })
     .onClick(() => this.onOpen(this.recipeId))
   }
 }

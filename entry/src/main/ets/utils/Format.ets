@@ -41,11 +41,6 @@ export class Format {
     return '★'.repeat(Math.max(1, value)) + '☆'.repeat(Math.max(0, 5 - value));
   }
 
-  static sourceUrl(path: string): string {
-    const segments = path.split('/').map((part: string) => encodeURIComponent(part));
-    return `https://github.com/Anduin2017/HowToCook/blob/master/${segments.join('/')}`;
-  }
-
   static extractMinutes(text: string): number[] {
     const result: number[] = [];
     const regex = /(\d+(?:\.\d+)?)\s*(分钟|小时)/g;

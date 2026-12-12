@@ -16,7 +16,6 @@ export struct ArticleDetailPage {
   @Prop param: ArticleParam = { id: 0 };
   @StorageProp('darkMode') dark: boolean = false;
   @State failed: boolean = false;
-  @State enter: boolean = false;
 
   article(): TipArticle {
     return Format.article(this.param.id);
@@ -75,13 +74,8 @@ export struct ArticleDetailPage {
         .width('100%')
         .constraintSize({ maxWidth: 880 })
       }
-      .layoutWeight(1).scrollBar(BarState.Off).align(Alignment.Top)
+      .layoutWeight(1).scrollBar(BarState.Off).edgeEffect(EdgeEffect.Spring).align(Alignment.Top)
     }
     .width('100%').height('100%').backgroundColor(AppTheme.bg(this.dark))
-    .opacity(this.enter ? 1 : 0)
-    .translate({ y: this.enter ? 0 : 12 })
-    .onAppear(() => {
-      animateTo({ duration: 360, curve: Curve.EaseOut }, () => { this.enter = true; });
-    })
   }
 }

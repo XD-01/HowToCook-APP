@@ -1,11 +1,12 @@
-import { CATEGORIES, RECIPES } from '../data/GeneratedContent';
-import { CategoryInfo, Recipe, RouteParam } from '../models/Models';
+import { CATEGORIES } from '../data/GeneratedContent';
+import { CategoryInfo, RouteParam } from '../models/Models';
 import { Format } from '../utils/Format';
+import { AppMotion } from '../utils/Motion';
 import { RecipeDataSource } from '../utils/RecipeDataSource';
 import { AppTheme } from '../utils/Theme';
 import { AppNavigator } from '../utils/AppNavigator';
 import { AppIcon } from '../components/AppIcon';
-import { CategoryMark, EmptyState } from '../components/Common';
+import { EmptyState } from '../components/Common';
 import { RecipeCard } from '../components/RecipeCards';
 
 export interface CategoryParam extends RouteParam {
@@ -21,7 +22,6 @@ export struct CategoryPage {
   @State activeCategory: string = 'all';
   @State sortMode: number = 0;
   @State columns: number = 2;
-  @State enter: boolean = false;
   private source: RecipeDataSource = new RecipeDataSource([]);
 
   aboutToAppear(): void {
@@ -32,7 +32,13 @@ export struct CategoryPage {
   updateData(): void {
     let ids = Format.recipeIdsByCategory(this.activeCategory);
     if (this.sortMode === 1) {
-      ids = ids.sort((a: number, b: number) => Format.recipe(a).minutes - Format.recipe(b).minutes);
+      ids = ids.sort((a: number, b: number) => {
+        const am = Format.recipe(a).minutes;
+        const bm = Format.recipe(b).minutes;
+        const aVal = am > 0 ? am : 99999;
+        const bVal = bm > 0 ? bm : 99999;
+        return aVal - bVal;
+      });
     } else if (this.sortMode === 2) {
       ids = ids.sort((a: number, b: number) => Format.recipe(a).difficulty - Format.recipe(b).difficulty);
     } else if (this.sortMode === 3) {
@@ -59,7 +65,12 @@ export struct CategoryPage {
       .borderRadius(18)
       .border({ width: 0.6, color: this.sortMode === mode ? AppTheme.primary : AppTheme.line(this.dark) })
       .onClick(() => {
-        this.sortMode = mode;
+        if (this.sortMode === mode) {
+          return;
+        }
+        AppMotion.run(this.getUIContext(), AppMotion.easeParam(200), () => {
+          this.sortMode = mode;
+        });
         this.updateData();
       })
   }
@@ -70,7 +81,9 @@ export struct CategoryPage {
         Stack() {
           Circle({ width: 48, height: 48 }).fill(AppTheme.surface(this.dark))
           AppIcon({ name: 'arrowLeft', iconSize: 25, color: AppTheme.text(this.dark) })
-        }.onClick(() => this.navStack.pop())
+        }
+        .onClick(() => this.navStack.pop())
+        .accessibilityText('返回')
         Column({ space: 2 }) {
           Text(this.activeCategory === 'all' ? '全部菜谱' : Format.category(this.activeCategory).name)
             .fontSize(22).fontFamily('Cook Serif').fontWeight(FontWeight.Bold)
@@ -88,6 +101,9 @@ export struct CategoryPage {
               .backgroundColor(this.activeCategory === 'all' ? AppTheme.text(this.dark) : AppTheme.surface(this.dark))
               .borderRadius(20)
               .onClick(() => {
+                if (this.activeCategory === 'all') {
+                  return;
+                }
                 this.activeCategory = 'all';
                 this.updateData();
               })
@@ -103,6 +119,9 @@ export struct CategoryPage {
               .backgroundColor(this.activeCategory === category.key ? AppTheme.primary : AppTheme.surface(this.dark))
               .borderRadius(20)
               .onClick(() => {
+                if (this.activeCategory === category.key) {
+                  return;
+                }
                 this.activeCategory = category.key;
                 this.updateData();
               })
@@ -110,7 +129,11 @@ export struct CategoryPage {
           }.padding({ right: 16 })
         }
       }
-      .listDirection(Axis.Horizontal).scrollBar(BarState.Off).width('100%').height(38)
+      .listDirection(Axis.Horizontal)
+      .scrollBar(BarState.Off)
+      .edgeEffect(EdgeEffect.Spring)
+      .width('100%')
+      .height(38)
 
       Scroll() {
         Row({ space: 8 }) {
@@ -122,6 +145,7 @@ export struct CategoryPage {
       }
       .scrollable(ScrollDirection.Horizontal)
       .scrollBar(BarState.Off)
+      .edgeEffect(EdgeEffect.Spring)
       .width('100%')
 
       if (this.source.totalCount() === 0) {
@@ -141,7 +165,7 @@ export struct CategoryPage {
                     onOpen: (recipeId: number) => AppNavigator.recipe(this.navStack, recipeId)
                   })
                 }
-              }, (id: number) => `${id}-${this.sortMode}`)
+              }, (id: number) => `${this.activeCategory}-${this.sortMode}-${id}`)
             }
             .columnsTemplate(this.columnsTemplate())
             .columnsGap(14)
@@ -149,6 +173,7 @@ export struct CategoryPage {
             .width('100%')
             .height('100%')
             .scrollBar(BarState.Off)
+            .edgeEffect(EdgeEffect.Spring)
           }
           .height('100%')
         }
@@ -171,10 +196,5 @@ export struct CategoryPage {
     .padding({ left: 18, right: 18, top: 12, bottom: 10 })
     .constraintSize({ maxWidth: 1180 })
     .backgroundColor(AppTheme.bg(this.dark))
-    .opacity(this.enter ? 1 : 0)
-    .translate({ y: this.enter ? 0 : 12 })
-    .onAppear(() => {
-      animateTo({ duration: 360, curve: Curve.EaseOut }, () => { this.enter = true; });
-    })
   }
 }

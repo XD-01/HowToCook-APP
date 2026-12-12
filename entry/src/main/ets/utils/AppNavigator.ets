@@ -1,4 +1,5 @@
-import { ArticleRouteParam, CategoryRouteParam, NavPathOptions, RecipeRouteParam, TimerRouteParam } from '../models/Models';
+import { ArticleRouteParam, CategoryRouteParam, KitchenTimer, NavPathOptions, RecipeRouteParam, TimerRouteParam } from '../models/Models';
+import { TimerStore } from './TimerStore';
 
 export class AppNavigator {
   static recipe(stack: NavPathStack, id: number): void {
@@ -20,7 +21,11 @@ export class AppNavigator {
   }
 
   static timer(stack: NavPathStack, recipeId: number, minutes: number, label: string): void {
-    const param: TimerRouteParam = { id: recipeId, minutes: minutes, label: label };
+    const task = TimerStore.create(minutes, label, recipeId);
+    if (task === null) {
+      return;
+    }
+    const param: TimerRouteParam = { id: recipeId, minutes: minutes, label: label, taskId: (task as KitchenTimer).id };
     const options: NavPathOptions = { name: 'timer', param: param };
     stack.pushPath(options);
   }

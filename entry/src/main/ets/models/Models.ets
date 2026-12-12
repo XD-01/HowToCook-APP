@@ -85,6 +85,24 @@ export interface ArticleRouteParam extends RouteParam {
 export interface TimerRouteParam extends RouteParam {
   minutes: number;
   label: string;
+  taskId: number;
+}
+
+export interface KitchenTimer {
+  id: number;
+  recipeId: number;
+  label: string;
+  totalSeconds: number;
+  remainingSeconds: number;
+  running: boolean;
+  endAt: number;
+  finished: boolean;
+  createdAt: number;
+}
+
+export interface KitchenOpenRequest {
+  tab: number;
+  sequence: number;
 }
 
 export interface NavPathOptions {

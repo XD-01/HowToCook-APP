@@ -19,9 +19,56 @@ function iconPath(name: string): string {
     case 'info': return 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v6M12 7h.01';
     case 'external': return 'M14 4h6v6M20 4l-9 9M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6';
     case 'reset': return 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5';
+    case 'play': return 'm8 5 11 7-11 7V5Z';
+    case 'pause': return 'M8 5v14M16 5v14';
+    case 'plus': return 'M12 5v14M5 12h14';
+    case 'minus': return 'M5 12h14';
+    case 'trash': return 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5';
     case 'sparkle': return 'm12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z';
     default: return 'M4 10h16v4a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7v-4ZM2 10h20';
   }
+}
+
+const SCALED_PATH_CACHE: Map<string, string> = new Map<string, string>();
+
+// ArkUI Path.commands() interprets coordinates in px while Shape.viewPort defaults to vp.
+// Scaling the 24x24 design path to the exact pixel span of boxSize keeps Shape:viewPort at 1:1.
+function scaleSvgPath(commands: string, scale: number): string {
+  const key = `${scale.toFixed(4)}:${commands}`;
+  const cached = SCALED_PATH_CACHE.get(key);
+  if (cached !== undefined) {
+    return cached;
+  }
+  const tokens = commands.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+)/g);
+  if (tokens === null) {
+    return commands;
+  }
+  const result: string[] = [];
+  let command = '';
+  let argIndex = 0;
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    if (/^[a-zA-Z]$/.test(token)) {
+      command = token;
+      argIndex = 0;
+      result.push(token);
+    } else {
+      // Elliptical arc commands (A/a): rx ry x-axis-rotation large-arc-flag sweep-flag x y.
+      // Indices 2, 3, 4 are angle and boolean flags and must not be scaled.
+      const isArcFlagOrRotation = (command === 'a' || command === 'A') &&
+        (argIndex % 7 === 2 || argIndex % 7 === 3 || argIndex % 7 === 4);
+      if (isArcFlagOrRotation) {
+        result.push(token);
+      } else {
+        const scaled = Number(token) * scale;
+        result.push(Number(scaled.toFixed(2)).toString());
+      }
+      argIndex += 1;
+    }
+  }
+  const output = result.join(' ');
+  SCALED_PATH_CACHE.set(key, output);
+  return output;
 }
 
 @Component
@@ -35,28 +82,44 @@ export struct AppIcon {
     return Math.round(this.iconSize * 1.34);
   }
 
-  private graphicSize(): number {
-    return this.boxSize() * 2;
+  private vpToPxRatio(): number {
+    try {
+      const ratio = this.getUIContext().vp2px(100) / 100;
+      return ratio > 0 ? ratio : 3;
+    } catch (_error) {
+      return 3;
+    }
+  }
+
+  private scaledCommands(): string {
+    const size = this.boxSize();
+    const scale = (size * this.vpToPxRatio()) / 24;
+    return scaleSvgPath(iconPath(this.name), scale);
+  }
+
+  private strokeWidthVp(): number {
+    const baseStroke = this.filled ? 1.5 : 1.75;
+    return Number((baseStroke * this.boxSize() / 24).toFixed(2));
   }
 
   build() {
     Stack() {
       Shape() {
         Path()
-          .commands(iconPath(this.name))
+          .commands(this.scaledCommands())
           .fill(this.filled ? this.color : '#00000000')
           .stroke(this.color)
-          .strokeWidth(this.filled ? 1.5 : 1.75)
+          .strokeWidth(this.strokeWidthVp())
           .strokeLineCap(LineCapStyle.Round)
           .strokeLineJoin(LineJoinStyle.Round)
       }
-      .viewPort({ x: 0, y: 0, width: 24, height: 24 })
-      .width(this.graphicSize())
-      .height(this.graphicSize())
+      .viewPort({ x: 0, y: 0, width: this.boxSize(), height: this.boxSize() })
+      .width(this.boxSize())
+      .height(this.boxSize())
+      .antiAlias(true)
     }
     .width(this.boxSize())
     .height(this.boxSize())
     .alignContent(Alignment.Center)
-    .clip(false)
   }
 }
